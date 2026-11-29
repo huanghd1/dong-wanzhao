@@ -39,7 +39,7 @@ const state = {
   dailyMeta: {
     lastUpdatedAt: null,
     dailyQuota: 15,
-    lastRunSummary: "每日 09:00 自动更新 15 部（AI 精选 10 部 + 建筑/工业/美术/3D 渲染/商品 3D 展板 5 部，并自动归入对应专题）",
+    lastRunSummary: "每日自动更新 15 部（高质量 AI 13 部 + 建筑/工业/美术/渲染/3D 展板精选 2 部，每部 1 动图 + 5 参考图）",
   },
   filter: "",
   selectedId: null,
@@ -250,16 +250,27 @@ async function syncDailyFeed(manual = false) {
     state.dailyMeta = {
       lastUpdatedAt: feed.lastUpdatedAt || null,
       dailyQuota: feed.dailyQuota || 15,
-      lastRunSummary: feed.lastRunSummary || "每日自动更新 15 部（AI 精选 10 部 + 建筑/工业/美术/3D渲染/商品3D展板 5 部）",
+      lastRunSummary: feed.lastRunSummary || "每日自动更新 15 部（高质量 AI 13 部 + 建筑/工业/美术/渲染/3D 展板精选 2 部，每部 1 动图 + 5 参考图）",
     };
 
     const incoming = Array.isArray(feed.items) ? feed.items : [];
+    const incomingIds = new Set(incoming.map((r) => r?.id).filter(Boolean));
+    let removedStale = 0;
+    if (incomingIds.size > 0) {
+      const beforeLen = state.items.length;
+      state.items = state.items.filter(
+        (it) => !(it.type === "daily" && /^dy-20\d{6}-/.test(it.id) && !incomingIds.has(it.id))
+      );
+      removedStale = beforeLen - state.items.length;
+    }
+
     const existingById = new Map(state.items.map((it) => [it.id, it]));
-    const dailyRefsCache = loadCachedDailyRefs();
+    const dailyRefsCache = {};
     let added = 0;
     let metaUpdated = 0;
 
-    for (const raw of incoming) {
+    for (let idx = incoming.length - 1; idx >= 0; idx--) {
+      const raw = incoming[idx];
       if (!raw?.id) continue;
       if (Array.isArray(raw.refs) && raw.refs.length) {
         const sliced = raw.refs.slice(0, 6);
@@ -273,18 +284,23 @@ async function syncDailyFeed(manual = false) {
         existingById.set(raw.id, itemData);
         added++;
       } else {
-        // Keep user status/priority/starred edits, refresh category/model metadata for auto-routing
-        if (raw.category && prev.category !== raw.category) { prev.category = raw.category; metaUpdated++; }
-        if (raw.modelFamily && prev.modelFamily !== raw.modelFamily) { prev.modelFamily = raw.modelFamily; metaUpdated++; }
-        if (raw.modelName && prev.modelName !== raw.modelName) { prev.modelName = raw.modelName; metaUpdated++; }
-        if (raw.discoveredDate && !prev.discoveredDate) { prev.discoveredDate = raw.discoveredDate; metaUpdated++; }
+        // Keep user status/priority/starred edits, refresh content & routing metadata cleanly
+        for (const field of ["title", "domain", "essence", "sourceUrl", "category", "modelFamily", "modelName", "discoveredDate", "subKind", "notesLabel"]) {
+          if (raw[field] !== undefined && prev[field] !== raw[field]) {
+            prev[field] = raw[field];
+            metaUpdated++;
+          }
+        }
+        if (Array.isArray(raw.labels)) prev.labels = raw.labels;
+        if (Array.isArray(raw.dna)) prev.dna = raw.dna;
+        if (Array.isArray(raw.notes)) prev.notes = raw.notes;
       }
     }
 
     try {
       localStorage.setItem(DAILY_REFS_CACHE_KEY, JSON.stringify(dailyRefsCache));
     } catch {}
-    if (added > 0 || metaUpdated > 0) persist();
+    if (added > 0 || metaUpdated > 0 || removedStale > 0) persist();
     render();
     if (manual) {
       toast(added > 0 ? `已同步 ${added} 部最新 AI 作品并自动归类入库` : `已是最新抓取列表（共 ${incoming.length} 部已持久化并自动归类）`, false);
