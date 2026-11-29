@@ -5,8 +5,8 @@
   "aiQuota": 10,
   "designQuota": 5,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-11-28T09:52:40+08:00",
-  "lastRunSummary": "2026-11-28 自动新增 15 部（AI 精选 10 部 + 建筑/工业/美术/渲染/商品3D展板 5 部），共 42 张图并自动归类",
+  "lastUpdatedAt": "2026-11-29T09:51:46+08:00",
+  "lastRunSummary": "2026-11-29 自动新增 15 部（AI 精选 10 部 + 建筑/工业/美术/渲染/商品3D展板 5 部），共 42 张图并自动归类",
   "categories": [
     "design",
     "game",
@@ -15,6 +15,984 @@
     "app"
   ],
   "items": [
+    {
+      "id": "dy-20261129-36",
+      "key": "DY-36",
+      "type": "daily",
+      "category": "architecture",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Maka Coffee Shop / INS Studio",
+      "domain": "每日精选 / 建筑 · ArchDaily",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "建筑",
+        "ArchDaily",
+        "国际建筑"
+      ],
+      "essence": "Occupying a 100-square-meter plot, this coffee shop is conceived as more than a place to enjoy coffee. Located on a vacant piece of land owned by Pos Indonesia and leased by the coffee shop brand, the",
+      "dna": [
+        [
+          "来源渠道",
+          "ArchDaily"
+        ],
+        [
+          "作者 / 机构",
+          "ArchDaily Featured"
+        ],
+        [
+          "自动归属",
+          "建筑（自动同步至 daily / awards）"
+        ],
+        [
+          "社区热度",
+          "ArchDaily Editorial Pick"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：ArchDaily）。",
+        "点击底部「打开来源 ↗」可查看高清原站或 360° 交互检视 3D 模型。"
+      ],
+      "notesLabel": "自动采集说明",
+      "sourceUrl": "https://www.archdaily.com/1189339/maka-coffee-shop-ins-studio",
+      "updatedAt": 1795917096811,
+      "refs": [
+        {
+          "title": "Maka Coffee Shop / INS Studio · 主视觉预览",
+          "tag": "实景精选",
+          "src": "./assets/refs/daily-20261129-36-1.jpg",
+          "caption": "Occupying a 100-square-meter plot, this coffee shop is conceived as more than a place to enjoy coffee. Located on a vacant piece of land own"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-37",
+      "key": "DY-37",
+      "type": "daily",
+      "category": "industrial",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "QBert Remaster",
+      "domain": "每日精选 / 工业设计 · Sketchfab Industrial",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "工业设计",
+        "Sketchfab Industrial",
+        "65 Likes"
+      ],
+      "essence": "**I present to your attention the updated QBert arcade classic game!** Thank you for your attention, I hope you liked it ❤️ --- You can view my other scenes based on classic retro games in t",
+      "dna": [
+        [
+          "来源渠道",
+          "Sketchfab Industrial"
+        ],
+        [
+          "作者 / 机构",
+          "dark_igorek"
+        ],
+        [
+          "自动归属",
+          "工业设计（自动同步至 daily / awards）"
+        ],
+        [
+          "社区热度",
+          "65 Likes / 804 Views"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Sketchfab Industrial）。",
+        "点击底部「打开来源 ↗」可查看高清原站或 360° 交互检视 3D 模型。"
+      ],
+      "notesLabel": "自动采集说明",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-b477dda294a6459694b9d4f493f11eff",
+      "updatedAt": 1795917095811,
+      "refs": [
+        {
+          "title": "QBert Remaster · 主视觉预览",
+          "tag": "3D 展板",
+          "src": "./assets/refs/daily-20261129-37-1.jpg",
+          "caption": "**I present to your attention the updated QBert arcade classic game!** Thank you for your attention, I hope you liked it ❤️ --- You can view"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-38",
+      "key": "DY-38",
+      "type": "daily",
+      "category": "art",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Recall Pad - Forest (animated)",
+      "domain": "每日精选 / 美术 · Sketchfab Fine Art",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "美术",
+        "Sketchfab Fine Art",
+        "76 Likes"
+      ],
+      "essence": "This pad takes a bit of... you anytime you use it to travel. Sometimes it is years of live, sometimes it is your tresured memory that stays when you moved on. Other times you pay with your d",
+      "dna": [
+        [
+          "来源渠道",
+          "Sketchfab Fine Art"
+        ],
+        [
+          "作者 / 机构",
+          "Conrad Justin"
+        ],
+        [
+          "自动归属",
+          "美术（自动同步至 daily / awards）"
+        ],
+        [
+          "社区热度",
+          "76 Likes / 911 Views"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Sketchfab Fine Art）。",
+        "点击底部「打开来源 ↗」可查看高清原站或 360° 交互检视 3D 模型。"
+      ],
+      "notesLabel": "自动采集说明",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-7ece3d1c315442ecaf6d3e687944d389",
+      "updatedAt": 1795917094811,
+      "refs": [
+        {
+          "title": "Recall Pad - Forest (animated) · 主视觉预览",
+          "tag": "3D 展板",
+          "src": "./assets/refs/daily-20261129-38-1.jpg",
+          "caption": "This pad takes a bit of... you anytime you use it to travel. Sometimes it is years of live, sometimes it is your tresured memory that stays "
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-39",
+      "key": "DY-39",
+      "type": "daily",
+      "category": "render",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "HMS_ROYAL_WILLIAMS_SHIP_INTERIOR",
+      "domain": "每日精选 / 3D 渲染 · Sketchfab Staff Pick",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "3D 渲染",
+        "Sketchfab Staff Pick",
+        "54 Likes"
+      ],
+      "essence": "HMS ROYAL WILLIAMS SHIP INTERIOR WINNER OF GOLD TADEO TO BEST THE MODEL OF SETS AND PROPS!! I have to retire other things like ropes and more to put here the interior, You have the other ver",
+      "dna": [
+        [
+          "来源渠道",
+          "Sketchfab Staff Pick"
+        ],
+        [
+          "作者 / 机构",
+          "sergiosuarez2515"
+        ],
+        [
+          "自动归属",
+          "3D 渲染（自动同步至 daily / awards）"
+        ],
+        [
+          "社区热度",
+          "54 Likes / 1238 Views"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Sketchfab Staff Pick）。",
+        "点击底部「打开来源 ↗」可查看高清原站或 360° 交互检视 3D 模型。"
+      ],
+      "notesLabel": "自动采集说明",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-8eeb8b22ac80464191d4dbacae05cb8f",
+      "updatedAt": 1795917093811,
+      "refs": [
+        {
+          "title": "HMS_ROYAL_WILLIAMS_SHIP_INTERIOR · 主视觉预览",
+          "tag": "3D 展板",
+          "src": "./assets/refs/daily-20261129-39-1.jpg",
+          "caption": "HMS ROYAL WILLIAMS SHIP INTERIOR WINNER OF GOLD TADEO TO BEST THE MODEL OF SETS AND PROPS!! I have to retire other things like ropes and mor"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-40",
+      "key": "DY-40",
+      "type": "daily",
+      "category": "product3d",
+      "routedViews": [
+        "daily",
+        "product3d"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Black Honey - Robotic Arm",
+      "domain": "每日精选 / 商品 3D 展板 · Sketchfab 3D · 工业装备",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "商品 3D 展板",
+        "Sketchfab 3D",
+        "1198 Likes"
+      ],
+      "essence": "12kg Reach 1300mm The HCR-7A has the widest working radius and a largest payload of the HCR series. It is the most effective robot arm that can deal with heavy products. HCR-7A is designed t",
+      "dna": [
+        [
+          "来源渠道",
+          "Sketchfab 3D · 工业装备"
+        ],
+        [
+          "作者 / 机构",
+          "re1monsen"
+        ],
+        [
+          "自动归属",
+          "商品 3D 展板（自动同步至 daily / product3d）"
+        ],
+        [
+          "社区热度",
+          "1198 Likes / 50293 Views"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Sketchfab 3D · 工业装备）。",
+        "点击底部「打开来源 ↗」可查看高清原站或 360° 交互检视 3D 模型。"
+      ],
+      "notesLabel": "自动采集说明",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-c50671f2a8e74de2a2e687103fdc93ab",
+      "updatedAt": 1795917092811,
+      "refs": [
+        {
+          "title": "Black Honey - Robotic Arm · 主视觉预览",
+          "tag": "3D 展板",
+          "src": "./assets/refs/daily-20261129-40-1.jpg",
+          "caption": "12kg Reach 1300mm The HCR-7A has the widest working radius and a largest payload of the HCR series. It is the most effective robot arm that "
+        }
+      ],
+      "subKind": "robot"
+    },
+    {
+      "id": "dy-20261129-41",
+      "key": "DY-41",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "A cat brings an old robot back to life",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 社区高赞实机作品（@EngMoElgaraihy）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "设计 · daily / aiweb / fable"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/engmoelgaraihy-643141",
+      "updatedAt": 1795917096811,
+      "refs": [
+        {
+          "title": "A cat brings an old robot back to life · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261129-41-1.webp",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "A cat brings an old robot back to life · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-41-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "A cat brings an old robot back to life · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-41-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "A cat brings an old robot back to life · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-41-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-42",
+      "key": "DY-42",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Grok 4.7",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Rocket Launch Countdown Page",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Grok 4.7",
+        "VibeFather"
+      ],
+      "essence": "Night-pad countdown with a drag-to-orbit rocket and a replayable ascent.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather"
+        ],
+        [
+          "模型家族",
+          "Grok 4.7（其他模型）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / othermodel"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：VibeFather），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://vibefather.ai/templates/rocket-launch-countdown-page",
+      "updatedAt": 1795917095811,
+      "refs": [
+        {
+          "title": "Rocket Launch Countdown Page · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261129-42-1.webp",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "Rocket Launch Countdown Page · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-42-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "Rocket Launch Countdown Page · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-42-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "Rocket Launch Countdown Page · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-42-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-43",
+      "key": "DY-43",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Four years of ChatGPT in one birthday film",
+      "domain": "每日精选 / 网页 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 社区高赞实机作品（@Khazix0918）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "网页 · daily / aiweb / fable"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/khazix0918-590834",
+      "updatedAt": 1795917094811,
+      "refs": [
+        {
+          "title": "Four years of ChatGPT in one birthday film · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261129-43-1.webp",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "Four years of ChatGPT in one birthday film · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-43-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "Four years of ChatGPT in one birthday film · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-43-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "Four years of ChatGPT in one birthday film · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-43-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-44",
+      "key": "DY-44",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "Multi-Model AI",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "A Blender-style 3D editor that runs in the browser",
+      "domain": "每日精选 / App · Show HN",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Multi-Model AI",
+        "Show HN"
+      ],
+      "essence": "Show HN (4 pts) · https://news.ycombinator.com/item?id=50680096",
+      "dna": [
+        [
+          "来源渠道",
+          "Show HN"
+        ],
+        [
+          "模型家族",
+          "Multi-Model AI（其他模型）"
+        ],
+        [
+          "自动归属",
+          "App · daily / products / othermodel"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Show HN），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://www.3d-editor.com",
+      "updatedAt": 1795917093811,
+      "refs": [
+        {
+          "title": "A Blender-style 3D editor that runs in the browser · 主视觉预览",
+          "tag": "实机预览",
+          "src": "./assets/refs/daily-20261129-44-1.jpg",
+          "caption": "Show HN (4 pts) · https://news.ycombinator.com/item?id=50680096"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-45",
+      "key": "DY-45",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "GPT-6.2 Sol · Gemini 4 Neon",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Personal Blog Website",
+      "domain": "每日精选 / 设计 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "GPT-6.2 Sol · Gemini 4 Neon",
+        "VibeFather"
+      ],
+      "essence": "A typography-first Markdown personal blog with reading themes, auto TOC, footnotes, pull quotes, and 12 seeded essays.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather"
+        ],
+        [
+          "模型家族",
+          "GPT-6.2 Sol · Gemini 4 Neon（其他模型）"
+        ],
+        [
+          "自动归属",
+          "设计 · daily / aiweb / othermodel"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：VibeFather），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://vibefather.ai/templates/personal-blog-website",
+      "updatedAt": 1795917092811,
+      "refs": [
+        {
+          "title": "Personal Blog Website · 首屏主视觉",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-45-1.jpg",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "Personal Blog Website · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-45-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "Personal Blog Website · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-45-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "Personal Blog Website · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-45-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-46",
+      "key": "DY-46",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "A deep-dive volume slider with an ocean inside",
+      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 社区高赞实机作品（@Elizaveta_ai）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / fable"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/elizaveta-ai-125485",
+      "updatedAt": 1795917091811,
+      "refs": [
+        {
+          "title": "A deep-dive volume slider with an ocean inside · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261129-46-1.webp",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "A deep-dive volume slider with an ocean inside · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-46-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "A deep-dive volume slider with an ocean inside · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-46-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "A deep-dive volume slider with an ocean inside · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-46-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-47",
+      "key": "DY-47",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Kimi K3.1 Pro · DeepSeek V4.1 Flash",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Campground and RV Park Website",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Kimi K3.1 Pro · DeepSeek V4.1 Flash",
+        "VibeFather"
+      ],
+      "essence": "A campground site with an interactive map, date availability, trails, and reservation requests.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather"
+        ],
+        [
+          "模型家族",
+          "Kimi K3.1 Pro · DeepSeek V4.1 Flash（其他模型）"
+        ],
+        [
+          "自动归属",
+          "网页 · daily / aiweb / othermodel"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：VibeFather），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://vibefather.ai/templates/campground-and-rv-park-website",
+      "updatedAt": 1795917090811,
+      "refs": [
+        {
+          "title": "Campground and RV Park Website · 首屏主视觉",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-47-1.jpg",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "Campground and RV Park Website · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-47-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "Campground and RV Park Website · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-47-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "Campground and RV Park Website · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-47-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-48",
+      "key": "DY-48",
+      "type": "daily",
+      "category": "product",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "A CRM product film made in 15 minutes",
+      "domain": "每日精选 / 产品 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "产品",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 社区高赞实机作品（@hugo_grndd）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "产品 · daily / products / fable"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/hugo-grndd-723615",
+      "updatedAt": 1795917089811,
+      "refs": [
+        {
+          "title": "A CRM product film made in 15 minutes · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261129-48-1.webp",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "A CRM product film made in 15 minutes · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-48-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "A CRM product film made in 15 minutes · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-48-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "A CRM product film made in 15 minutes · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-48-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-49",
+      "key": "DY-49",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "GPT-6.2 Sol · Gemini 4 Neon",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "Corporate Company Website",
+      "domain": "每日精选 / 设计 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "GPT-6.2 Sol · Gemini 4 Neon",
+        "VibeFather"
+      ],
+      "essence": "An enterprise corporate site for a diversified industrial group with investor charts, global map, and newsroom.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather"
+        ],
+        [
+          "模型家族",
+          "GPT-6.2 Sol · Gemini 4 Neon（其他模型）"
+        ],
+        [
+          "自动归属",
+          "设计 · daily / aiweb / othermodel"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：VibeFather），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://vibefather.ai/templates/corporate-company-website",
+      "updatedAt": 1795917088811,
+      "refs": [
+        {
+          "title": "Corporate Company Website · 首屏主视觉",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-49-1.jpg",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "Corporate Company Website · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-49-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "Corporate Company Website · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-49-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "Corporate Company Website · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-49-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261129-50",
+      "key": "DY-50",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2026-11-29",
+      "title": "An AR battle game running on a phone",
+      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 社区高赞实机作品（@evrentkg）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / fable"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日 09:00 自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站。",
+        "复刻时请重点拆解其布局节奏、信息密度与动效反馈，避免生搬装饰元素。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/evrentkg-272283",
+      "updatedAt": 1795917087811,
+      "refs": [
+        {
+          "title": "An AR battle game running on a phone · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261129-50-1.webp",
+          "caption": "完整首屏构图与核心交互表现。"
+        },
+        {
+          "title": "An AR battle game running on a phone · 核心界面层次",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-50-2.jpg",
+          "caption": "主内容区排印、色彩对比与组件结构。"
+        },
+        {
+          "title": "An AR battle game running on a phone · 交互细节态",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-50-3.jpg",
+          "caption": "交互切换、栅格节奏与动效过渡。"
+        },
+        {
+          "title": "An AR battle game running on a phone · 收口结构与闭环",
+          "tag": "实机截帧",
+          "src": "./assets/refs/daily-20261129-50-4.jpg",
+          "caption": "底部收尾、CTA 或完整玩法闭环。"
+        }
+      ]
+    },
     {
       "id": "dy-20261128-21",
       "key": "DY-21",
