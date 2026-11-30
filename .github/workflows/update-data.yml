@@ -2,10 +2,11 @@ name: Daily Data Update
 
 on:
   schedule:
-    # 避开 GitHub Actions 全球 :00 整点拥堵：每天北京时间 08:37 主跑 + 09:23 幂等补跑兜底
-    # 每日 15 部：高质量 AI 13 部 + 建筑/工业/美术/渲染/3D 展板精选 2 部（每部严格 1 动图 + 5 参考图）
-    - cron: "37 0 * * *"
-    - cron: "23 1 * * *"
+    # 彻底避开全球 00:00-02:00 UTC 每日/每周定时风暴（原 00:37 UTC 实测被 GitHub 队列延迟 75 分钟）
+    # 改为北京时间 07:17 主跑 + 07:53 / 08:13 双重幂等补跑兜底（均为当日 Asia/Shanghai 日期，--skip-if-today 防重）
+    - cron: "17 23 * * *"
+    - cron: "53 23 * * *"
+    - cron: "13 0 * * *"
   workflow_dispatch:
     inputs:
       ai_quota:

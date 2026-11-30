@@ -115,7 +115,7 @@ def today_dash():
     return datetime.datetime.now(TZ_CN).strftime("%Y-%m-%d")
 
 
-def fetch_bytes(url, timeout=20, retries=2, ua=UA_BROWSER):
+def fetch_bytes(url, timeout=16, retries=1, ua=UA_BROWSER):
     last_err = None
     for attempt in range(retries + 1):
         try:
@@ -128,16 +128,17 @@ def fetch_bytes(url, timeout=20, retries=2, ua=UA_BROWSER):
             last_err = e
         try:
             curl_bin = "curl.exe" if os.name == "nt" else "curl"
-            r = subprocess.run(
-                [curl_bin, "-sL", "--max-time", str(timeout), "-H", f"User-Agent: {ua}", url],
-                capture_output=True,
-            )
+            cmd = [curl_bin, "-sL", "--connect-timeout", "8", "--max-time", str(timeout), "-H", f"User-Agent: {ua}"]
+            if os.name == "nt":
+                cmd.append("--ssl-no-revoke")
+            cmd.append(url)
+            r = subprocess.run(cmd, capture_output=True, timeout=timeout + 4)
             if r.returncode == 0 and r.stdout:
                 return r.stdout
         except Exception as e:
             last_err = e
         if attempt < retries:
-            time.sleep(0.5)
+            time.sleep(0.4)
     raise RuntimeError(f"Failed to fetch {url[:80]}: {last_err}")
 
 
@@ -170,7 +171,7 @@ def load_feed():
             pass
     return {
         "schemaVersion": 3,
-        "schedule": "GitHub Actions Daily 08:37 + 09:23 Asia/Shanghai (00:37 / 01:23 UTC)",
+        "schedule": "GitHub Actions Daily 07:17 CST (+ 07:53 / 08:13 backup, pre-00:00 UTC peak)",
         "dailyQuota": 15,
         "aiQuota": 13,
         "designQuota": 2,
@@ -1222,7 +1223,7 @@ def main():
         return
 
     feed["schemaVersion"] = 3
-    feed["schedule"] = "GitHub Actions Daily 08:37 + 09:23 Asia/Shanghai (00:37 / 01:23 UTC)"
+    feed["schedule"] = "GitHub Actions Daily 07:17 CST (+ 07:53 / 08:13 backup, pre-00:00 UTC peak)"
     feed["dailyQuota"] = total_target
     feed["aiQuota"] = ai_quota
     feed["designQuota"] = design_quota
