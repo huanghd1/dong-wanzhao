@@ -39,7 +39,7 @@ const state = {
   dailyMeta: {
     lastUpdatedAt: null,
     dailyQuota: 15,
-    lastRunSummary: "每日自动更新 15 部（高质量 AI 13 部 + 建筑/工业/美术/渲染/3D 展板精选 2 部，每部 1 动图 + 5 参考图）",
+    lastRunSummary: "每日自动更新 15 部（顶尖前沿 AI 13 部：偏 Claude 与游戏并兼顾网页/App + 建筑/工业/美术/渲染/3D 精选 2 部，每部 1 动图 + 5 作品图）",
   },
   filter: "",
   selectedId: null,
@@ -250,7 +250,7 @@ async function syncDailyFeed(manual = false) {
     state.dailyMeta = {
       lastUpdatedAt: feed.lastUpdatedAt || null,
       dailyQuota: feed.dailyQuota || 15,
-      lastRunSummary: feed.lastRunSummary || "每日自动更新 15 部（高质量 AI 13 部 + 建筑/工业/美术/渲染/3D 展板精选 2 部，每部 1 动图 + 5 参考图）",
+      lastRunSummary: feed.lastRunSummary || "每日自动更新 15 部（顶尖前沿 AI 13 部：偏 Claude 与游戏并兼顾网页/App + 建筑/工业/美术/渲染/3D 精选 2 部，每部 1 动图 + 5 作品图）",
     };
 
     const incoming = Array.isArray(feed.items) ? feed.items : [];
