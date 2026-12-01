@@ -284,16 +284,19 @@ async function syncDailyFeed(manual = false) {
         existingById.set(raw.id, itemData);
         added++;
       } else {
-        // Keep user status/priority/starred edits, refresh content & routing metadata cleanly
-        for (const field of ["title", "domain", "essence", "sourceUrl", "category", "modelFamily", "modelName", "discoveredDate", "subKind", "notesLabel"]) {
+        // Keep user status/priority/starred edits, refresh content, DNA, prompts & routing metadata cleanly
+        for (const field of ["title", "domain", "essence", "sourceUrl", "demoUrl", "originalPrompt", "category", "modelFamily", "modelName", "discoveredDate", "subKind", "notesLabel"]) {
           if (raw[field] !== undefined && prev[field] !== raw[field]) {
             prev[field] = raw[field];
             metaUpdated++;
           }
         }
-        if (Array.isArray(raw.labels)) prev.labels = raw.labels;
-        if (Array.isArray(raw.dna)) prev.dna = raw.dna;
-        if (Array.isArray(raw.notes)) prev.notes = raw.notes;
+        for (const arrField of ["labels", "dna", "notes"]) {
+          if (Array.isArray(raw[arrField]) && JSON.stringify(prev[arrField] || []) !== JSON.stringify(raw[arrField])) {
+            prev[arrField] = raw[arrField];
+            metaUpdated++;
+          }
+        }
       }
     }
 
@@ -469,7 +472,7 @@ function renderDailyBar() {
     state.view === "daily"
       ? `<div class="daily-meta">
           <span class="daily-dot" aria-hidden="true"></span>
-          <span>每日 09:00 自动更新 ${quota} 部（AI 10 + 建筑/工业/美术/渲染/3D 展板 5）· 上次：${esc(stamp)}</span>
+          <span>每日自动更新 ${quota} 部（前沿 AI 13 + 建筑/工业/美术/渲染/3D 2）· 上次：${esc(stamp)}</span>
           <button type="button" class="ghost-btn" data-action="refresh-daily">刷新列表</button>
         </div>`
       : state.view === "awards"
@@ -658,31 +661,41 @@ function renderInspector() {
           .join("") || "—"}</dd>
       </dl>
 
-      ${
-        it.dna?.length
+      ${(() => {
+        const designDna = filterDesignDna(it.dna);
+        return designDna.length
           ? `<section aria-labelledby="dna-h">
               <h3 id="dna-h" class="insp-section-title">设计 DNA（可直接喂给 Agent）</h3>
               <div class="dna-table">
-                ${it.dna
+                ${designDna
                   .map(([k, v]) => `<div class="dna-row"><span class="dna-key">${esc(k)}</span><span class="dna-val">${esc(v)}</span></div>`)
                   .join("")}
               </div>
             </section>`
-          : ""
-      }
+          : "";
+      })()}
 
       ${
         it.notes?.length
           ? `<section aria-labelledby="notes-h">
-              <h3 id="notes-h" class="insp-section-title">${esc(it.notesLabel || "备注")}</h3>
+              <h3 id="notes-h" class="insp-section-title">${esc(it.notesLabel || "红线 DON'T")}</h3>
               <ul class="note-list">${it.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
             </section>`
           : ""
       }
 
+      <details class="prompt-preview">
+        <summary>
+          <span>Agent 提示词预览（展开查看完整可复制 Prompt）</span>
+          <span class="prompt-preview-badge">${it.originalPrompt ? "含原版 Prompt" : "结构化 DNA"}</span>
+        </summary>
+        <pre class="prompt-code">${esc(buildAgentPrompt(it))}</pre>
+      </details>
+
       <div class="insp-actions">
         <button type="button" class="primary-btn" data-action="copy-prompt">复制 Agent 提示词</button>
         <button type="button" class="ghost-btn" data-action="toggle-star">${it.starred ? "取消加星" : "加星"} <kbd class="kbd">S</kbd></button>
+        ${it.demoUrl ? `<a class="ghost-btn" href="${esc(it.demoUrl)}" target="_blank" rel="noopener noreferrer">实机 Demo ↗</a>` : ""}
         ${it.sourceUrl ? `<a class="ghost-btn" href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer">打开来源 ↗</a>` : ""}
       </div>
     </div>`;
@@ -862,35 +875,73 @@ function toast(text, undoable) {
 }
 
 // ---------------- Agent prompt copy ----------------
+const META_DNA_KEYS = new Set(["来源渠道", "模型家族", "自动归属", "图集规范", "精选指标", "作者 / 机构"]);
+
+function filterDesignDna(dna) {
+  if (!Array.isArray(dna)) return [];
+  return dna.filter((row) => Array.isArray(row) && row.length >= 2 && row[0] && row[1] && !META_DNA_KEYS.has(row[0]));
+}
+
 function buildAgentPrompt(it) {
+  const designDna = filterDesignDna(it.dna);
+  const itemRefs = refsMap[it.id] || [];
   const lines = [
-    `# 设计参考：${it.key} · ${it.title}`,
+    `# Agent 设计与复刻参考：${it.key} · ${it.title}`,
     `领域：${it.domain}`,
     ...(it.category && CATEGORY_LABELS[it.category] ? [`品类：${CATEGORY_LABELS[it.category]}`] : []),
     ...(it.modelName ? [`原作品模型：${it.modelName}`] : []),
-    `本质：${it.essence}`,
+    ...(it.sourceUrl ? [`参考来源：${it.sourceUrl}`] : []),
+    ...(it.demoUrl ? [`实机 Demo：${it.demoUrl}`] : []),
+    `核心本质：${it.essence}`,
   ];
   if (it.vault) lines.push(`请先完整阅读 design-vault/${it.vault}/DESIGN.md 并引入同目录 tokens.css。`);
-  if (it.dna?.length) {
+  if (designDna.length) {
     lines.push("", "## 必须遵守的设计 DNA");
-    for (const [k, v] of it.dna) lines.push(`- ${k}：${v}`);
+    for (const [k, v] of designDna) lines.push(`- ${k}：${v}`);
+  }
+  if (it.originalPrompt && String(it.originalPrompt).trim()) {
+    lines.push("", "## 原版 Prompt / 复刻实现蓝图", String(it.originalPrompt).trim());
   }
   if (it.notes?.length) {
-    lines.push("", `## ${it.notesLabel || "备注"}`);
+    lines.push("", `## ${it.notesLabel || "红线 DON'T"}`);
     for (const n of it.notes) lines.push(`- ${n}`);
   }
-  lines.push("", "完成后请在浏览器截图自检，对照以上条目逐条验收。");
+  if (itemRefs.length) {
+    lines.push("", `## 同作品参考图集（共 ${Math.min(itemRefs.length, 6)} 张）`);
+    for (const r of itemRefs.slice(0, 6)) {
+      lines.push(`- [${r.tag || "参考"}] ${r.title}：${r.caption || ""}`);
+    }
+  }
+  lines.push(
+    "",
+    "## 交付验收清单",
+    "- 严格对齐上述实测色板 HEX、字阶/材质层级与交互节奏，不擅自加多余装饰。",
+    "- 完成后请在浏览器（桌面端 + 移动端）实机截图自检，逐条对照以上 DNA 与红线验收。"
+  );
   return lines.join("\n");
 }
 
 async function copyPrompt(id) {
   const it = getItem(id);
   if (!it) return;
+  const text = buildAgentPrompt(it);
   try {
-    await navigator.clipboard.writeText(buildAgentPrompt(it));
-    toast(`已复制 ${it.key} 的 Agent 提示词`, false);
+    await navigator.clipboard.writeText(text);
+    toast(`已复制 ${it.key} 的完整 Agent 提示词`, false);
   } catch {
-    toast("复制失败，请检查剪贴板权限", false);
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0;pointer-events:none;";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      toast(ok ? `已复制 ${it.key} 的完整 Agent 提示词` : "复制失败，请展开上方预览手动复制", false);
+    } catch {
+      toast("复制失败，请展开上方预览手动复制", false);
+    }
   }
 }
 

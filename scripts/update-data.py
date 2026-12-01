@@ -32,6 +32,7 @@ Usage:
   python scripts/update-data.py --dry-run
 """
 import argparse
+import colorsys
 import datetime
 import html
 import io
@@ -536,17 +537,341 @@ def decode_mp4_frames(mp4_bytes, num_frames=22, max_w=1200):
         return frames, [per_dur_ms] * len(frames), (nat_w, nat_h)
 
 
+_FABLE52_CATALOG = None
+_VF_SPEC_CACHE = {}
+LIVE_PAGES_BASE = "https://huanghd1.github.io/dong-wanzhao/"
+
+
+def _read_js_string_at(text, start_idx):
+    """Read a JS double-quoted string or template backtick literal starting at start_idx."""
+    n = len(text)
+    if start_idx >= n or text[start_idx] not in ('"', "`"):
+        return "", start_idx
+    quote = text[start_idx]
+    out = []
+    i = start_idx + 1
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n:
+            nxt = text[i + 1]
+            if nxt == "n":
+                out.append("\n")
+            elif nxt == "r":
+                pass
+            elif nxt == "t":
+                out.append("\t")
+            elif nxt == "u" and i + 5 < n and re.match(r"[0-9a-fA-F]{4}", text[i + 2 : i + 6]):
+                out.append(chr(int(text[i + 2 : i + 6], 16)))
+                i += 6
+                continue
+            else:
+                out.append(nxt)
+            i += 2
+            continue
+        if ch == quote:
+            return "".join(out), i + 1
+        out.append(ch)
+        i += 1
+    return "".join(out), i
+
+
+def _extract_js_str_field(chunk, key):
+    m = re.search(rf'(?<![A-Za-z0-9_]){re.escape(key)}:(["`])', chunk)
+    if not m:
+        return ""
+    val, _ = _read_js_string_at(chunk, m.start(1))
+    return val.strip()
+
+
+def fetch_skillry_fable52_catalog():
+    """Fetch & parse skillry.dev's fable52-videos-data bundle once per run (verbatim prompts, postText, titleZh, demoUrl, 1080p MP4)."""
+    global _FABLE52_CATALOG
+    if _FABLE52_CATALOG is not None:
+        return _FABLE52_CATALOG
+    catalog = {}
+    try:
+        index_html = fetch_text("https://skillry.dev/ai-videos/fable5-2", timeout=16)
+        m_js = re.search(r"/assets/fable52-videos-data-[A-Za-z0-9_-]+\.js", index_html or "")
+        js_url = f"https://skillry.dev{m_js.group(0)}" if m_js else ""
+        js_txt = fetch_text(js_url, timeout=22) if js_url else ""
+        if js_txt:
+            parts = js_txt.split('{slug:"')
+            for part in parts[1:]:
+                slug, _ = _read_js_string_at('"' + part, 0)
+                if not slug:
+                    continue
+                rec = {
+                    "slug": slug,
+                    "title": _extract_js_str_field(part, "title"),
+                    "titleZh": _extract_js_str_field(part, "titleZh"),
+                    "authorHandle": _extract_js_str_field(part, "authorHandle"),
+                    "postUrl": _extract_js_str_field(part, "postUrl"),
+                    "postText": _extract_js_str_field(part, "postText"),
+                    "category": _extract_js_str_field(part, "category"),
+                    "videoKey": _extract_js_str_field(part, "videoKey"),
+                    "demoUrl": _extract_js_str_field(part, "demoUrl"),
+                    "promptText": "",
+                }
+                m_w = re.search(r"(?<![A-Za-z0-9_])width:(\d+)", part)
+                m_h = re.search(r"(?<![A-Za-z0-9_])height:(\d+)", part)
+                m_d = re.search(r"(?<![A-Za-z0-9_])durationSeconds:(\d+(?:\.\d+)?)", part)
+                if m_w:
+                    rec["width"] = int(m_w.group(1))
+                if m_h:
+                    rec["height"] = int(m_h.group(1))
+                if m_d:
+                    rec["durationSeconds"] = float(m_d.group(1))
+                m_pr = re.search(r'prompt:\{text:(["`])', part)
+                if m_pr:
+                    ptxt, _ = _read_js_string_at(part, m_pr.start(1))
+                    rec["promptText"] = ptxt.strip().strip('"').strip()
+                catalog[slug.lower()] = rec
+            print(f"    [dna] Loaded skillry.dev Fable 5.2 catalog: {len(catalog)} entries", flush=True)
+    except Exception as e:
+        print(f"    [WARN] skillry catalog load failed: {e}", file=sys.stderr, flush=True)
+    _FABLE52_CATALOG = catalog
+    return _FABLE52_CATALOG
+
+
+def fetch_vibefather_specs(slug):
+    """Fetch real DESIGN.md & prompt.md from awesome-vibe-coding-websites for a VibeFather template slug."""
+    key = (slug or "").strip().lower()
+    if not key:
+        return {}
+    if key in _VF_SPEC_CACHE:
+        return _VF_SPEC_CACHE[key]
+
+    base = f"https://raw.githubusercontent.com/liyupi/awesome-vibe-coding-websites/main/templates/{key}"
+    design_md = fetch_text(f"{base}/DESIGN.md", timeout=12)
+    if design_md.startswith("404"):
+        design_md = ""
+    prompt_md = fetch_text(f"{base}/prompt.md", timeout=12)
+    if prompt_md.startswith("404"):
+        prompt_md = ""
+    if not prompt_md:
+        prompt_md = fetch_text(f"{base}/PROMPT.md", timeout=10)
+        if prompt_md.startswith("404"):
+            prompt_md = ""
+
+    spec = {
+        "colors": [],
+        "fonts": [],
+        "brief": "",
+        "layout": "",
+        "motion": "",
+        "redlines": [],
+        "originalPrompt": "",
+    }
+
+    if design_md:
+        # 1. Named YAML color tokens
+        named_colors = []
+        in_colors = False
+        for line in design_md.splitlines():
+            s = line.strip()
+            if re.match(r"^colors:\s*$", s):
+                in_colors = True
+                continue
+            if in_colors:
+                if line and not line[0].isspace():
+                    in_colors = False
+                else:
+                    mc = re.match(r'^([a-zA-Z0-9_-]+):\s*"?(#[0-9A-Fa-f]{6})"?', s)
+                    if mc:
+                        tok, hx = mc.group(1), mc.group(2).upper()
+                        if all(x[1] != hx for x in named_colors):
+                            named_colors.append((tok, hx))
+        if not named_colors:
+            for hx in list(dict.fromkeys(re.findall(r"#[0-9A-Fa-f]{6}\b", design_md)))[:6]:
+                named_colors.append(("", hx.upper()))
+        spec["colors"] = named_colors[:6]
+
+        # 2. Typography families & weights
+        fonts = []
+        for mf in re.finditer(r'family:\s*"([^"]{2,48})"(?:,\s*weights:\s*\[([^\]]+)\])?', design_md):
+            fam = mf.group(1).strip()
+            wts = re.sub(r"\s+", "", mf.group(2) or "").replace(",", "/")
+            entry = f"{fam}（{wts}）" if wts else fam
+            if not any(fam.lower() in existing.lower() for existing in fonts):
+                fonts.append(entry)
+        if not fonts:
+            for mf in re.finditer(r"(?:font-family|display|heading|body|mono)[^\n:]*[:：]\s*`?([A-Za-z][A-Za-z0-9\s,'\"-]+)`?", design_md, re.I):
+                val = mf.group(1).strip().strip("`'\" ")
+                if 2 <= len(val) <= 44 and val not in fonts:
+                    fonts.append(val)
+        spec["fonts"] = fonts[:4]
+
+        # 3. Extract markdown body sections for layout / motion / guardrails
+        body = re.sub(r"^---[\s\S]*?---\s*", "", design_md).strip()
+        cur_sec = ""
+        layout_pts, motion_pts, redline_pts = [], [], []
+        for raw_line in body.splitlines():
+            s = raw_line.strip()
+            if s.startswith("## "):
+                cur_sec = s[3:].strip().lower()
+                continue
+            if not s or s.startswith("#") or s.startswith("```"):
+                continue
+            cleaned = re.sub(r"^[-*•]\s*", "", s)
+            cleaned = re.sub(r"\*\*([^*]+)\*\*", r"\1", cleaned)
+            cleaned = re.sub(r"`([^`]+)`", r"\1", cleaned).strip()
+            if len(cleaned) < 12:
+                continue
+            if any(k in cur_sec for k in ("avoid", "don't", "dont", "anti", "never", "guardrail", "constraint")) or re.match(r"^(?:never|avoid|don't|do not)\b", cleaned, re.I):
+                if len(redline_pts) < 3:
+                    redline_pts.append(cleaned[:140])
+            elif any(k in cur_sec for k in ("motion", "animation", "interaction", "micro", "hover", "3d", "canvas", "shader")):
+                if len(motion_pts) < 2:
+                    motion_pts.append(cleaned[:130])
+            elif any(k in cur_sec for k in ("layout", "section", "structure", "grid", "spacing", "hero", "composition", "overview")):
+                if len(layout_pts) < 2:
+                    layout_pts.append(cleaned[:130])
+        spec["layout"] = "；".join(layout_pts)[:180]
+        spec["motion"] = "；".join(motion_pts)[:180]
+        spec["redlines"] = redline_pts
+
+    if prompt_md:
+        # Extract ## Brief and build clean compact executable prompt (<= 1350 chars)
+        m_brief = re.search(r"##\s*Brief\s*\n+([\s\S]+?)(?=\n##\s|\Z)", prompt_md, re.I)
+        if m_brief:
+            brief_clean = re.sub(r"\s+", " ", m_brief.group(1)).strip()
+            spec["brief"] = brief_clean[:240]
+        # Clean markdown keeping structure up to 1350 chars at paragraph boundary
+        cleaned_prompt = prompt_md.strip()
+        if len(cleaned_prompt) > 1350:
+            cut = cleaned_prompt[:1350]
+            nl = cut.rfind("\n\n")
+            if nl > 850:
+                cut = cut[:nl]
+            cleaned_prompt = cut.rstrip() + "\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
+        spec["originalPrompt"] = cleaned_prompt
+
+    _VF_SPEC_CACHE[key] = spec
+    return spec
+
+
+def extract_visual_palette(refs, allow_remote_fallback=False):
+    """Measure real dominant #HEX swatches & lighting mood directly from the work's own HD static frames."""
+    imgs = []
+    static_refs = [r for r in (refs or []) if (r.get("src") or "").lower().endswith((".jpg", ".jpeg", ".png"))]
+    candidates = static_refs[:3] if static_refs else (refs or [])[:1]
+    for r in candidates:
+        rel = (r.get("src") or "").lstrip("./")
+        if not rel:
+            continue
+        fp = ROOT / rel
+        if fp.exists():
+            try:
+                with Image.open(fp) as im:
+                    imgs.append(im.convert("RGB").resize((160, 100), Image.Resampling.BILINEAR))
+            except Exception:
+                continue
+        elif allow_remote_fallback and not imgs:
+            try:
+                raw = fetch_bytes(LIVE_PAGES_BASE + rel, timeout=14, retries=0, max_bytes=4 * 1024 * 1024)
+                with Image.open(io.BytesIO(raw)) as im:
+                    imgs.append(im.convert("RGB").resize((160, 100), Image.Resampling.BILINEAR))
+            except Exception:
+                continue
+
+    if not imgs:
+        return None
+
+    # Combine sampled images into one strip so palette reflects the whole work consistently
+    strip = Image.new("RGB", (160 * len(imgs), 100))
+    for i, im in enumerate(imgs):
+        strip.paste(im, (i * 160, 0))
+
+    # Measure mean luminance & saturation
+    small = strip.resize((96, 32), Image.Resampling.BILINEAR)
+    px = list(small.get_flattened_data() if hasattr(small, "get_flattened_data") else small.getdata())
+    lums, sats = [], []
+    for r, g, b in px:
+        _, l_val, s_val = colorsys.rgb_to_hls(r / 255.0, g / 255.0, b / 255.0)
+        lums.append(l_val)
+        sats.append(s_val)
+    avg_l = sum(lums) / max(len(lums), 1)
+    avg_s = sum(sats) / max(len(sats), 1)
+    lum_spread = (max(lums) - min(lums)) if lums else 0.5
+
+    if avg_l < 0.28:
+        mood = "暗场高对比" if lum_spread > 0.55 else "深色沉浸影棚"
+    elif avg_l > 0.68:
+        mood = "高明度明快" if avg_s > 0.25 else "浅色编辑极简"
+    else:
+        mood = "高饱和撞色" if avg_s > 0.36 else "中性光影层次"
+
+    q = strip.quantize(colors=16, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette() or []
+    counts = sorted(q.getcolors() or [], reverse=True)
+
+    swatches = []
+    for cnt, idx in counts:
+        if idx * 3 + 2 >= len(pal):
+            continue
+        rgb = (pal[idx * 3], pal[idx * 3 + 1], pal[idx * 3 + 2])
+        if any(sum(abs(a - b) for a, b in zip(rgb, prev[1])) < 48 for prev in swatches):
+            continue
+        h_v, l_v, s_v = colorsys.rgb_to_hls(rgb[0] / 255.0, rgb[1] / 255.0, rgb[2] / 255.0)
+        chroma = s_v * (1.0 - abs(2.0 * l_v - 1.0))
+        swatches.append((cnt, rgb, l_v, chroma, f"#{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}"))
+        if len(swatches) >= 8:
+            break
+
+    if not swatches:
+        return None
+
+    base = swatches[0]
+    others = swatches[1:]
+    accent = max(others, key=lambda x: x[3]) if others else None
+    if accent and accent[3] < 0.14:
+        accent = None
+    light = max(swatches, key=lambda x: x[2])
+    dark = min(swatches, key=lambda x: x[2])
+
+    ordered = []
+    seen_hx = set()
+
+    def add_sw(label, sw):
+        if sw and sw[4] not in seen_hx:
+            seen_hx.add(sw[4])
+            ordered.append(f"{label} {sw[4]}")
+
+    add_sw("主底", base)
+    if avg_l < 0.45:
+        add_sw("高光/文字", light)
+    else:
+        add_sw("深墨", dark)
+    if accent:
+        add_sw("核心强调", accent)
+    for sw in others:
+        if len(ordered) >= 5:
+            break
+        add_sw("辅色", sw)
+
+    return {
+        "mood": mood,
+        "summary": f"{mood} · " + " / ".join(ordered[:5]),
+        "hexes": [s[4] for s in swatches[:5]],
+        "is_dark": avg_l < 0.42,
+    }
+
+
 def resolve_skillry_hd_mp4(page_url):
-    """Fetch full 1080p MP4 (w1920.mp4 / video.*.mp4) from skillry.dev Fable 5.2 showcase page."""
+    """Fetch full 1080p MP4 (w1920.mp4 / video.*.mp4) from skillry.dev Fable 5.2 showcase catalog or page."""
     if "skillry.dev/ai-videos/fable5-2/" not in (page_url or ""):
         return ""
+    slug = page_url.split("?")[0].rstrip("/").rsplit("/fable5-2/", 1)[-1].lower()
+    cat = fetch_skillry_fable52_catalog()
+    rec = cat.get(slug)
+    if rec and rec.get("videoKey"):
+        return f"https://media.skillry.dev/{rec['videoKey'].lstrip('/')}"
     page = fetch_text(page_url, timeout=14)
     if not page:
         return ""
     mp4s = sorted(set(re.findall(r'https://media\.skillry\.dev/fable-5-2/[^\s"\'<>\\]+?\.mp4', page)))
     if not mp4s:
         return ""
-    # Prefer standard HD video.<hash>.mp4 (~3-10MB, 720p-1080p) or w1920.mp4
     non_1920 = [u for u in mp4s if ".w1920." not in u]
     return non_1920[0] if non_1920 else mp4s[0]
 
@@ -1250,6 +1575,340 @@ def cleanup_prefix(prefix):
             pass
 
 
+META_DNA_KEYS = {"来源渠道", "模型家族", "自动归属", "图集规范", "精选指标", "作者 / 机构"}
+
+
+def _detect_tech_signals(blob):
+    """Detect concrete technical / visual / rendering architecture traits from work text."""
+    b = (blob or "").lower()
+    traits = []
+    checks = [
+        (r"ray\s*trac|path\s*trac|bryce|caustic|refraction", "纯代码光线追踪 / 折射反射着色器（零外部 3D 资产）"),
+        (r"three\.?js|webgl|glsl|shader|r3f", "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线"),
+        (r"geometry\s*nodes|(?<!no\s)\bblender\b(?!\s*(?:なし|無し))|\bcycles\b|\beevee\b", "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染"),
+        (r"voxel|isometric|low[- ]?poly|minecraft", "等轴测 / 体素（Voxel）模块化场景构建与软阴影布光"),
+        (r"configurator|car|porsche|headphone|watch|product\s+launch|gadget", "3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动"),
+        (r"synth|sound\s*design|audio|piano|music|keyboard|chord|rhythm", "WebAudio 实时声音合成 + 触感按键光影与声画帧级同步"),
+        (r"ascii|terminal|cli|tui|retro|crt|pixel", "字符/像素栅格着色渲染，高对比等宽视觉秩序"),
+        (r"fps|first[- ]?person|shooter|battle|dungeon|delivery|racing|ski|game|platformer|arcade", "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"),
+        (r"landing\s+page|editorial|portfolio|dashboard|saas|workspace|kanban|calendar", "清晰网格分栏与渐进式信息披露（L0→L1→L2）"),
+        (r"timber|wood|concrete|courtyard|house|villa|pavilion|facade|brick|architect|building", "建筑材质诚实表达、自然采光路径与体量比例秩序"),
+        (r"walkman|cnc|lathe|robot|camera|industrial|chair|lamp|bike|hardware|mechanical", "硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝"),
+        (r"embroid|sculpt|ceramic|painting|installation|kinetic|textile|paper|glass|art", "手作/装置微观肌理、主体负空间留白与博物馆级定向布光"),
+    ]
+    for pat, desc in checks:
+        if re.search(pat, b, re.I):
+            traits.append(desc)
+    return traits
+
+
+def _category_redlines(cat, blob=""):
+    """Return concrete, actionable engineering/design redlines (DON'T) tailored to the work's discipline."""
+    b = (blob or "").lower()
+    if cat == "game":
+        return [
+            "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+            "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+            "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导",
+        ]
+    if cat == "app":
+        return [
+            "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+            "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+            "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐",
+        ]
+    if cat in ("web", "product"):
+        if "configurator" in b or "3d" in b:
+            return [
+                "3D 选配切换材质/配色/细节必须零延迟实时反映在主舞台与价格上，绝不整页刷新或卡顿掉帧",
+                "文案与操控面板必须与 3D 主视觉错位排布，禁止文字直接叠压在模型高光焦点区域",
+                "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案",
+            ]
+        return [
+            "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+            "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+            "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈",
+        ]
+    if cat == "design":
+        return [
+            "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+            "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+            "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线",
+        ]
+    if cat == "architecture":
+        return [
+            "建筑表现严禁过度广角导致立面竖线严重倾斜，需保持建筑摄影级透视校正与真实尺度参考",
+            "自然光影与室内外材质过渡（木/混凝土/石材/玻璃）必须遵循真实物理反射与漫射逻辑，避免塑料感",
+            "空间叙事需按「环境关系 → 立面体量 → 细部节点 → 室内光影」层层推进，避免孤立贴图堆砌",
+        ]
+    if cat in ("product3d", "industrial"):
+        return [
+            "工业/商品 3D 展板必须使用 70–100mm 等效长焦零畸变机位，严禁广角拍出变形廉价感",
+            "硬表面金属/车漆/塑胶禁止平铺环境光导致发灰，需用窄条高对比影棚反光板拉出锋利高光渐变与倒角高光",
+            "主体底部必须保留细腻接触阴影（Contact Shadow），接缝、铭牌、按键与内部光学结构需建出真实几何细节",
+        ]
+    if cat == "render":
+        return [
+            "3D 渲染必须建立清晰主光/轮廓光/环境补光三层布光，避免全局均匀亮光破坏立体纵深与空气透视",
+            "程序化资产（如 Geometry Nodes/散射群组）需加入微尺度随机扰动与表面磨损 Roughness 贴图，消除机械重复感",
+            "构图严格遵循三分法或等轴测呼吸留白，确保前景/中景/背景层次分明且聚焦核心主体",
+        ]
+    # art / spatial
+    return [
+        "艺术与空间呈现必须保留充分的负空间（Negative Space）让材质肌理与造型剪影成为绝对主角",
+        "定向光与微距景深需突出表面工艺质感（纤维/雕塑/陶瓷/光影折射），避免过度锐化与过饱和失真",
+        "整组画面保持统一的色温基调与展陈秩序，不为追求热闹叠加破坏氛围的多余界面装饰",
+    ]
+
+
+def synthesize_rich_dna_and_prompt(
+    *,
+    title,
+    cat,
+    source,
+    source_url,
+    model_name="",
+    model_family="",
+    description="",
+    refs=None,
+    labels=None,
+    author="",
+    likes=None,
+    views=None,
+    allow_remote_palette=False,
+):
+    """
+    Build authentic, Agent-ready Design DNA (4 concrete rows), actionable redline notes,
+    optional upgraded essence, demoUrl, and executable originalPrompt for ANY work.
+    NEVER emits scraper metadata ('来源渠道', '模型家族', '自动归属', '图集规范') inside dna!
+    """
+    cat_cn = CATEGORY_META.get(cat, "设计")
+    url_l = (source_url or "").lower()
+    palette = extract_visual_palette(refs or [], allow_remote_fallback=allow_remote_palette)
+    palette_str = palette["summary"] if palette else (
+        "暗场高对比 · 建议采用低明度近黑基底搭配 1–2 个高纯度功能强调色"
+        if cat in ("game", "render", "design", "product3d")
+        else "中性高对比 · 建议以克制中性底色托起主体材质与核心视觉锚点"
+    )
+
+    # ---------- Case 1: VibeFather (real DESIGN.md + prompt.md from awesome-vibe-coding-websites) ----------
+    if "vibefather.ai/templates/" in url_l or source == "VibeFather":
+        slug = ""
+        if "/templates/" in url_l:
+            slug = url_l.split("?")[0].rstrip("/").rsplit("/templates/", 1)[-1]
+        spec = fetch_vibefather_specs(slug)
+        colors_list = spec.get("colors") or []
+        if colors_list:
+            color_dna = " / ".join(f"{k} {hx}" if k else hx for k, hx in colors_list[:6])
+        else:
+            color_dna = palette_str
+
+        fonts_list = spec.get("fonts") or []
+        if fonts_list:
+            font_dna = " · ".join(fonts_list[:3])
+        else:
+            font_dna = (
+                "几何展示无衬线（700/800）+ 正文 Inter + 数值/代码 JetBrains Mono（tabular-nums）"
+                if cat in ("game", "app", "product")
+                else "高对比展示字体（Display 600–800）+ 易读无衬线正文 + 等宽技术标签"
+            )
+
+        traits = _detect_tech_signals(f"{title} {description} {spec.get('brief', '')} {' '.join(labels or [])}")
+        layout_dna = (
+            spec.get("brief")
+            or spec.get("layout")
+            or (traits[0] if traits else f"围绕「{title}」构建单页式高完成度 {cat_cn} 体验，首屏即呈现核心视觉与可操作主体")
+        )[:175]
+        motion_dna = (
+            spec.get("motion")
+            or (traits[1] if len(traits) > 1 else traits[0] if traits else "微交互响应 ≤ 160ms，状态切换平滑联动并做好移动端自适应与降动效兜底")
+        )[:175]
+
+        dna = [
+            ["核心色板", color_dna],
+            ["字体体系", font_dna],
+            ["核心结构与交互", layout_dna],
+            ["动效与质感护栏", motion_dna],
+        ]
+        notes = list(spec.get("redlines") or [])
+        for fallback_n in _category_redlines(cat, f"{title} {description}"):
+            if len(notes) >= 3:
+                break
+            if fallback_n not in notes:
+                notes.append(fallback_n)
+
+        orig_prompt = spec.get("originalPrompt") or (
+            f"请参考「{title}」构建一个高完成度的 {cat_cn} 作品。\n\n"
+            f"【核心目标】{description or title}\n"
+            f"【视觉色板】{color_dna}\n"
+            f"【字体体系】{font_dna}\n"
+            f"【结构与交互】{layout_dna}\n"
+            f"【动效与细节】{motion_dna}"
+        )
+        upgraded_essence = (
+            spec.get("brief")[:180]
+            if spec.get("brief") and (not description or "VibeFather 精选" in description or len(description) < 40)
+            else description
+        )
+        return {
+            "dna": dna,
+            "notes": notes[:3],
+            "notesLabel": "复刻红线 DON'T",
+            "originalPrompt": orig_prompt,
+            "essence": upgraded_essence,
+            "demoUrl": "",
+        }
+
+    # ---------- Case 2: Claude Fable 5.2 (skillry.dev structured catalog with verbatim prompt & postText) ----------
+    if "skillry.dev/ai-videos/fable5-2/" in url_l or source == "Fable5.2-Showcase":
+        slug = url_l.split("?")[0].rstrip("/").rsplit("/fable5-2/", 1)[-1] if "/fable5-2/" in url_l else ""
+        rec = fetch_skillry_fable52_catalog().get(slug, {})
+        title_zh = rec.get("titleZh") or ""
+        post_text = re.sub(r"\s+", " ", rec.get("postText") or "").strip()
+        verbatim_prompt = (rec.get("promptText") or "").strip()
+        handle = f"@{rec['authorHandle']}" if rec.get("authorHandle") else (author or "")
+        demo_url = rec.get("demoUrl") or ""
+        w, h = rec.get("width", 0), rec.get("height", 0)
+        dur = rec.get("durationSeconds", 0)
+
+        blob = f"{title} {title_zh} {post_text} {verbatim_prompt} {description}"
+        traits = _detect_tech_signals(blob)
+        tech_dna = "；".join(traits[:2]) if traits else (
+            "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        )
+
+        if verbatim_prompt:
+            prompt_core = re.sub(r"\s+", " ", verbatim_prompt)[:175]
+            dna_prompt_row = ["原版 Prompt 精要", prompt_core]
+        elif post_text:
+            dna_prompt_row = ["原创作思路（作者实录）", f"{handle + '：' if handle else ''}{post_text[:160]}"]
+        else:
+            dna_prompt_row = ["核心构想与目标", f"{title_zh or title}（由 {model_name or 'Claude Fable 5.2'} 端到端代码生成）"]
+
+        if w and h:
+            ratio_tag = "横屏影院 16:9" if w > h * 1.3 else ("竖屏全画幅 9:16" if h > w * 1.3 else "方画幅/紧凑视口")
+            dur_tag = f" · 演示节奏 {dur:.0f}s" if dur else ""
+            frame_dna = f"原生 {w}×{h}（{ratio_tag}{dur_tag}），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        else:
+            frame_dna = "16:9 满画幅主体构图，首帧即呈现高辨识度核心场景，HUD/辅助控件面积克制在 10% 以内"
+
+        dna = [
+            ["实测视觉色板", palette_str],
+            dna_prompt_row,
+            ["渲染与交互架构", tech_dna],
+            ["画面与节奏规范", frame_dna],
+        ]
+        notes = _category_redlines(cat, blob)
+
+        # Build executable Agent Prompt (preserving verbatim prompt when upstream provides it!)
+        prompt_blocks = []
+        if verbatim_prompt:
+            prompt_blocks.append(f"【原版实测 Prompt（{handle or 'Claude Fable 5.2'}）】\n{verbatim_prompt}")
+        prompt_blocks.append(
+            f"【复刻实现蓝图 · {title_zh or title}】\n"
+            f"请使用代码端到端复刻「{title}」"
+            + (f"（{title_zh}）" if title_zh else "")
+            + f"的核心视觉与交互体验。\n"
+            + (f"- 原作者技术说明（{handle}）：{post_text[:260]}\n" if post_text else "")
+            + f"- 实测色板规范：{palette_str}\n"
+            + f"- 推荐技术架构：{tech_dna}\n"
+            + f"- 构图与性能要求：{frame_dna}\n"
+            + (f"- 可对照原版实机 Demo：{demo_url}\n" if demo_url else "")
+            + "- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
+        )
+
+        # Enrich generic essence with real Chinese title + author postText
+        upgraded_essence = description
+        if title_zh or post_text:
+            parts = []
+            if title_zh:
+                parts.append(f"{title_zh}。")
+            if post_text:
+                parts.append(f"作者 {handle} 实录：{post_text[:150]}")
+            elif not description or "前沿高赞实机作品" in description:
+                parts.append(f"Claude Fable 5.2 端到端代码生成的高完成度{cat_cn}实机作品。")
+            upgraded_essence = " ".join(parts).strip()
+
+        return {
+            "dna": dna,
+            "notes": notes[:3],
+            "notesLabel": "可迁移要点 & 避坑",
+            "originalPrompt": "\n\n".join(prompt_blocks),
+            "essence": upgraded_essence,
+            "demoUrl": demo_url,
+        }
+
+    # ---------- Case 3: Track B World Design / 3D / Blender / ArchDaily / Dezeen / Sketchfab / GitHub ----------
+    blob = f"{title} {description} {' '.join(labels or [])}"
+    traits = _detect_tech_signals(blob)
+    is_3d_or_design = cat in ("architecture", "industrial", "art", "render", "spatial", "product3d")
+
+    if cat == "architecture":
+        struct_row = ["建筑体量与空间秩序", (traits[0] if traits else "通过清晰立面比例、室内外灰空间过渡与自然采光动线建立建筑雕塑感") + f"（参考：{title[:48]}）"]
+        mat_row = ["材质与自然采光", "诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次"]
+        cam_row = ["摄影构图与机位", "建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事"]
+        notes_label = "设计精髓 & 避坑"
+    elif cat in ("product3d", "industrial"):
+        struct_row = ["工业造型与硬表面结构", traits[0] if traits else "遵循真实工业 CAD 比例、精密分缝线与 1–2mm 锐利结构倒角，杜绝圆润低模感"]
+        mat_row = ["PBR 材质与影棚布光", "区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光"]
+        cam_row = ["展板四机位规范", "70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底"]
+        notes_label = "3D 展板规范" if cat == "product3d" else "设计精髓 & 避坑"
+    elif cat == "render":
+        metric_note = f"（{likes} Likes 殿堂高赞）" if likes else ""
+        struct_row = ["3D 场景与建模结构", (traits[0] if traits else "高密度硬表面/程序化建模资产组合，前景中景远景建立明确尺度纵深") + metric_note]
+        mat_row = ["渲染材质与布光层次", "主光 + 边缘轮廓光 + 柔和环境补光三层布光，表面叠加微尺度纹理与物理高光衰减"]
+        cam_row = ["镜头焦点与氛围", "浅景深与空气透视聚焦视觉核心，确保暗部保留细节、高光不过曝"]
+        notes_label = "设计精髓 & 避坑"
+    elif cat in ("art", "spatial"):
+        struct_row = ["艺术构成与空间张力", traits[0] if traits else "极简负空间容器承托核心雕塑/装置/手作形态，强调轮廓剪影与韵律秩序"]
+        mat_row = ["表面肌理与光影氛围", "博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一"]
+        cam_row = ["展陈视角编排", "主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度"]
+        notes_label = "设计精髓 & 避坑"
+    else:
+        # GitHub Trending / other AI web/app/game/product tools
+        struct_row = ["核心架构与交互", traits[0] if traits else f"面向「{title}」构建高效、清晰、键盘友好的工程化交互界面"]
+        mat_row = ["字体与信息密度", "等宽数据字体（tabular-nums）+ 1px 细线分层 + 明度阶梯替代重阴影卡片"]
+        cam_row = ["体验闭环与性能", "零多余装饰、操作即时反馈 ≤ 100ms，兼顾桌面高密度与移动端可读性"]
+        notes_label = "复刻红线 DON'T"
+
+    dna = [
+        ["实测视觉色板", palette_str],
+        struct_row,
+        mat_row,
+        cam_row,
+    ]
+    notes = _category_redlines(cat, blob)
+
+    if is_3d_or_design:
+        orig_prompt = (
+            f"请以「{title}」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的{cat_cn}作品（或对应 3D/网页展板）。\n\n"
+            f"【核心参考】{description or title}\n"
+            f"【实测色板】{palette_str}\n"
+            f"【{struct_row[0]}】{struct_row[1]}\n"
+            f"【{mat_row[0]}】{mat_row[1]}\n"
+            f"【{cam_row[0]}】{cam_row[1]}\n"
+            f"【参考原站】{source_url}"
+        )
+    else:
+        orig_prompt = (
+            f"请参考「{title}」的设计语言与交互工程标准，完成一个高完成度的{cat_cn}实现。\n\n"
+            f"【核心定位】{description or title}\n"
+            f"【实测色板】{palette_str}\n"
+            f"【{struct_row[0]}】{struct_row[1]}\n"
+            f"【{mat_row[0]}】{mat_row[1]}\n"
+            f"【{cam_row[0]}】{cam_row[1]}"
+        )
+
+    return {
+        "dna": dna,
+        "notes": notes[:3],
+        "notesLabel": notes_label,
+        "originalPrompt": orig_prompt,
+        "essence": description,
+        "demoUrl": "",
+    }
+
+
 def build_item(cand, key, item_id, date_str, now_ms, idx, refs):
     cat = cand["category"]
     cat_cn = CATEGORY_META.get(cat, "设计")
@@ -1259,7 +1918,18 @@ def build_item(cand, key, item_id, date_str, now_ms, idx, refs):
         routed_views = ["daily", "product3d"] if cat == "product3d" else ["daily", "awards"]
         author = cand.get("author") or source
         likes = cand.get("likes")
-        metrics = f"{likes} Likes / {cand.get('views', 0)} Views" if likes is not None else f"{source} Featured"
+        enriched = synthesize_rich_dna_and_prompt(
+            title=cand["title"],
+            cat=cat,
+            source=source,
+            source_url=cand["url"],
+            description=cand.get("description") or f"来自 {source} 的每日高质单品{cat_cn}作品。",
+            refs=refs,
+            labels=cand.get("tags") or [],
+            author=author,
+            likes=likes,
+            views=cand.get("views"),
+        )
         item = {
             "id": item_id,
             "key": key,
@@ -1273,18 +1943,11 @@ def build_item(cand, key, item_id, date_str, now_ms, idx, refs):
             "priority": 1,
             "starred": False,
             "labels": list(dict.fromkeys([cat_cn, *(cand.get("tags") or [])]))[:4],
-            "essence": cand.get("description") or f"来自 {source} 的每日高质单品{cat_cn}作品（1 动图 + 5 作品图）。",
-            "dna": [
-                ["来源渠道", source],
-                ["作者 / 机构", author],
-                ["自动归属", f"{cat_cn}（自动同步至 {' / '.join(routed_views)}）"],
-                ["精选指标", f"{metrics} · 同作品 1 动图 + 5 作品图"],
-            ],
-            "notes": [
-                f"GitHub Actions 每日自动精选入库（来源：{source}），严格保证同一作品 1 张动态图 + 5 张高清作品图。",
-                "点击底部「打开来源 ↗」可查看高清原站完整报道或 3D 创作拆解。",
-            ],
-            "notesLabel": "自动采集说明",
+            "essence": enriched["essence"] or cand.get("description") or f"来自 {source} 的每日高质单品{cat_cn}作品。",
+            "dna": enriched["dna"],
+            "notes": enriched["notes"],
+            "notesLabel": enriched["notesLabel"],
+            "originalPrompt": enriched["originalPrompt"],
             "sourceUrl": cand["url"],
             "updatedAt": now_ms - idx * 1000,
             "refs": refs,
@@ -1297,6 +1960,17 @@ def build_item(cand, key, item_id, date_str, now_ms, idx, refs):
     mf = cand.get("modelFamily", "other")
     mn = cand.get("modelName", "Multi-Model AI")
     routed_views = compute_ai_routed_views(cat, mf)
+    enriched = synthesize_rich_dna_and_prompt(
+        title=cand["title"],
+        cat=cat,
+        source=source,
+        source_url=cand["url"],
+        model_name=mn,
+        model_family=mf,
+        description=cand.get("description") or f"来自 {source} 的前沿 AI {cat_cn}作品，由 {mn} 驱动构建。",
+        refs=refs,
+        labels=[cat_cn, mn, source],
+    )
     item = {
         "id": item_id,
         "key": key,
@@ -1312,25 +1986,90 @@ def build_item(cand, key, item_id, date_str, now_ms, idx, refs):
         "priority": 1 if cat == "game" else 2,
         "starred": False,
         "labels": list(dict.fromkeys([cat_cn, mn, source]))[:4],
-        "essence": cand.get("description") or f"来自 {source} 的前沿 AI {cat_cn}作品，由 {mn} 驱动构建（1 动图 + 5 作品图）。",
-        "dna": [
-            ["来源渠道", source],
-            ["模型家族", f"{mn}（{'Claude 系列' if mf == 'claude' else '其他顶尖模型'}）"],
-            ["自动归属", f"{cat_cn} · {' / '.join(routed_views)}"],
-            ["图集规范", "同作品 1 张动态录屏 + 5 张高清作品图"],
-        ],
-        "notes": [
-            f"GitHub Actions 每日自动采集入库（来源：{source}），点击底部「打开来源 ↗」可体验原站实机。",
-            "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。",
-        ],
-        "notesLabel": "自动化采集备注",
+        "essence": enriched["essence"] or cand.get("description") or f"来自 {source} 的前沿 AI {cat_cn}作品，由 {mn} 驱动构建。",
+        "dna": enriched["dna"],
+        "notes": enriched["notes"],
+        "notesLabel": enriched["notesLabel"],
+        "originalPrompt": enriched["originalPrompt"],
         "sourceUrl": cand["url"],
         "updatedAt": now_ms - idx * 1000,
         "refs": refs,
     }
+    if enriched.get("demoUrl"):
+        item["demoUrl"] = enriched["demoUrl"]
     if cand.get("canonicalId"):
         item["canonicalId"] = cand["canonicalId"]
     return item
+
+
+def enrich_existing_feed(allow_remote_palette=True):
+    """Backfill real Design DNA, redlines, and executable Agent Prompts for any meta-only or promptless items in daily-feed.json."""
+    feed = load_feed()
+    items = feed.get("items", [])
+    upgraded = 0
+    prompt_only = 0
+
+    for it in items:
+        dna = it.get("dna") or []
+        is_meta_dna = (not dna) or any(row and row[0] in META_DNA_KEYS for row in dna)
+        has_prompt = bool((it.get("originalPrompt") or "").strip())
+        if not is_meta_dna and has_prompt:
+            continue
+
+        url = it.get("sourceUrl") or ""
+        domain = it.get("domain") or ""
+        source = ""
+        if "skillry.dev/ai-videos/fable5-2/" in url.lower():
+            source = "Fable5.2-Showcase"
+        elif "vibefather.ai/templates/" in url.lower():
+            source = "VibeFather"
+        elif "·" in domain:
+            source = domain.split("·")[-1].strip()
+        elif dna and dna[0][0] == "来源渠道":
+            source = dna[0][1]
+
+        likes = None
+        for lb in (it.get("labels") or []):
+            m_lk = re.search(r"(\d+)\s*Likes", str(lb), re.I)
+            if m_lk:
+                likes = int(m_lk.group(1))
+                break
+
+        enriched = synthesize_rich_dna_and_prompt(
+            title=it.get("title", ""),
+            cat=it.get("category", "design"),
+            source=source,
+            source_url=url,
+            model_name=it.get("modelName", ""),
+            model_family=it.get("modelFamily", ""),
+            description=it.get("essence", ""),
+            refs=it.get("refs") or [],
+            labels=it.get("labels") or [],
+            likes=likes,
+            allow_remote_palette=allow_remote_palette,
+        )
+
+        if is_meta_dna:
+            it["dna"] = enriched["dna"]
+            it["notes"] = enriched["notes"]
+            it["notesLabel"] = enriched["notesLabel"]
+            if enriched.get("essence"):
+                it["essence"] = enriched["essence"]
+            it["originalPrompt"] = enriched["originalPrompt"]
+            if enriched.get("demoUrl"):
+                it["demoUrl"] = enriched["demoUrl"]
+            upgraded += 1
+            print(f"  [ENRICH] {it.get('key'):6s} | {source:20s} | dna0={it['dna'][0][0]} | prompt_len={len(it['originalPrompt'])}", flush=True)
+        elif not has_prompt:
+            # Preserve handcrafted DY-1..DY-5 dna/notes untouched, only attach real originalPrompt!
+            it["originalPrompt"] = enriched["originalPrompt"]
+            prompt_only += 1
+            print(f"  [PROMPT] {it.get('key'):6s} | kept handcrafted DNA | attached prompt_len={len(it['originalPrompt'])}", flush=True)
+
+    if upgraded or prompt_only:
+        save_feed(feed)
+    print(f"[ENRICH DONE] upgraded_dna={upgraded}, added_prompt_only={prompt_only}, total_items={len(items)}", flush=True)
+    return upgraded, prompt_only
 
 
 def prune_old_daily_items(feed, max_items):
@@ -1383,8 +2122,13 @@ def main():
     parser.add_argument("--design-quota", type=int, default=int(os.environ.get("DESIGN_QUOTA", "2")), help="High-quality World Design / 3D works per run (default: 2)")
     parser.add_argument("--max-items", type=int, default=int(os.environ.get("MAX_FEED_ITEMS", "180")), help="Rolling daily archive cap (default: 180)")
     parser.add_argument("--skip-if-today", action="store_true", help="Exit cleanly if items for today (Asia/Shanghai) were already ingested")
+    parser.add_argument("--enrich-all", action="store_true", help="Backfill real Design DNA & executable Agent Prompts for existing daily-feed.json items")
     parser.add_argument("--dry-run", action="store_true", help="Discover and print selected 15 works without modifying files")
     args = parser.parse_args()
+
+    if args.enrich_all:
+        enrich_existing_feed(allow_remote_palette=True)
+        return
 
     if args.skip_if_today and not args.dry_run:
         existing_feed = load_feed()
