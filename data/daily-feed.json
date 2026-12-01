@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3,
-  "schedule": "GitHub Actions Daily 08:37 + 09:23 Asia/Shanghai (00:37 / 01:23 UTC)",
+  "schedule": "GitHub Actions Daily 07:17 CST (+ 07:53 / 08:13 backup)",
   "dailyQuota": 15,
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-11-30T09:58:12+08:00",
-  "lastRunSummary": "2026-11-30 自动新增 15 部（高质量 AI 13 部 + 设计/3D 精品 2 部），每部 1 动图 + 5 参考图（共 90 张）",
+  "lastUpdatedAt": "2026-12-01T17:05:30+08:00",
+  "lastRunSummary": "2026-12-01 自动新增 15 部（顶尖 AI 13 部：含游戏 6 部 / Claude 10 部，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -15,6 +15,1333 @@
     "app"
   ],
   "items": [
+    {
+      "id": "dy-20261201-66",
+      "key": "DY-66",
+      "type": "daily",
+      "category": "architecture",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\"",
+      "domain": "每日精选 / 建筑 · Dezeen Architecture",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "建筑",
+        "Dezeen",
+        "单品精品"
+      ],
+      "essence": "Australian architecture studio Foomann Architects has completed Taranaki Avenue, a family home in Melbourne clad in silvery spruce planks. The post Foomann Architects designs timber-clad Melbourne hom",
+      "dna": [
+        [
+          "来源渠道",
+          "Dezeen Architecture"
+        ],
+        [
+          "作者 / 机构",
+          "Dezeen Architecture"
+        ],
+        [
+          "自动归属",
+          "建筑（自动同步至 daily / awards）"
+        ],
+        [
+          "精选指标",
+          "Dezeen Architecture Featured · 同作品 1 动图 + 5 作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动精选入库（来源：Dezeen Architecture），严格保证同一作品 1 张动态图 + 5 张高清作品图。",
+        "点击底部「打开来源 ↗」可查看高清原站完整报道或 3D 创作拆解。"
+      ],
+      "notesLabel": "自动采集说明",
+      "sourceUrl": "https://www.dezeen.com/2026/11/30/foomann-archirects-taranaki-avenue/",
+      "updatedAt": 1796115832154,
+      "refs": [
+        {
+          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261201-66-1.webp",
+          "caption": "由同一作品 5 张 Dezeen Architecture 高清作品图合成的 800×500 平滑推镜动态展映。"
+        },
+        {
+          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-66-2.jpg",
+          "caption": "Dezeen Architecture 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-66-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-66-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-66-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-66-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261201-67",
+      "key": "DY-67",
+      "type": "daily",
+      "category": "render",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Buildings and streets with some geometry nodes",
+      "domain": "每日精选 / 3D 渲染 · BlenderArtists Hall of Fame",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "3D 渲染",
+        "Blender 殿堂",
+        "697 Likes"
+      ],
+      "essence": "Hello ! I’ve started a new project to keep on experimenting with geometry nodes, This time I’ll share a bit more about the process, even if I currently don’t have the time to make a full tut",
+      "dna": [
+        [
+          "来源渠道",
+          "BlenderArtists Hall of Fame"
+        ],
+        [
+          "作者 / 机构",
+          "sozap"
+        ],
+        [
+          "自动归属",
+          "3D 渲染（自动同步至 daily / awards）"
+        ],
+        [
+          "精选指标",
+          "697 Likes / 46798 Views · 同作品 1 动图 + 5 作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动精选入库（来源：BlenderArtists Hall of Fame），严格保证同一作品 1 张动态图 + 5 张高清作品图。",
+        "点击底部「打开来源 ↗」可查看高清原站完整报道或 3D 创作拆解。"
+      ],
+      "notesLabel": "自动采集说明",
+      "sourceUrl": "https://blenderartists.org/t/buildings-and-streets-with-some-geometry-nodes/1364541",
+      "updatedAt": 1796115831154,
+      "refs": [
+        {
+          "title": "Buildings and streets with some geometry nodes · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261201-67-1.webp",
+          "caption": "由同一作品 5 张 BlenderArtists Hall of Fame 高清作品图合成的 800×500 平滑推镜动态展映。"
+        },
+        {
+          "title": "Buildings and streets with some geometry nodes · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-67-2.jpg",
+          "caption": "BlenderArtists Hall of Fame 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "Buildings and streets with some geometry nodes · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-67-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "Buildings and streets with some geometry nodes · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-67-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Buildings and streets with some geometry nodes · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-67-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Buildings and streets with some geometry nodes · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-67-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261201-68",
+      "key": "DY-68",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A ray tracer written from scratch, no 3D software",
+      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@fuoeba · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/fuoeba-307074",
+      "updatedAt": 1796115832154,
+      "refs": [
+        {
+          "title": "A ray tracer written from scratch, no 3D software · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-68-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A ray tracer written from scratch, no 3D software · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-68-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A ray tracer written from scratch, no 3D software · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-68-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A ray tracer written from scratch, no 3D software · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-68-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A ray tracer written from scratch, no 3D software · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-68-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A ray tracer written from scratch, no 3D software · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-68-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:fuoeba-307074"
+    },
+    {
+      "id": "dy-20261201-69",
+      "key": "DY-69",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A car configurator made on medium thinking",
+      "domain": "每日精选 / 网页 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@RezAIT00 · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "网页 · daily / aiweb / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/rezait00-020389",
+      "updatedAt": 1796115831154,
+      "refs": [
+        {
+          "title": "A car configurator made on medium thinking · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-69-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A car configurator made on medium thinking · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-69-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A car configurator made on medium thinking · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-69-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A car configurator made on medium thinking · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-69-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A car configurator made on medium thinking · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-69-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A car configurator made on medium thinking · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-69-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:rezait00-020389"
+    },
+    {
+      "id": "dy-20261201-70",
+      "key": "DY-70",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A rainy Tokyo alley made without a video model",
+      "domain": "每日精选 / App · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@higgsfield_ai · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "App · daily / products / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/higgsfield-ai-484595",
+      "updatedAt": 1796115830154,
+      "refs": [
+        {
+          "title": "A rainy Tokyo alley made without a video model · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-70-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A rainy Tokyo alley made without a video model · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-70-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A rainy Tokyo alley made without a video model · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-70-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A rainy Tokyo alley made without a video model · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-70-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A rainy Tokyo alley made without a video model · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-70-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A rainy Tokyo alley made without a video model · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-70-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:higgsfield-ai-484595"
+    },
+    {
+      "id": "dy-20261201-71",
+      "key": "DY-71",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "An ASCII dungeon animation remade",
+      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@josendev · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/josendev-845704",
+      "updatedAt": 1796115829154,
+      "refs": [
+        {
+          "title": "An ASCII dungeon animation remade · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-71-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "An ASCII dungeon animation remade · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-71-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "An ASCII dungeon animation remade · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-71-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "An ASCII dungeon animation remade · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-71-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "An ASCII dungeon animation remade · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-71-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "An ASCII dungeon animation remade · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-71-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:josendev-845704"
+    },
+    {
+      "id": "dy-20261201-72",
+      "key": "DY-72",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "3D Product Configurator Page",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "Drag a code-built 3D headphone, pick finish, cushions and engraving, then scroll to take it apart.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather"
+        ],
+        [
+          "模型家族",
+          "Gemini / GPT / Claude（其他顶尖模型）"
+        ],
+        [
+          "自动归属",
+          "网页 · daily / aiweb / othermodel"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：VibeFather），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://vibefather.ai/templates/3d-product-configurator-page",
+      "updatedAt": 1796115828154,
+      "refs": [
+        {
+          "title": "3D Product Configurator Page · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-72-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "3D Product Configurator Page · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-72-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "3D Product Configurator Page · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-72-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "3D Product Configurator Page · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-72-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "3D Product Configurator Page · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-72-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "3D Product Configurator Page · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-72-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:3d-product-configurator-page"
+    },
+    {
+      "id": "dy-20261201-73",
+      "key": "DY-73",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A voxel Japanese tea garden",
+      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@MooncastOnline · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/mooncastonline-145963",
+      "updatedAt": 1796115827154,
+      "refs": [
+        {
+          "title": "A voxel Japanese tea garden · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-73-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A voxel Japanese tea garden · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-73-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A voxel Japanese tea garden · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-73-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A voxel Japanese tea garden · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-73-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A voxel Japanese tea garden · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-73-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A voxel Japanese tea garden · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-73-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:mooncastonline-145963"
+    },
+    {
+      "id": "dy-20261201-74",
+      "key": "DY-74",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Two dragons clash above a mountain valley",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@chetaslua · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "设计 · daily / aiweb / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/chetaslua-330707",
+      "updatedAt": 1796115826154,
+      "refs": [
+        {
+          "title": "Two dragons clash above a mountain valley · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-74-1.webp",
+          "caption": "同作品实机动态演示（原生 416×234 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Two dragons clash above a mountain valley · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-74-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Two dragons clash above a mountain valley · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-74-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Two dragons clash above a mountain valley · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-74-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Two dragons clash above a mountain valley · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-74-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Two dragons clash above a mountain valley · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-74-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:chetaslua-330707"
+    },
+    {
+      "id": "dy-20261201-75",
+      "key": "DY-75",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Harbor Town Delivery Game",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "Drive a tiny van, follow the tram lines, and finish six cozy harbor deliveries before time runs out.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather"
+        ],
+        [
+          "模型家族",
+          "Gemini / GPT / Claude（其他顶尖模型）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / othermodel"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：VibeFather），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://vibefather.ai/templates/harbor-town-delivery-game",
+      "updatedAt": 1796115825154,
+      "refs": [
+        {
+          "title": "Harbor Town Delivery Game · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-75-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Harbor Town Delivery Game · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-75-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Harbor Town Delivery Game · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-75-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Harbor Town Delivery Game · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-75-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Harbor Town Delivery Game · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-75-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Harbor Town Delivery Game · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-75-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:harbor-town-delivery-game"
+    },
+    {
+      "id": "dy-20261201-76",
+      "key": "DY-76",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A synth keyboard film with custom sound design",
+      "domain": "每日精选 / App · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@AmirMushich · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "App · daily / products / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/amirmushich-564844",
+      "updatedAt": 1796115824154,
+      "refs": [
+        {
+          "title": "A synth keyboard film with custom sound design · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-76-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A synth keyboard film with custom sound design · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-76-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A synth keyboard film with custom sound design · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-76-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A synth keyboard film with custom sound design · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-76-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A synth keyboard film with custom sound design · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-76-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A synth keyboard film with custom sound design · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-76-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:amirmushich-564844"
+    },
+    {
+      "id": "dy-20261201-77",
+      "key": "DY-77",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A construction site landing page in 3D",
+      "domain": "每日精选 / 网页 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@Webilyco · Launch films）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "网页 · daily / aiweb / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/webilyco-626667",
+      "updatedAt": 1796115823154,
+      "refs": [
+        {
+          "title": "A construction site landing page in 3D · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-77-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×994 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A construction site landing page in 3D · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-77-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A construction site landing page in 3D · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-77-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A construction site landing page in 3D · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-77-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A construction site landing page in 3D · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-77-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A construction site landing page in 3D · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-77-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:webilyco-626667"
+    },
+    {
+      "id": "dy-20261201-78",
+      "key": "DY-78",
+      "type": "daily",
+      "category": "product",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Quirky Gadget Product Launch Page",
+      "domain": "每日精选 / 产品 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "产品",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "A bold Memphis product launch with a draggable 3D gadget, tactile demos, and a local preorder.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather"
+        ],
+        [
+          "模型家族",
+          "Gemini / GPT / Claude（其他顶尖模型）"
+        ],
+        [
+          "自动归属",
+          "产品 · daily / products / othermodel"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：VibeFather），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://vibefather.ai/templates/quirky-gadget-product-launch-page",
+      "updatedAt": 1796115822154,
+      "refs": [
+        {
+          "title": "Quirky Gadget Product Launch Page · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-78-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Quirky Gadget Product Launch Page · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-78-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Quirky Gadget Product Launch Page · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-78-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Quirky Gadget Product Launch Page · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-78-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Quirky Gadget Product Launch Page · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-78-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Quirky Gadget Product Launch Page · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-78-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:quirky-gadget-product-launch-page"
+    },
+    {
+      "id": "dy-20261201-79",
+      "key": "DY-79",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A Star Wars battle built in Blender",
+      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@adityavg13 · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/adityavg13-799971",
+      "updatedAt": 1796115821154,
+      "refs": [
+        {
+          "title": "A Star Wars battle built in Blender · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-79-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A Star Wars battle built in Blender · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-79-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A Star Wars battle built in Blender · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-79-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A Star Wars battle built in Blender · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-79-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A Star Wars battle built in Blender · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-79-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A Star Wars battle built in Blender · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-79-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:adityavg13-799971"
+    },
+    {
+      "id": "dy-20261201-80",
+      "key": "DY-80",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "A tribute to 90s Bryce ray tracing",
+      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "Claude Fable 5.2 前沿高赞实机作品（@pleometric · 3D scenes）。",
+      "dna": [
+        [
+          "来源渠道",
+          "Fable5.2-Showcase"
+        ],
+        [
+          "模型家族",
+          "Claude Fable 5.2（Claude 系列）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / fable"
+        ],
+        [
+          "图集规范",
+          "同作品 1 张动态录屏 + 5 张高清作品图"
+        ]
+      ],
+      "notes": [
+        "GitHub Actions 每日自动采集入库（来源：Fable5.2-Showcase），点击底部「打开来源 ↗」可体验原站实机。",
+        "复刻时请重点拆解其核心玩法/交互机制、光影层次与响应反馈。"
+      ],
+      "notesLabel": "自动化采集备注",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/pleometric-186234",
+      "updatedAt": 1796115820154,
+      "refs": [
+        {
+          "title": "A tribute to 90s Bryce ray tracing · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261201-80-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A tribute to 90s Bryce ray tracing · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261201-80-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A tribute to 90s Bryce ray tracing · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261201-80-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A tribute to 90s Bryce ray tracing · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261201-80-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A tribute to 90s Bryce ray tracing · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261201-80-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A tribute to 90s Bryce ray tracing · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261201-80-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:pleometric-186234"
+    },
     {
       "id": "dy-20261130-51",
       "key": "DY-51",
