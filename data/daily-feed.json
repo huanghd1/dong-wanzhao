@@ -5,8 +5,8 @@
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-11-30T12:53:32+08:00",
-  "lastRunSummary": "2026-11-30 超清严选新增 15 部（顶级 AI/前沿设计 13 部 + 殿堂级设计/3D 2 部），每部 800px 动图 + 5×1200px 参考图（共 90 张）",
+  "lastUpdatedAt": "2026-12-01T08:05:01+08:00",
+  "lastRunSummary": "2026-12-01 超清严选新增 15 部（顶级 AI/前沿设计 13 部 + 殿堂级设计/3D 2 部），每部 800px 动图 + 5×1200px 参考图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -15,6 +15,1333 @@
     "app"
   ],
   "items": [
+    {
+      "id": "dy-20261201-66",
+      "key": "DY-66",
+      "type": "daily",
+      "category": "architecture",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "This week the highly anticipated London Museum opened",
+      "domain": "每日精选 / 建筑 · Dezeen Architecture",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "建筑",
+        "Dezeen",
+        "超清大片"
+      ],
+      "essence": "This week on Dezeen, we revealed the transformation of London's 1880s Smithfield General Market into the London Museum, completed by architecture studios Stanton Williams, Asif Khan and Julian Harrap Architects. The post This week the highl",
+      "dna": [
+        [
+          "来源渠道",
+          "Dezeen Architecture"
+        ],
+        [
+          "作者 / 机构",
+          "Dezeen Architecture"
+        ],
+        [
+          "自动归属",
+          "建筑（自动同步至 daily / awards）"
+        ],
+        [
+          "品质规格",
+          "Dezeen Architecture Flagship Editorial · 1 超清动图 + 5 高清大片"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎自动严选入库（来源：Dezeen Architecture），通过原生分辨率与构图统一门禁。",
+        "点击底部「打开来源 ↗」可浏览原站完整项目报道或 3D 创作拆解。"
+      ],
+      "notesLabel": "超清严选说明",
+      "sourceUrl": "https://www.dezeen.com/2026/11/28/london-museum-opened-this-week/",
+      "updatedAt": 1796083412805,
+      "refs": [
+        {
+          "title": "This week the highly anticipated London Museum opened · 超清动态巡展",
+          "tag": "超清巡展",
+          "src": "./assets/refs/daily-20261201-66-1.webp",
+          "caption": "由同一作品 5 张 Dezeen Architecture 高清大片合成的 800×500 平滑推镜动态巡展。"
+        },
+        {
+          "title": "This week the highly anticipated London Museum opened · 主视觉英雄视角",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-66-2.jpg",
+          "caption": "Dezeen Architecture 精选主视觉大片，呈现整体比例、体量与光影氛围。"
+        },
+        {
+          "title": "This week the highly anticipated London Museum opened · 核心立面与形态视角",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-66-3.jpg",
+          "caption": "同一作品不同机位切换，展现关键造型曲线与视觉张力。"
+        },
+        {
+          "title": "This week the highly anticipated London Museum opened · 材质纹理与工艺细部",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-66-4.jpg",
+          "caption": "高清近景聚焦材质质感、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "This week the highly anticipated London Museum opened · 空间纵深与环境关系",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-66-5.jpg",
+          "caption": "呈现主体与周边光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "This week the highly anticipated London Museum opened · 多维视角与创作拆解",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-66-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图深度参考闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261201-67",
+      "key": "DY-67",
+      "type": "daily",
+      "category": "render",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Boon & Pimento : Cartoon series made with blender",
+      "domain": "每日精选 / 3D 渲染 · BlenderArtists Hall of Fame",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "3D 渲染",
+        "Blender 殿堂",
+        "395 Likes"
+      ],
+      "essence": "Hello, I’ve finished working on a fun cartoon project and I would like to share the result with you . It was co-produced by CrossRiver productions and Xilam animation, you can see it on the ",
+      "dna": [
+        [
+          "来源渠道",
+          "BlenderArtists Hall of Fame"
+        ],
+        [
+          "作者 / 机构",
+          "sozap"
+        ],
+        [
+          "自动归属",
+          "3D 渲染（自动同步至 daily / awards）"
+        ],
+        [
+          "品质规格",
+          "395 Likes / 20207 Views · 1 超清动图 + 5 高清大片"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎自动严选入库（来源：BlenderArtists Hall of Fame），通过原生分辨率与构图统一门禁。",
+        "点击底部「打开来源 ↗」可浏览原站完整项目报道或 3D 创作拆解。"
+      ],
+      "notesLabel": "超清严选说明",
+      "sourceUrl": "https://blenderartists.org/t/boon-pimento-cartoon-series-made-with-blender/1275472",
+      "updatedAt": 1796083411805,
+      "refs": [
+        {
+          "title": "Boon & Pimento : Cartoon series made with blender · 超清动态巡展",
+          "tag": "超清巡展",
+          "src": "./assets/refs/daily-20261201-67-1.webp",
+          "caption": "由同一作品 5 张 BlenderArtists Hall of Fame 高清大片合成的 800×500 平滑推镜动态巡展。"
+        },
+        {
+          "title": "Boon & Pimento : Cartoon series made with blender · 主视觉英雄视角",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-67-2.jpg",
+          "caption": "BlenderArtists Hall of Fame 精选主视觉大片，呈现整体比例、体量与光影氛围。"
+        },
+        {
+          "title": "Boon & Pimento : Cartoon series made with blender · 核心立面与形态视角",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-67-3.jpg",
+          "caption": "同一作品不同机位切换，展现关键造型曲线与视觉张力。"
+        },
+        {
+          "title": "Boon & Pimento : Cartoon series made with blender · 材质纹理与工艺细部",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-67-4.jpg",
+          "caption": "高清近景聚焦材质质感、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Boon & Pimento : Cartoon series made with blender · 空间纵深与环境关系",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-67-5.jpg",
+          "caption": "呈现主体与周边光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Boon & Pimento : Cartoon series made with blender · 多维视角与创作拆解",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-67-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图深度参考闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261201-68",
+      "key": "DY-68",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "Godly · Motion",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Nike NY vs NY Typographic Drum",
+      "domain": "每日精选 / 设计 · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Godly · Motion",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Motion 标杆作品（作者：Raoul Gottschling），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Motion（全球严选）"
+        ],
+        [
+          "自动归属",
+          "设计 · daily / aiweb / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/e8e367ba-bcff-4541-a8b8-2c2295f92ddf/avatar/b7e805c74dc34ddc4377/32.webp",
+      "updatedAt": 1796083412805,
+      "refs": [
+        {
+          "title": "Nike NY vs NY Typographic Drum · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-68-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 1066×720），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Nike NY vs NY Typographic Drum · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-68-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Nike NY vs NY Typographic Drum · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-68-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Nike NY vs NY Typographic Drum · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-68-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Nike NY vs NY Typographic Drum · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-68-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Nike NY vs NY Typographic Drum · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-68-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:h3bg51x"
+    },
+    {
+      "id": "dy-20261201-69",
+      "key": "DY-69",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "Godly · Launch Videos",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Grok Bot Launch",
+      "domain": "每日精选 / App · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "App",
+        "Godly · Launch Videos",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Launch Videos 标杆作品（作者：Benji Taylor），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Launch Videos（全球严选）"
+        ],
+        [
+          "自动归属",
+          "App · daily / products / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/637c724e-e170-4dc3-a7d4-c392b3491843/avatar/5f9b6028c64ce60ad4d9/32.webp",
+      "updatedAt": 1796083411805,
+      "refs": [
+        {
+          "title": "Grok Bot Launch · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-69-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 1280×720），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Grok Bot Launch · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-69-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Grok Bot Launch · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-69-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Grok Bot Launch · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-69-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Grok Bot Launch · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-69-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Grok Bot Launch · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-69-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:kktpgwe"
+    },
+    {
+      "id": "dy-20261201-70",
+      "key": "DY-70",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Godly · Portfolio",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Harry Atkins",
+      "domain": "每日精选 / 网页 · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Godly · Portfolio",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Portfolio 标杆作品（作者：Featured Creator），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Portfolio（全球严选）"
+        ],
+        [
+          "自动归属",
+          "网页 · daily / aiweb / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/78f99d69-f3da-42eb-9ede-c2bb427fb1b4/icon/a2ed8c2e7661fb08ffa7/32.webp",
+      "updatedAt": 1796083410805,
+      "refs": [
+        {
+          "title": "Harry Atkins · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-70-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 2876×1796），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Harry Atkins · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-70-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Harry Atkins · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-70-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Harry Atkins · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-70-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Harry Atkins · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-70-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Harry Atkins · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-70-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:9b18jw0"
+    },
+    {
+      "id": "dy-20261201-71",
+      "key": "DY-71",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "Godly · Motion",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Coin Flip",
+      "domain": "每日精选 / 设计 · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Godly · Motion",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Motion 标杆作品（作者：Frederico Ferreira），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Motion（全球严选）"
+        ],
+        [
+          "自动归属",
+          "设计 · daily / aiweb / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/8659a4d1-0099-4d51-9786-8278600df995/avatar/bfd59c62ec0114bb10b8/32.webp",
+      "updatedAt": 1796083409805,
+      "refs": [
+        {
+          "title": "Coin Flip · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-71-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 1080×1080），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Coin Flip · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-71-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Coin Flip · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-71-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Coin Flip · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-71-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Coin Flip · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-71-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Coin Flip · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-71-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:8rgmywx"
+    },
+    {
+      "id": "dy-20261201-72",
+      "key": "DY-72",
+      "type": "daily",
+      "category": "product",
+      "modelFamily": "other",
+      "modelName": "Godly · Ecommerce",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Shopify Design",
+      "domain": "每日精选 / 产品 · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "产品",
+        "Godly · Ecommerce",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Ecommerce 标杆作品（作者：Featured Creator），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Ecommerce（全球严选）"
+        ],
+        [
+          "自动归属",
+          "产品 · daily / products / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/ea04ab1e-3639-4597-af3b-a014dd0792f1/icon/c2188ae07a9114b3adf7/32.webp",
+      "updatedAt": 1796083408805,
+      "refs": [
+        {
+          "title": "Shopify Design · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-72-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 2876×1796），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Shopify Design · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-72-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Shopify Design · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-72-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Shopify Design · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-72-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Shopify Design · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-72-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Shopify Design · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-72-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:7yio1ee"
+    },
+    {
+      "id": "dy-20261201-73",
+      "key": "DY-73",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "Godly · Launch Videos",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Fomo Profile Feeds",
+      "domain": "每日精选 / App · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "App",
+        "Godly · Launch Videos",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Launch Videos 标杆作品（作者：fomo），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Launch Videos（全球严选）"
+        ],
+        [
+          "自动归属",
+          "App · daily / products / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/cbfa873b-305c-44a6-8755-ad8d32aa0569/avatar/5f92362d6675ceb4e25d/32.webp",
+      "updatedAt": 1796083407805,
+      "refs": [
+        {
+          "title": "Fomo Profile Feeds · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-73-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 1280×720），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Fomo Profile Feeds · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-73-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Fomo Profile Feeds · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-73-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Fomo Profile Feeds · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-73-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Fomo Profile Feeds · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-73-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Fomo Profile Feeds · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-73-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:kci7858"
+    },
+    {
+      "id": "dy-20261201-74",
+      "key": "DY-74",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "VibeFather AI",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Voxel Sandbox Building Game",
+      "domain": "每日精选 / 游戏 · VibeFather HD",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "VibeFather AI",
+        "VibeFather"
+      ],
+      "essence": "An original pastel-candy Three.js voxel sandbox opening on a sunset lakeside village with 12 materials and region copy-paste.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather HD"
+        ],
+        [
+          "来源标签",
+          "VibeFather AI（全球严选）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：VibeFather HD）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://vibefather.ai/templates/voxel-sandbox-building-game",
+      "updatedAt": 1796083406805,
+      "refs": [
+        {
+          "title": "Voxel Sandbox Building Game · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-74-1.webp",
+          "caption": "VibeFather HD 精选原片（原生 1440×900），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Voxel Sandbox Building Game · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-74-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Voxel Sandbox Building Game · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-74-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Voxel Sandbox Building Game · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-74-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Voxel Sandbox Building Game · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-74-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Voxel Sandbox Building Game · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-74-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "vf:voxel-sandbox-building-game"
+    },
+    {
+      "id": "dy-20261201-75",
+      "key": "DY-75",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Godly · Portfolio",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Cathy Dolle",
+      "domain": "每日精选 / 网页 · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Godly · Portfolio",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Portfolio 标杆作品（作者：Featured Creator），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Portfolio（全球严选）"
+        ],
+        [
+          "自动归属",
+          "网页 · daily / aiweb / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/c7793091-300b-4015-9f11-2579030d0f6e/icon/b4939a1ecef775617d9b/32.webp",
+      "updatedAt": 1796083405805,
+      "refs": [
+        {
+          "title": "Cathy Dolle · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-75-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 2876×1796），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Cathy Dolle · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-75-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Cathy Dolle · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-75-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Cathy Dolle · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-75-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Cathy Dolle · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-75-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Cathy Dolle · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-75-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:sayzd67"
+    },
+    {
+      "id": "dy-20261201-76",
+      "key": "DY-76",
+      "type": "daily",
+      "category": "product",
+      "modelFamily": "other",
+      "modelName": "Godly · SaaS",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Interfere",
+      "domain": "每日精选 / 产品 · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "产品",
+        "Godly · SaaS",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 SaaS 标杆作品（作者：Featured Creator），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · SaaS（全球严选）"
+        ],
+        [
+          "自动归属",
+          "产品 · daily / products / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/6e1c6c16-2311-4bdc-8521-18fdc313fcca/icon/24c45b849d7a5ab50444/32.webp",
+      "updatedAt": 1796083404805,
+      "refs": [
+        {
+          "title": "Interfere · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-76-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 2876×1796），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Interfere · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-76-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Interfere · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-76-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Interfere · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-76-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Interfere · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-76-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Interfere · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-76-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:mysyrbt"
+    },
+    {
+      "id": "dy-20261201-77",
+      "key": "DY-77",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "Godly · Launch Videos",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Perplexity Teammates Launch",
+      "domain": "每日精选 / App · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "App",
+        "Godly · Launch Videos",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Launch Videos 标杆作品（作者：Perplexity），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Launch Videos（全球严选）"
+        ],
+        [
+          "自动归属",
+          "App · daily / products / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/c4112a7d-de18-4abb-806d-417f5682c0f8/avatar/e5aeff4119d9e7382d79/32.webp",
+      "updatedAt": 1796083403805,
+      "refs": [
+        {
+          "title": "Perplexity Teammates Launch · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-77-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 1280×720），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Perplexity Teammates Launch · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-77-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Perplexity Teammates Launch · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-77-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Perplexity Teammates Launch · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-77-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Perplexity Teammates Launch · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-77-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Perplexity Teammates Launch · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-77-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:jujypdo"
+    },
+    {
+      "id": "dy-20261201-78",
+      "key": "DY-78",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "VibeFather AI",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Virtual Pet Companion",
+      "domain": "每日精选 / 游戏 · VibeFather HD",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "VibeFather AI",
+        "VibeFather"
+      ],
+      "essence": "Care for an original pixel pet, earn coins in mini-games, and unlock outfits saved on this device.",
+      "dna": [
+        [
+          "来源渠道",
+          "VibeFather HD"
+        ],
+        [
+          "来源标签",
+          "VibeFather AI（全球严选）"
+        ],
+        [
+          "自动归属",
+          "游戏 · daily / games / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：VibeFather HD）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://vibefather.ai/templates/virtual-pet-companion",
+      "updatedAt": 1796083402805,
+      "refs": [
+        {
+          "title": "Virtual Pet Companion · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-78-1.webp",
+          "caption": "VibeFather HD 精选原片（原生 1440×900），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Virtual Pet Companion · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-78-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Virtual Pet Companion · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-78-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Virtual Pet Companion · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-78-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Virtual Pet Companion · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-78-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Virtual Pet Companion · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-78-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "vf:virtual-pet-companion"
+    },
+    {
+      "id": "dy-20261201-79",
+      "key": "DY-79",
+      "type": "daily",
+      "category": "product",
+      "modelFamily": "other",
+      "modelName": "Godly · Ecommerce",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Becane Paris",
+      "domain": "每日精选 / 产品 · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "产品",
+        "Godly · Ecommerce",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Ecommerce 标杆作品（作者：Featured Creator），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Ecommerce（全球严选）"
+        ],
+        [
+          "自动归属",
+          "产品 · daily / products / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/26ce1861-a98f-403d-943d-3e76f4117bcd/icon/96052f2180ae3d0a9b86/32.webp",
+      "updatedAt": 1796083401805,
+      "refs": [
+        {
+          "title": "Becane Paris · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-79-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 2876×1796），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Becane Paris · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-79-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Becane Paris · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-79-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Becane Paris · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-79-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Becane Paris · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-79-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Becane Paris · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-79-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:1s74lok"
+    },
+    {
+      "id": "dy-20261201-80",
+      "key": "DY-80",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "Godly · Launch Videos",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-01",
+      "title": "Fomo Trading Platform Launch",
+      "domain": "每日精选 / App · Recent.design (Godly)",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "App",
+        "Godly · Launch Videos",
+        "Recent.design"
+      ],
+      "essence": "Recent.design（原 Godly 全球顶尖设计殿堂）收录的 Launch Videos 标杆作品（作者：leo），原生超清实机录屏。",
+      "dna": [
+        [
+          "来源渠道",
+          "Recent.design (Godly)"
+        ],
+        [
+          "来源标签",
+          "Godly · Launch Videos（全球严选）"
+        ],
+        [
+          "自动归属",
+          "App · daily / products / othermodel"
+        ],
+        [
+          "画质规格",
+          "原生 1080p/2K 严选 · 800px 超清动图 + 5×1200px 参考图"
+        ]
+      ],
+      "notes": [
+        "V4 超清引擎通过分辨率、清晰度与帧间差异门禁自动入库（来源：Recent.design (Godly)）。",
+        "点击底部「打开来源 ↗」可直达实机体验站，建议重点拆解其首屏节奏、字阶对比与微交互质感。"
+      ],
+      "notesLabel": "超清严选备注",
+      "sourceUrl": "https://cdn.recent.design/entities/74cc8103-c081-460b-a973-6daad34d95dc/avatar/d27aa2ac7e09dea127b2/32.webp",
+      "updatedAt": 1796083400805,
+      "refs": [
+        {
+          "title": "Fomo Trading Platform Launch · 超清实机动态演示",
+          "tag": "超清动图",
+          "src": "./assets/refs/daily-20261201-80-1.webp",
+          "caption": "Recent.design (Godly) 精选原片（原生 1280×720），流畅呈现完整交互动效与视觉节奏。"
+        },
+        {
+          "title": "Fomo Trading Platform Launch · 首屏视觉锚点",
+          "tag": "参考图 1",
+          "src": "./assets/refs/daily-20261201-80-2.jpg",
+          "caption": "首屏核心构图、视觉焦点、色彩对比与字阶层级。"
+        },
+        {
+          "title": "Fomo Trading Platform Launch · 版式与信息架构",
+          "tag": "参考图 2",
+          "src": "./assets/refs/daily-20261201-80-3.jpg",
+          "caption": "网格节奏、留白比例、卡片/分栏结构与阅读动线。"
+        },
+        {
+          "title": "Fomo Trading Platform Launch · 核心交互与组件",
+          "tag": "参考图 3",
+          "src": "./assets/refs/daily-20261201-80-4.jpg",
+          "caption": "关键功能模块、微交互状态与控件材质细节。"
+        },
+        {
+          "title": "Fomo Trading Platform Launch · 动效过渡与光影",
+          "tag": "参考图 4",
+          "src": "./assets/refs/daily-20261201-80-5.jpg",
+          "caption": "转场画面、3D/光影层次或视觉叙事高潮帧。"
+        },
+        {
+          "title": "Fomo Trading Platform Launch · 完整体验闭环",
+          "tag": "参考图 5",
+          "src": "./assets/refs/daily-20261201-80-6.jpg",
+          "caption": "收口结构、转化模块或尾帧完整设计完成度。"
+        }
+      ],
+      "canonicalId": "rd:8cdg7k4"
+    },
     {
       "id": "dy-20261130-51",
       "key": "DY-51",
