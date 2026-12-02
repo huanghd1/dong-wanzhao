@@ -34,7 +34,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/data
-          cp index.html linear.html stripe.html .nojekyll _site/
+          cp index.html linear.html stripe.html sw.js .nojekyll _site/
           cp -r assets design-vault src _site/
           cp data/daily-feed.json _site/data/
 
