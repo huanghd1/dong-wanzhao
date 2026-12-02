@@ -549,10 +549,103 @@ function renderList() {
   if (state.selectedId) listEl.setAttribute("aria-activedescendant", `row-${state.selectedId}`);
 }
 
+// ---------------- Fast media loading: lightweight thumbs, progressive anim upgrade & prefetch ----------------
+const prefetchedUrls = new Set();
+let inspectorRenderGen = 0;
+
+function isAnimatedRef(src) {
+  return /\.(?:webp|gif)(?:\?|$)/i.test(src || "");
+}
+
+function thumbSrcFor(src) {
+  if (!src || !/^\.?\/?assets\/refs\/[^/]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(src)) return src;
+  const clean = src.replace(/^\.\//, "");
+  const name = clean.slice("assets/refs/".length);
+  const stem = name.replace(/\.[^.]+$/, "");
+  return `./assets/refs/thumbs/${stem}.webp`;
+}
+
+function prefetchImage(url, lowPriority = true) {
+  if (!url || prefetchedUrls.has(url)) return;
+  prefetchedUrls.add(url);
+  if (prefetchedUrls.size > 360) prefetchedUrls.clear();
+  const img = new Image();
+  img.decoding = "async";
+  if (lowPriority && "fetchPriority" in img) img.fetchPriority = "low";
+  img.src = url;
+}
+
+function prefetchItemThumbs(itemId) {
+  const refs = (refsMap[itemId] || []).slice(0, 6);
+  for (const r of refs) {
+    prefetchImage(thumbSrcFor(r.src), true);
+  }
+}
+
+function bindThumbFallbackAndSkeleton(imgEl) {
+  const frame = imgEl.closest(".ref-thumb-frame");
+  const markReady = () => {
+    frame?.classList.remove("is-loading");
+    imgEl.classList.add("is-loaded");
+  };
+  if (imgEl.complete && imgEl.naturalWidth > 0) {
+    markReady();
+  } else {
+    imgEl.addEventListener("load", markReady, { once: true });
+    imgEl.addEventListener(
+      "error",
+      () => {
+        const full = imgEl.dataset.fullSrc;
+        if (full && !imgEl.dataset.fallbackUsed && imgEl.getAttribute("src") !== full) {
+          imgEl.dataset.fallbackUsed = "1";
+          imgEl.src = full;
+        } else {
+          markReady();
+        }
+      },
+      { once: true }
+    );
+  }
+}
+
+function hydrateInspectorMedia(container, gen) {
+  const imgs = container.querySelectorAll(".ref-thumb-frame img");
+  const animTargets = [];
+  imgs.forEach((imgEl) => {
+    bindThumbFallbackAndSkeleton(imgEl);
+    if (imgEl.dataset.animSrc && imgEl.dataset.animSrc !== imgEl.getAttribute("src")) {
+      animTargets.push(imgEl);
+    }
+  });
+  if (!animTargets.length) return;
+
+  // Let the 6 tiny ~8 KB posters grab the pipe first, then smoothly stream & swap the animated WebP
+  setTimeout(() => {
+    if (gen !== inspectorRenderGen) return;
+    for (const imgEl of animTargets) {
+      const animUrl = imgEl.dataset.animSrc;
+      const frame = imgEl.closest(".ref-thumb-frame");
+      const loader = new Image();
+      loader.decoding = "async";
+      if ("fetchPriority" in loader) loader.fetchPriority = "low";
+      loader.onload = () => {
+        if (gen !== inspectorRenderGen || !imgEl.isConnected) return;
+        imgEl.src = animUrl;
+        frame?.removeAttribute("data-anim-pending");
+      };
+      loader.onerror = () => {
+        frame?.removeAttribute("data-anim-pending");
+      };
+      loader.src = animUrl;
+    }
+  }, 120);
+}
+
 function renderInspector() {
   const el = $("inspector");
   const shell = $("app-shell");
   const it = state.inspectorOpen ? getItem(state.selectedId) : null;
+  const gen = ++inspectorRenderGen;
 
   if (!it) {
     el.hidden = true;
@@ -597,25 +690,30 @@ function renderInspector() {
       ${
         itemRefs.length
           ? `<section aria-labelledby="refs-h">
-              <h3 id="refs-h" class="insp-section-title">原版视觉参考图（共 ${itemRefs.length} 张 · 点击放大，直观判断该不该取）</h3>
+              <h3 id="refs-h" class="insp-section-title">原版视觉参考图（共 ${itemRefs.length} 张 · 缩略图秒开，点击看高清大图）</h3>
               <div class="ref-grid">
                 ${itemRefs
                   .slice(0, 6)
-                  .map(
-                    (ref, idx) => `
+                  .map((ref, idx) => {
+                    const thumb = thumbSrcFor(ref.src);
+                    const anim = isAnimatedRef(ref.src);
+                    const prio = idx === 0 ? ' fetchpriority="high"' : "";
+                    const animAttr = anim && thumb !== ref.src ? ` data-anim-src="${esc(ref.src)}"` : "";
+                    const pendingAttr = anim && thumb !== ref.src ? ' data-anim-pending="true"' : "";
+                    return `
                   <button
                     type="button"
                     class="ref-thumb"
                     data-open-ref="${idx}"
                     aria-label="放大查看参考图 ${idx + 1}：${esc(ref.title)}"
                   >
-                    <span class="ref-thumb-frame">
-                      <img src="${esc(ref.src)}" alt="${esc(ref.title)}" loading="lazy">
+                    <span class="ref-thumb-frame is-loading"${pendingAttr}>
+                      <img src="${esc(thumb)}" data-full-src="${esc(ref.src)}"${animAttr} alt="${esc(ref.title)}" width="360" height="225" decoding="async"${prio}>
                       <span class="ref-thumb-badge" aria-hidden="true">${esc(ref.tag)}</span>
                     </span>
                     <span class="ref-thumb-label">${esc(ref.title)}</span>
-                  </button>`
-                  )
+                  </button>`;
+                  })
                   .join("")}
               </div>
             </section>`
@@ -699,6 +797,8 @@ function renderInspector() {
         ${it.sourceUrl ? `<a class="ghost-btn" href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer">打开来源 ↗</a>` : ""}
       </div>
     </div>`;
+
+  hydrateInspectorMedia(el, gen);
 }
 
 // ---------------- Mutations (optimistic + undo) ----------------
@@ -1089,16 +1189,44 @@ function openShortcuts() {
 }
 
 // ---------------- Reference image lightbox ----------------
-const lightboxState = { itemId: null, index: 0 };
+const lightboxState = { itemId: null, index: 0, gen: 0 };
 
 function renderLightbox() {
   const refs = (refsMap[lightboxState.itemId] || []).slice(0, 6);
   const ref = refs[lightboxState.index];
   if (!ref) return;
+  const gen = ++lightboxState.gen;
   const it = getItem(lightboxState.itemId);
   $("lightbox-counter").textContent = `${lightboxState.index + 1} / ${refs.length}`;
   $("lightbox-title").textContent = `${it ? it.key + " · " : ""}${ref.title}`;
-  $("lightbox-stage").innerHTML = `<img src="${esc(ref.src)}" alt="${esc(ref.title)}">`;
+
+  const stage = $("lightbox-stage");
+  const thumb = thumbSrcFor(ref.src);
+  const usePreview = thumb && thumb !== ref.src;
+  stage.innerHTML = `
+    <div class="lightbox-frame is-loading">
+      ${usePreview ? `<img class="lightbox-preview" src="${esc(thumb)}" alt="" aria-hidden="true" decoding="async">` : ""}
+      <img class="lightbox-hd" src="${esc(ref.src)}" alt="${esc(ref.title)}" fetchpriority="high" decoding="async">
+    </div>`;
+
+  const frameEl = stage.querySelector(".lightbox-frame");
+  const hdImg = stage.querySelector(".lightbox-hd");
+  const prevImg = stage.querySelector(".lightbox-preview");
+  if (prevImg) {
+    prevImg.addEventListener("error", () => prevImg.remove(), { once: true });
+  }
+  const onHdReady = () => {
+    if (gen !== lightboxState.gen) return;
+    frameEl?.classList.remove("is-loading");
+    hdImg?.classList.add("is-loaded");
+  };
+  if (hdImg.complete && hdImg.naturalWidth > 0) {
+    onHdReady();
+  } else {
+    hdImg.addEventListener("load", onHdReady, { once: true });
+    hdImg.addEventListener("error", onHdReady, { once: true });
+  }
+
   $("lightbox-tag").textContent = ref.tag;
   $("lightbox-caption").textContent = ref.caption;
 
@@ -1107,8 +1235,9 @@ function renderLightbox() {
     if (refs.length > 1) {
       strip.hidden = false;
       strip.innerHTML = refs
-        .map(
-          (r, i) => `
+        .map((r, i) => {
+          const st = thumbSrcFor(r.src);
+          return `
           <button
             type="button"
             class="lightbox-strip-btn"
@@ -1116,13 +1245,34 @@ function renderLightbox() {
             aria-current="${i === lightboxState.index ? "true" : "false"}"
             aria-label="切换到第 ${i + 1} 张：${esc(r.title)}"
           >
-            <img src="${esc(r.src)}" alt="">
-          </button>`
-        )
+            <img src="${esc(st)}" data-full-src="${esc(r.src)}" alt="" width="96" height="60" fetchpriority="low" decoding="async">
+          </button>`;
+        })
         .join("");
+      strip.querySelectorAll("img").forEach((imgEl) => {
+        imgEl.addEventListener(
+          "error",
+          () => {
+            const full = imgEl.dataset.fullSrc;
+            if (full && !imgEl.dataset.fallbackUsed && imgEl.getAttribute("src") !== full) {
+              imgEl.dataset.fallbackUsed = "1";
+              imgEl.src = full;
+            }
+          },
+          { once: true }
+        );
+      });
     } else {
       strip.hidden = true;
     }
+  }
+
+  // Silently prefetch adjacent full-HD images at low priority for 0ms arrow switching
+  if (refs.length > 1) {
+    const nextRef = refs[(lightboxState.index + 1) % refs.length];
+    const prevRef = refs[(lightboxState.index - 1 + refs.length) % refs.length];
+    if (nextRef?.src) prefetchImage(nextRef.src, true);
+    if (prevRef?.src && prevRef.src !== nextRef?.src) prefetchImage(prevRef.src, true);
   }
 }
 
@@ -1421,6 +1571,23 @@ function bind() {
     openInspector();
   });
 
+  // Desktop hover prefetch: warm the 6 tiny ~8KB thumbnails (~48KB) before click
+  let hoverPrefetchTimer = null;
+  let lastHoverId = null;
+  $("item-list").addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const row = e.target.closest(".row");
+    const id = row?.dataset.id;
+    if (!id || id === lastHoverId) return;
+    lastHoverId = id;
+    clearTimeout(hoverPrefetchTimer);
+    hoverPrefetchTimer = setTimeout(() => prefetchItemThumbs(id), 90);
+  });
+  $("item-list").addEventListener("pointerleave", () => {
+    clearTimeout(hoverPrefetchTimer);
+    lastHoverId = null;
+  });
+
   // Inspector actions (delegated)
   $("inspector").addEventListener("click", (e) => {
     const refBtn = e.target.closest("[data-open-ref]");
@@ -1583,3 +1750,9 @@ syncDailyFeed(false);
 window.addEventListener("focus", maybeAutoSyncOnFocus);
 document.addEventListener("visibilitychange", maybeAutoSyncOnFocus);
 $("item-list").focus({ preventScroll: true });
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}

@@ -12,6 +12,7 @@ on:
       - main
     paths:
       - "scripts/update-data.py"
+      - "scripts/optimize-assets.py"
       - "requirements.txt"
   workflow_dispatch:
     inputs:
@@ -63,6 +64,9 @@ jobs:
             EXTRA_ARGS="--skip-if-today"
           fi
           python scripts/update-data.py --ai-quota "$AI_QUOTA_INPUT" --design-quota "$DESIGN_QUOTA_INPUT" $EXTRA_ARGS
+
+      - name: Optimize media & generate 360px WebP thumbnails
+        run: python scripts/optimize-assets.py --target-webp-kb 240
 
       - name: Commit and push updated data
         run: |

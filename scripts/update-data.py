@@ -419,13 +419,24 @@ def resize_ref_jpg(im, max_w=1200, min_w=720):
     return fr
 
 
-def encode_animated_webp(frames, durations, out_path, max_kb=620):
-    """Save crisp animated WebP (up to 800px wide, 16-22 smooth frames, <= 620 KB)."""
+def save_thumb_webp(pil_im, stem, max_w=360, quality=74):
+    """Save a ~6-12 KB 360px static WebP thumbnail into assets/refs/thumbs/<stem>.webp."""
+    thumbs_dir = REFS_DIR / "thumbs"
+    thumbs_dir.mkdir(parents=True, exist_ok=True)
+    rgb = pil_im.convert("RGB")
+    w, h = rgb.size
+    if w > max_w:
+        rgb = rgb.resize((max_w, max(1, int(round(h * max_w / w)))), Image.Resampling.LANCZOS)
+    rgb.save(thumbs_dir / f"{stem}.webp", format="WEBP", quality=quality, method=4)
+
+
+def encode_animated_webp(frames, durations, out_path, max_kb=240):
+    """Save fast-loading smooth animated WebP (up to 600px wide, 12-16 smooth frames, <= 240 KB)."""
     attempts = [
-        (800, 22, 74),
-        (720, 18, 68),
-        (640, 16, 62),
-        (560, 14, 56),
+        (600, 16, 72),
+        (560, 15, 68),
+        (520, 14, 62),
+        (480, 12, 58),
     ]
     for target_w, max_frames, qual in attempts:
         n = len(frames)
@@ -433,10 +444,10 @@ def encode_animated_webp(frames, durations, out_path, max_kb=620):
             idxs = [int(round(i * (n - 1) / (max_frames - 1))) for i in range(max_frames)]
             stride = n / max_frames
             sel_frames = [frames[i] for i in idxs]
-            sel_durs = [max(75, min(240, int(durations[i] * stride))) for i in idxs]
+            sel_durs = [max(75, min(280, int(durations[i] * stride))) for i in idxs]
         else:
             sel_frames = list(frames)
-            sel_durs = [max(75, min(240, int(d))) for d in durations]
+            sel_durs = [max(75, min(280, int(d))) for d in durations]
 
         scaled = []
         for fr in sel_frames:
@@ -455,7 +466,7 @@ def encode_animated_webp(frames, durations, out_path, max_kb=620):
             duration=sel_durs,
             loop=0,
             quality=qual,
-            method=2,
+            method=4,
         )
         data = buf.getvalue()
         if len(data) <= max_kb * 1024 or target_w == attempts[-1][0]:
@@ -876,8 +887,8 @@ def resolve_skillry_hd_mp4(page_url):
     return non_1920[0] if non_1920 else mp4s[0]
 
 
-def save_ai_6_refs(prefix, cand, max_webp_kb=620):
-    """Strict 6-image builder for Track A (Real AI Works): 1 smooth animated .webp + 5 crisp same-work .jpgs."""
+def save_ai_6_refs(prefix, cand, max_webp_kb=240):
+    """Strict 6-image builder for Track A (Real AI Works): 1 smooth animated .webp (<=240KB) + 5 progressive HD .jpgs + 6 fast thumbs."""
     title = cand.get("title", "精选 AI 作品")
     source = cand.get("source", "AI Showcase")
     mp4_url = (cand.get("mp4Url") or "").strip()
@@ -915,7 +926,7 @@ def save_ai_6_refs(prefix, cand, max_webp_kb=620):
 
     ref_frames, richness = pick_5_best_diverse_frames(frames)
 
-    # Slot 1: Animated WebP
+    # Slot 1: Animated WebP + crisp static poster thumb
     webp_dest = REFS_DIR / f"{prefix}-1.webp"
     if raw_webp is not None and len(raw_webp) <= max_webp_kb * 1024 and len(frames) >= 5:
         webp_dest.write_bytes(raw_webp)
@@ -925,6 +936,7 @@ def save_ai_6_refs(prefix, cand, max_webp_kb=620):
     with Image.open(webp_dest) as chk:
         if getattr(chk, "n_frames", 1) < 5:
             raise ValueError("Encoded animated WebP lost frames")
+    save_thumb_webp(ref_frames[0], webp_dest.stem)
 
     built = [
         {
@@ -943,7 +955,9 @@ def save_ai_6_refs(prefix, cand, max_webp_kb=620):
     ]
     for slot_offset, (fr, (sub_t, tag, cap)) in enumerate(zip(ref_frames, ref_meta), start=2):
         jpg_dest = REFS_DIR / f"{prefix}-{slot_offset}.jpg"
-        resize_ref_jpg(fr, max_w=1200).save(jpg_dest, quality=86, subsampling=0, optimize=True)
+        resized = resize_ref_jpg(fr, max_w=1200)
+        resized.save(jpg_dest, quality=82, progressive=True, optimize=True)
+        save_thumb_webp(resized, jpg_dest.stem)
         built.append({
             "title": f"{title} · {sub_t}",
             "tag": tag,
@@ -954,7 +968,7 @@ def save_ai_6_refs(prefix, cand, max_webp_kb=620):
     return built, nat_size, richness
 
 
-def make_hd_showcase_webp(pil_images, out_path, w=800, h=500, max_kb=650):
+def make_hd_showcase_webp(pil_images, out_path, w=600, h=375, max_kb=240):
     base_slides = [
         ImageOps.fit(im.convert("RGB"), (w, h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
         for im in pil_images[:5]
@@ -974,14 +988,11 @@ def make_hd_showcase_webp(pil_images, out_path, w=800, h=500, max_kb=650):
     for i in range(n):
         cur = base_slides[i]
         nxt = base_slides[(i + 1) % n]
-        frames.append(zoom_frame(cur, 1.00)); durations.append(230)
-        frames.append(zoom_frame(cur, 1.03)); durations.append(230)
-        frames.append(zoom_frame(cur, 1.06)); durations.append(200)
-        end_cur = zoom_frame(cur, 1.06)
-        frames.append(Image.blend(end_cur, nxt, 0.35)); durations.append(110)
-        frames.append(Image.blend(end_cur, nxt, 0.72)); durations.append(110)
+        frames.append(zoom_frame(cur, 1.00)); durations.append(280)
+        frames.append(zoom_frame(cur, 1.04)); durations.append(260)
+        frames.append(Image.blend(zoom_frame(cur, 1.05), nxt, 0.50)); durations.append(140)
 
-    for qual, tw in ((76, w), (68, 720), (60, 640)):
+    for qual, tw in ((72, w), (64, 520), (56, 460)):
         scaled = frames if tw == w else [
             fr.resize((tw, int(round(h * tw / w))), Image.Resampling.LANCZOS) for fr in frames
         ]
@@ -994,17 +1005,17 @@ def make_hd_showcase_webp(pil_images, out_path, w=800, h=500, max_kb=650):
             duration=durations,
             loop=0,
             quality=qual,
-            method=2,
+            method=4,
         )
         data = buf.getvalue()
-        if len(data) <= max_kb * 1024 or tw == 640:
+        if len(data) <= max_kb * 1024 or tw == 460:
             out_path.write_bytes(data)
             return len(scaled), len(data)
     return 0, 0
 
 
-def save_design_6_refs(prefix, cand, max_webp_kb=650):
-    """Strict 6-image builder for Track B (High-Quality Design/3D): 1 HD animated .webp + 5 HD same-work .jpgs."""
+def save_design_6_refs(prefix, cand, max_webp_kb=240):
+    """Strict 6-image builder for Track B (High-Quality Design/3D): 1 compact animated .webp + 5 progressive HD .jpgs + 6 fast thumbs."""
     title = cand.get("title", "精选设计作品")
     source = cand.get("source", "Design Editorial")
     gallery = cand.get("galleryImgs") or []
@@ -1076,13 +1087,14 @@ def save_design_6_refs(prefix, cand, max_webp_kb=650):
         anim_tag = "动态转盘"
         anim_cap = f"{source} 同作品原生多帧动态展示，立体呈现三维造型与光影质感。"
     else:
-        make_hd_showcase_webp(picked_imgs, webp_dest, w=800, h=500, max_kb=max_webp_kb)
+        make_hd_showcase_webp(picked_imgs, webp_dest, w=600, h=375, max_kb=max_webp_kb)
         anim_tag = "动态展映"
-        anim_cap = f"由同一作品 5 张 {source} 高清作品图合成的 800×500 平滑推镜动态展映。"
+        anim_cap = f"由同一作品 5 张 {source} 高清作品图合成的平滑推镜动态展映。"
 
     with Image.open(webp_dest) as chk:
         if getattr(chk, "n_frames", 1) < 6:
             raise ValueError("Design animated WebP verification failed")
+    save_thumb_webp(picked_imgs[0], webp_dest.stem)
 
     built = [
         {
@@ -1101,7 +1113,9 @@ def save_design_6_refs(prefix, cand, max_webp_kb=650):
     ]
     for slot_offset, (pil_im, (sub_t, tag, cap)) in enumerate(zip(picked_imgs, ref_labels), start=2):
         jpg_dest = REFS_DIR / f"{prefix}-{slot_offset}.jpg"
-        resize_ref_jpg(pil_im, max_w=1200).save(jpg_dest, quality=88, subsampling=0, optimize=True)
+        resized = resize_ref_jpg(pil_im, max_w=1200)
+        resized.save(jpg_dest, quality=82, progressive=True, optimize=True)
+        save_thumb_webp(resized, jpg_dest.stem)
         built.append({
             "title": f"{title} · {sub_t}",
             "tag": tag,
