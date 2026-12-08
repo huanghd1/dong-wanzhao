@@ -5,8 +5,8 @@
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-12-07T12:19:23+08:00",
-  "lastRunSummary": "2026-12-07 自动新增 15 部（顶尖 AI 13 部：含游戏 8 部 / Claude 9 部，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
+  "lastUpdatedAt": "2026-12-08T16:15:16+08:00",
+  "lastRunSummary": "2026-12-08 自动新增 15 部（顶尖 AI 13 部：含游戏 5 部 / Claude 2 部，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -15,6 +15,1363 @@
     "app"
   ],
   "items": [
+    {
+      "id": "dy-20261208-171",
+      "key": "DY-171",
+      "type": "daily",
+      "category": "industrial",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Christopher Joshua Benton calls Miami disco ball \"mission accomplished\"",
+      "domain": "每日精选 / 工业设计 · Dezeen Design",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "工业设计",
+        "Dezeen",
+        "单品精品"
+      ],
+      "essence": "Artist Christopher Joshua Benton collaborated with architecture studio Cutwork to create the now-viral Lore Supreme disco ball installation during Miami art week, informed by the global migration of B",
+      "dna": [
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #ECECEC / 深墨 #564647 / 辅色 #6C5A5B / 辅色 #92817F / 辅色 #B7B6C5"
+        ],
+        [
+          "工业造型与硬表面结构",
+          "建筑材质诚实表达、自然采光路径与体量比例秩序"
+        ],
+        [
+          "PBR 材质与影棚布光",
+          "区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光"
+        ],
+        [
+          "展板四机位规范",
+          "70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底"
+        ]
+      ],
+      "notes": [
+        "工业/商品 3D 展板必须使用 70–100mm 等效长焦零畸变机位，严禁广角拍出变形廉价感",
+        "硬表面金属/车漆/塑胶禁止平铺环境光导致发灰，需用窄条高对比影棚反光板拉出锋利高光渐变与倒角高光",
+        "主体底部必须保留细腻接触阴影（Contact Shadow），接缝、铭牌、按键与内部光学结构需建出真实几何细节"
+      ],
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "请以「Christopher Joshua Benton calls Miami disco ball \"mission accomplished\"」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的工业设计作品（或对应 3D/网页展板）。\n\n【核心参考】Artist Christopher Joshua Benton collaborated with architecture studio Cutwork to create the now-viral Lore Supreme disco ball installation during Miami art week, informed by the global migration of B\n【实测色板】中性光影层次 · 主底 #ECECEC / 深墨 #564647 / 辅色 #6C5A5B / 辅色 #92817F / 辅色 #B7B6C5\n【工业造型与硬表面结构】建筑材质诚实表达、自然采光路径与体量比例秩序\n【PBR 材质与影棚布光】区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光\n【展板四机位规范】70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底\n【参考原站】https://www.dezeen.com/2026/12/08/christopher-joshua-benton-miami-art-week-2026-lore-supreme-disco-ball/",
+      "sourceUrl": "https://www.dezeen.com/2026/12/08/christopher-joshua-benton-miami-art-week-2026-lore-supreme-disco-ball/",
+      "updatedAt": 1796717651319,
+      "refs": [
+        {
+          "title": "Christopher Joshua Benton calls Miami disco ball \"mission accomplished\" · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261208-171-1.webp",
+          "caption": "由同一作品 5 张 Dezeen Design 高清作品图合成的平滑推镜动态展映。"
+        },
+        {
+          "title": "Christopher Joshua Benton calls Miami disco ball \"mission accomplished\" · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-171-2.jpg",
+          "caption": "Dezeen Design 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "Christopher Joshua Benton calls Miami disco ball \"mission accomplished\" · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-171-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "Christopher Joshua Benton calls Miami disco ball \"mission accomplished\" · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-171-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Christopher Joshua Benton calls Miami disco ball \"mission accomplished\" · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-171-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Christopher Joshua Benton calls Miami disco ball \"mission accomplished\" · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-171-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261208-172",
+      "key": "DY-172",
+      "type": "daily",
+      "category": "art",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows",
+      "domain": "每日精选 / 美术 · Colossal Fine Art",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "美术",
+        "Colossal",
+        "单品精品"
+      ],
+      "essence": "\"I felt a kind of liberation suddenly just painting what I saw, not what someone else had imagined.\" Do stories and artists like this matter to you? Become a Colossal Member today and support independ",
+      "dna": [
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #565C4D / 高光/文字 #CDCEAE / 核心强调 #BBBE8C / 辅色 #808A65 / 辅色 #94A475"
+        ],
+        [
+          "艺术构成与空间张力",
+          "手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
+        ],
+        [
+          "表面肌理与光影氛围",
+          "博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一"
+        ],
+        [
+          "展陈视角编排",
+          "主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度"
+        ]
+      ],
+      "notes": [
+        "艺术与空间呈现必须保留充分的负空间（Negative Space）让材质肌理与造型剪影成为绝对主角",
+        "定向光与微距景深需突出表面工艺质感（纤维/雕塑/陶瓷/光影折射），避免过度锐化与过饱和失真",
+        "整组画面保持统一的色温基调与展陈秩序，不为追求热闹叠加破坏氛围的多余界面装饰"
+      ],
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "请以「Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的美术作品（或对应 3D/网页展板）。\n\n【核心参考】\"I felt a kind of liberation suddenly just painting what I saw, not what someone else had imagined.\" Do stories and artists like this matter to you? Become a Colossal Member today and support independ\n【实测色板】中性光影层次 · 主底 #565C4D / 高光/文字 #CDCEAE / 核心强调 #BBBE8C / 辅色 #808A65 / 辅色 #94A475\n【艺术构成与空间张力】手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n【表面肌理与光影氛围】博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一\n【展陈视角编排】主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度\n【参考原站】https://www.thisiscolossal.com/2026/12/ian-beck-paintings/",
+      "sourceUrl": "https://www.thisiscolossal.com/2026/12/ian-beck-paintings/",
+      "updatedAt": 1796717650319,
+      "refs": [
+        {
+          "title": "Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261208-172-1.webp",
+          "caption": "由同一作品 5 张 Colossal Fine Art 高清作品图合成的平滑推镜动态展映。"
+        },
+        {
+          "title": "Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-172-2.jpg",
+          "caption": "Colossal Fine Art 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-172-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-172-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-172-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Through Ethereal Paintings, Ian Beck Balances Dappled Light and Soft Shadows · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-172-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ]
+    },
+    {
+      "id": "dy-20261208-173",
+      "key": "DY-173",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Neo-Brutalist Blog and Portfolio",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "A neo-brutalist home and blog for a writer-illustrator: thick borders, hard shadows and one loud orange.",
+      "dna": [
+        [
+          "核心色板",
+          "paper #F4EEE1 / card #FFFDF8 / ink #111111 / signal_orange #FF5A1F / pencil #5B564D"
+        ],
+        [
+          "字体体系",
+          "Archivo Black（400） · Inter Variable（400/500/700） · Space Mono（400/700）"
+        ],
+        [
+          "核心结构与交互",
+          "A three-page neo-brutalist personal site for [BRAND], a [ROLE] who makes work about [BEAT]. Home page (hero with giant name, marquee of recent posts, selected illustrations gr"
+        ],
+        [
+          "动效与质感护栏",
+          "Press physics on all buttons and cards: transition transform and box-shadow 140ms cubic-bezier(.2,.8,.2,1). Hover: translate(-2px,；Sticker tilt: hoverable cards rotate on hove"
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Neo-Brutalist Blog and Portfolio\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA three-page neo-brutalist personal site for [BRAND], a [ROLE] who makes work about [BEAT]. Home page (hero with giant name, marquee of recent posts, selected illustrations grid with lightbox, latest writing list, about block, big contact link), a blog index with client-side tag and text filtering, and a single post page with a narrow reading column, drop-quote blocks, an inline SVG illustration and previous/next cards. Thick black borders, hard offset shadows with no blur, oversized Archivo Black headlines, warm paper background and one clashing orange accent. Every illustration is drawn in inline SVG.\n\n- Audience: Independent writers, illustrators, zine makers and comics artists who publish essays and drawings under their own name and want a bold, handmade-feeling home on the web.\n- Goal: Show the person's drawings and writing at a glance, make posts easy to browse and read, and turn visitors into commission enquiries through the big contact link.\n- Tone: Confident, warm and a little odd. Short sentences, first person, specific concrete details (trains, bakeries, drawers, ink). Loud in layout, never shouty in words. No buzzwords.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/neo-brutalist-blog-and-portfolio",
+      "updatedAt": 1796717651319,
+      "refs": [
+        {
+          "title": "Neo-Brutalist Blog and Portfolio · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-173-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Neo-Brutalist Blog and Portfolio · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-173-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Neo-Brutalist Blog and Portfolio · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-173-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Neo-Brutalist Blog and Portfolio · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-173-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Neo-Brutalist Blog and Portfolio · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-173-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Neo-Brutalist Blog and Portfolio · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-173-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:neo-brutalist-blog-and-portfolio"
+    },
+    {
+      "id": "dy-20261208-174",
+      "key": "DY-174",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Draw Battle Simulator Game",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "Sunny cartoon battle sandbox where you sketch rows of tiny soldiers on a meadow, paint terrain, and watch confetti clashes unfold.",
+      "dna": [
+        [
+          "核心色板",
+          "sunny_meadow #8BC34A / daybreak_sky #BEE3F8 / crimson_team #FF5A5F / cobalt_team #3A86FF / toybox_cream #FFFDF7 / ink_charcoal #1F2937"
+        ],
+        [
+          "字体体系",
+          "Fredoka（600/700） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（400/500/600）"
+        ],
+        [
+          "核心结构与交互",
+          "Build a cheerful cartoon toy battle simulator titled [BRAND] set on [MAP_NAME] where players paint rows of tiny soldiers—[RED_TEAM] (#FF5A5F) on the left and [BLUE_TEAM] (#3A8"
+        ],
+        [
+          "动效与质感护栏",
+          "Live mid-charge cartoon battle running right on frame one with hopping walk cycles, arching arrows, bouncing wizard orbs, and cele；Smooth line-sketch preview trail showing exa"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Draw Battle Simulator Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a cheerful cartoon toy battle simulator titled [BRAND] set on [MAP_NAME] where players paint rows of tiny soldiers—[RED_TEAM] (#FF5A5F) on the left and [BLUE_TEAM] (#3A86FF) on the right—by dragging lines across a sunny meadow (#8BC34A) beneath a clear sky (#BEE3F8), then press Fight to watch hundreds of units clash smoothly with spatial-hash flocking and joyful confetti pops (zero blood). Include 10 original code-drawn units with distinct strengths and counters (Pikemen, Archers, Catapults, Shield Walls, Goat Cavalry, Orb Wizards with bouncing orbs, Splitting Slimes, Giant Snowmen, Horn Drummers who buff nearby allies, and Balloon Bombers), paintable terrain brushes (River, Hills, Forest that slow units or grant range/cover), Slow-Motion (0.35×), Follow-Action Camera zoom, Replay of drawn formations, 12 coin-budget Challenge Puzzles ('Win with 40 coins'), and Share Battle URL encoding. Open on frame one with an animated skirmish already charging across the meadow.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/draw-battle-simulator-game",
+      "updatedAt": 1796717650319,
+      "refs": [
+        {
+          "title": "Draw Battle Simulator Game · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-174-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Draw Battle Simulator Game · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-174-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Draw Battle Simulator Game · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-174-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Draw Battle Simulator Game · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-174-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Draw Battle Simulator Game · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-174-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Draw Battle Simulator Game · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-174-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:draw-battle-simulator-game"
+    },
+    {
+      "id": "dy-20261208-175",
+      "key": "DY-175",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "A Mexico City market built entirely in code",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "纯代码搭出的墨西哥城集市。 作者 @higgsfield_ai 实录：Claude Fable 5.2 programmed Mexico City market. Fully 100% code-based: the stalls, the light, the shadows of the paper flags, the prices on the crates",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #633A2A / 高光/文字 #D0D8D6 / 核心强调 #96382A / 辅色 #3A1914 / 辅色 #87593A"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@higgsfield_ai：Claude Fable 5.2 programmed Mexico City market. Fully 100% code-based: the stalls, the light, the shadows of the paper flags, the prices on the crates. Try Fabl"
+        ],
+        [
+          "渲染与交互架构",
+          "手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 纯代码搭出的墨西哥城集市】\n请使用代码端到端复刻「A Mexico City market built entirely in code」（纯代码搭出的墨西哥城集市）的核心视觉与交互体验。\n- 原作者技术说明（@higgsfield_ai）：Claude Fable 5.2 programmed Mexico City market. Fully 100% code-based: the stalls, the light, the shadows of the paper flags, the prices on the crates. Try Fable 5.2 now with Higgsfield MCP.\n- 实测色板规范：高饱和撞色 · 主底 #633A2A / 高光/文字 #D0D8D6 / 核心强调 #96382A / 辅色 #3A1914 / 辅色 #87593A\n- 推荐技术架构：手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/higgsfield-ai-945977",
+      "updatedAt": 1796717649319,
+      "refs": [
+        {
+          "title": "A Mexico City market built entirely in code · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-175-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A Mexico City market built entirely in code · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-175-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A Mexico City market built entirely in code · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-175-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A Mexico City market built entirely in code · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-175-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A Mexico City market built entirely in code · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-175-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A Mexico City market built entirely in code · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-175-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:higgsfield-ai-945977"
+    },
+    {
+      "id": "dy-20261208-176",
+      "key": "DY-176",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Online Code Playground",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "Dark-mode HTML, CSS, and JS sandbox with bundled Three.js, live console, URL sharing, ZIP export, and 12 seeded pens.",
+      "dna": [
+        [
+          "核心色板",
+          "editor_dark #111318 / panel_slate #181C24 / deep_well #0C0E12 / tangerine_run #FF7A1A / mint_success #3DDC97 / signal_rose #FF5C72"
+        ],
+        [
+          "字体体系",
+          "Space Grotesk（600/700） · Inter（400/500/600） · JetBrains Mono（400/500/600）"
+        ],
+        [
+          "核心结构与交互",
+          "Build [BRAND], a full-featured in-browser HTML, CSS, and JavaScript code playground with syntax-highlighted resizable panes, HTML tag autocomplete, a sandboxed live iframe pre"
+        ],
+        [
+          "动效与质感护栏",
+          "Smooth 150ms hover highlights on toolbar buttons and layout switcher pills；Subtle mint pulse on the autosave dot when code changes are persisted to localStorage"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Online Code Playground\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], a full-featured in-browser HTML, CSS, and JavaScript code playground with syntax-highlighted resizable panes, HTML tag autocomplete, a sandboxed live iframe preview, a real-time console panel reporting logs and errors with line numbers, 5 starter templates (including a live 3D Three.js scene with Three.js bundled locally), layout switching, localStorage autosave, URL-encoded sharing, real .zip export, and a gallery of 12 seeded interactive pens.\n\n- Audience: Frontend engineers, creative coders, web design instructors, and students prototyping UI micro-interactions, canvas animations, CSS art, and Three.js scenes directly in the browser.\n- Goal: Open directly into an active, visually impressive live code-and-preview split workspace running a kinetic starter sketch immediately on load, with instant switching to starter templates or the 12-pen gallery.\n- Tone: Precision dark studio IDE: razor-sharp syntax colors, crisp hairline dividers, punchy tangerine run actions, and mint live-execution status telemetry.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/online-code-playground",
+      "updatedAt": 1796717648319,
+      "refs": [
+        {
+          "title": "Online Code Playground · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-176-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Online Code Playground · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-176-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Online Code Playground · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-176-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Online Code Playground · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-176-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Online Code Playground · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-176-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Online Code Playground · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-176-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:online-code-playground"
+    },
+    {
+      "id": "dy-20261208-177",
+      "key": "DY-177",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "A butterfly field guide website",
+      "domain": "每日精选 / App · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "一个蝴蝶图鉴网站。 作者 @Jaonie 实录：Fable 5.2 made this in 10 minutes",
+      "dna": [
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #AFA382 / 深墨 #0C2024 / 辅色 #E7DBC5 / 辅色 #D3C6B1 / 辅色 #7C7863"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@Jaonie：Fable 5.2 made this in 10 minutes"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1200（横屏影院 16:9 · 演示节奏 39s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 一个蝴蝶图鉴网站】\n请使用代码端到端复刻「A butterfly field guide website」（一个蝴蝶图鉴网站）的核心视觉与交互体验。\n- 原作者技术说明（@Jaonie）：Fable 5.2 made this in 10 minutes\n- 实测色板规范：中性光影层次 · 主底 #AFA382 / 深墨 #0C2024 / 辅色 #E7DBC5 / 辅色 #D3C6B1 / 辅色 #7C7863\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1200（横屏影院 16:9 · 演示节奏 39s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/jaonie-4cb2m8",
+      "updatedAt": 1796717647319,
+      "refs": [
+        {
+          "title": "A butterfly field guide website · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-177-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1200 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A butterfly field guide website · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-177-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A butterfly field guide website · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-177-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A butterfly field guide website · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-177-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A butterfly field guide website · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-177-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A butterfly field guide website · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-177-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:jaonie-4cb2m8"
+    },
+    {
+      "id": "dy-20261208-178",
+      "key": "DY-178",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Holographic Trading Card Showcase",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "An interactive 3D holographic foil card showcase with six optical finishes, pack opening, binder, and deck builder.",
+      "dna": [
+        [
+          "核心色板",
+          "midnight_trench #0B0F2B / abyssal_panel #131940 / holo_cyan #45F0FF / holo_magenta #FF4FD8 / etched_gold #FFC94D / starlight_mist #F2F6FF"
+        ],
+        [
+          "字体体系",
+          "Syne（700/800） · Inter（400/500/600） · JetBrains Mono（400/500/600）"
+        ],
+        [
+          "核心结构与交互",
+          "Build an interactive 3D holographic foil trading card showcase and pre-order site for [BRAND] featuring the [SERIES_NAME] deep-sea creature collection ([PACK_COUNT] booster bo"
+        ],
+        [
+          "动效与质感护栏",
+          "Real-time 3D perspective card tilting (±16deg) tracking pointer or touch coordinates with smooth spring return on leave.；Pack-opening choreography: metallic top-seal tear stri"
+        ]
+      ],
+      "notes": [
+        "3D 选配切换材质/配色/细节必须零延迟实时反映在主舞台与价格上，绝不整页刷新或卡顿掉帧",
+        "文案与操控面板必须与 3D 主视觉错位排布，禁止文字直接叠压在模型高光焦点区域",
+        "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Holographic Trading Card Showcase\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild an interactive 3D holographic foil trading card showcase and pre-order site for [BRAND] featuring the [SERIES_NAME] deep-sea creature collection ([PACK_COUNT] booster box at [BOX_PRICE]). Every card is illustrated in code with original SVG deep-sea creatures and tilts in 3D with 6 optical foil finishes (Rainbow, Galaxy, Cracked Ice, Etched Gold, Cosmos, Reverse). Includes an interactive Tear-Fan-Flip Pack Opening sequence with rare-card flash, a localStorage Collection Binder with filters, a Card Detail view with stats & lore, a 6-card Deck Builder, and a local Booster Box reservation form.\n\n- Audience: Collectible card enthusiasts, tabletop creators, indie illustrators, and front-end designers showcasing 3D CSS optical shaders.\n- Goal: Hook visitors immediately on the first screen with a live tiltable 3D holographic specimen hero and foil finish switcher, then invite them to rip packs, inspect cards, and build a deck.\n- Tone: Wonder-filled oceanographic cabinet of curiosities—precise depth readouts, bioluminescent lore, and collector-grade print finish terminology.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/holographic-trading-card-showcase",
+      "updatedAt": 1796717646319,
+      "refs": [
+        {
+          "title": "Holographic Trading Card Showcase · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-178-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Holographic Trading Card Showcase · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-178-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Holographic Trading Card Showcase · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-178-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Holographic Trading Card Showcase · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-178-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Holographic Trading Card Showcase · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-178-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Holographic Trading Card Showcase · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-178-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:holographic-trading-card-showcase"
+    },
+    {
+      "id": "dy-20261208-179",
+      "key": "DY-179",
+      "type": "daily",
+      "category": "product",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Ceramics Shop Product Page",
+      "domain": "每日精选 / 产品 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "产品",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "A calm single-product shop page where a glaze picker recolors a code-drawn ceramic set in real time.",
+      "dna": [
+        [
+          "核心色板",
+          "bone #F4EFE6 / paper #FBF8F3 / sand #E3D8C6 / ink #2B2420 / muted #6E625A / terracotta #B4532F"
+        ],
+        [
+          "字体体系",
+          "Fraunces Variable（400/500） · Inter Variable（400/500/600）"
+        ],
+        [
+          "核心结构与交互",
+          "A calm, minimal single-product ecommerce page for [BRAND], a small invented pottery studio in [STUDIO_PLACE] that sells one item: [PRODUCT_NAME], a [PRODUCT_KIND] made up of ["
+        ],
+        [
+          "动效与质感护栏",
+          "Library: Motion (motion/react). Global easing [0.22, 1, 0.36, 1].；Scroll reveal: every section's heading block and cards fade up from y 24px, opacity 0 to 1, over 700ms, while"
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Ceramics Shop Product Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA calm, minimal single-product ecommerce page for [BRAND], a small invented pottery studio in [STUDIO_PLACE] that sells one item: [PRODUCT_NAME], a [PRODUCT_KIND] made up of [SET_PIECES], priced at $[PRICE]. The page centers on a two-column product hero: a large gallery of five code-drawn SVG views with zoom on the left, and a sticky buy panel with round glaze swatches on the right. Choosing a swatch smoothly recolors every SVG render of the product on the page. The buying flow runs entirely in the browser: a quantity stepper, a slide-in cart drawer with line items, an add-on, a free-shipping progress bar, and a mock checkout that only shows a toast. Below the hero, in order: a story strip, what's in the set, a care accordion, shipping and returns, reviews with rating bars, an FAQ and a footer. There are no photos. All product art is inline SVG with an SVG-filter stoneware speckle and a paper-grain overlay. All copy below is written for the default variable values. If the variables differ, rewrite every headline, paragraph, item name, review, FAQ and care entry so it fits the new brand and product, while keeping the same length, tone and structure. Keep all copy and product da\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/ceramics-shop-product-page",
+      "updatedAt": 1796717645319,
+      "refs": [
+        {
+          "title": "Ceramics Shop Product Page · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-179-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Ceramics Shop Product Page · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-179-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Ceramics Shop Product Page · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-179-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Ceramics Shop Product Page · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-179-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Ceramics Shop Product Page · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-179-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Ceramics Shop Product Page · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-179-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:ceramics-shop-product-page"
+    },
+    {
+      "id": "dy-20261208-180",
+      "key": "DY-180",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Spend a Billion Dollars Game",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "Inherit $100B from a fictional eccentric aunt, shop 60 sticker items, print a shareable receipt, and feel the scale of $1M vs $1B vs $1T.",
+      "dna": [
+        [
+          "核心色板",
+          "money_green #2EC27E / warm_cream #FFF8E7 / print_ink #1A1A1A / vault_gold #F5B700 / coral_sell #FF6B57"
+        ],
+        [
+          "字体体系",
+          "Bricolage Grotesque（600/700/800） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（500/600/700）"
+        ],
+        [
+          "核心结构与交互",
+          "Build a witty, tactile browser spending game titled [BRAND] where players inherit $100,000,000,000 from fictional eccentric [BENEFACTOR] and try to spend all of it. Keep a sti"
+        ],
+        [
+          "动效与质感护栏",
+          "Smooth requestAnimationFrame rolling counter animation whenever money drops or refunds.；Playful sticker pop-tilt on card hover and crisp confetti burst when crossing major mil"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Spend a Billion Dollars Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a witty, tactile browser spending game titled [BRAND] where players inherit $100,000,000,000 from fictional eccentric [BENEFACTOR] and try to spend all of it. Keep a sticky animated balance counter pinned at the top that rolls down smoothly as items are bought or sold, paired with a percentage-spent progress bar and quick tab switcher between 'Spend the $100B' and 'Feel the Scale'. In the Spend tab, present 60 original items spanning $4 to $25,000,000,000 (from coffee and bicycles to stadiums, solar cities, and a space station), each illustrated in code in a unified flat-sticker SVG style with bold ink outlines and zero brand logos, with Sell (-), typed quantity input, and Buy (+) controls. Provide a live itemized receipt, milestone callouts ('You've spent 4,000 lifetimes of average earnings'), a 'How long to earn this' converter against customizable salary, and a one-click downloadable Canvas receipt PNG. In the 'Feel the Scale' tab, compare $1 Million, $1 Billion, and $1 Trillion with animated stacks of $100 bills, proportional isometric cubes, and time comparisons.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/spend-a-billion-dollars-game",
+      "updatedAt": 1796717644319,
+      "refs": [
+        {
+          "title": "Spend a Billion Dollars Game · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-180-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Spend a Billion Dollars Game · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-180-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Spend a Billion Dollars Game · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-180-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Spend a Billion Dollars Game · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-180-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Spend a Billion Dollars Game · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-180-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Spend a Billion Dollars Game · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-180-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:spend-a-billion-dollars-game"
+    },
+    {
+      "id": "dy-20261208-181",
+      "key": "DY-181",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Arcade Game Studio Landing Page",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "Pixel-art arcade landing page for a game studio, with a playable runner in the hero and a local high-score board.",
+      "dna": [
+        [
+          "核心色板",
+          "night_navy #0B0D1F / screen_black #05060F / cabinet_panel #141836 / bezel_edge #2A2F5C / hot_magenta #FF2E88 / phosphor_green #39FF8A"
+        ],
+        [
+          "字体体系",
+          "Press Start 2P（400） · VT323（400）"
+        ],
+        [
+          "核心结构与交互",
+          "A single-page pixel-art arcade landing page for [BRAND], [STUDIO_PITCH]. The hero is an arcade cabinet drawn in CSS. Its screen runs a playable canvas runner called [HERO_GAME"
+        ],
+        [
+          "动效与质感护栏",
+          "Buttons (.px-btn): stepped 4px ring plus a hard 6px drop shadow (0 10px 0 0 #05060f, beneath the ring). Hover: translateY(-2px). A；CRT flicker on the cabinet screen: an ::afte"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Arcade Game Studio Landing Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA single-page pixel-art arcade landing page for [BRAND], [STUDIO_PITCH]. The hero is an arcade cabinet drawn in CSS. Its screen runs a playable canvas runner called [HERO_GAME]: a pixel character jumps over or ducks under obstacles, the speed rises over time, and the game has a score counter plus attract, playing, paused and game-over states. Next to the cabinet is a top-5 high-score board with 3-letter initials entry, saved in localStorage and reset-able. Below come a scrolling ticker of game titles, a grid of games shown as arcade cartridges, a studio section, a front-end-only newsletter sign-up and a footer. A CRT treatment (scanlines, vignette, curvature, faint flicker) sits over the screen. There is no audio anywhere.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/arcade-game-studio-landing-page",
+      "updatedAt": 1796717643319,
+      "refs": [
+        {
+          "title": "Arcade Game Studio Landing Page · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-181-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Arcade Game Studio Landing Page · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-181-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Arcade Game Studio Landing Page · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-181-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Arcade Game Studio Landing Page · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-181-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Arcade Game Studio Landing Page · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-181-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Arcade Game Studio Landing Page · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-181-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:arcade-game-studio-landing-page"
+    },
+    {
+      "id": "dy-20261208-182",
+      "key": "DY-182",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Minimal Developer Portfolio",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "Minimal one-page developer portfolio with a portrait, a night-desk shot, projects, writing and open source — light and dark.",
+      "dna": [
+        [
+          "核心色板",
+          "paper_light #FBFAF7 / surface_dark #121212 / ink #17181A / ink_soft #55575C / rule #E8E6E0 / accent #E8590C"
+        ],
+        [
+          "字体体系",
+          "IBM Plex Mono（400/600） · Schibsted Grotesk（400/500）"
+        ],
+        [
+          "核心结构与交互",
+          "A one-page portfolio for [NAME], a [ROLE] focused on [FOCUS], based in [LOCATION]. It must be genuinely minimal: an intro, four selected projects with stack tags, three writin"
+        ],
+        [
+          "动效与质感护栏",
+          "Easing: --ease-out cubic-bezier(0.22, 0.61, 0.36, 1). Minimal in both senses: 200–400ms, small distances, nothing loops except the；Theme toggle: the icon rotates 180deg and cr"
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Minimal Developer Portfolio\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA one-page portfolio for [NAME], a [ROLE] focused on [FOCUS], based in [LOCATION]. It must be genuinely minimal: an intro, four selected projects with stack tags, three writing entries, three open-source repo cards (sample stars, drawn language dots), a contact block with a 'now' line, and a light/dark theme toggle that persists and respects the system preference on first visit. One page: index.html with sections (#projects, #writing, #oss, #contact). Everything runs in the browser; nothing is submitted anywhere; all off-page links are '#' placeholders.\n\n- Audience: Engineers and hiring managers who arrive from a link and decide in ninety seconds. They read the bio, two projects and the now-line; anything decorated reads as compensation.\n- Goal: Earn the email or the follow. Within ten seconds a visitor knows who, what and where; within two minutes they have seen the best work and the now-line.\n- Tone: Plain-spoken engineer: short sentences, verbs first, dry humor at most once per section. No 'passionate crafter of delightful experiences'.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/minimal-developer-portfolio",
+      "updatedAt": 1796717642319,
+      "refs": [
+        {
+          "title": "Minimal Developer Portfolio · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-182-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Minimal Developer Portfolio · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-182-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Minimal Developer Portfolio · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-182-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Minimal Developer Portfolio · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-182-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Minimal Developer Portfolio · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-182-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Minimal Developer Portfolio · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-182-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:minimal-developer-portfolio"
+    },
+    {
+      "id": "dy-20261208-183",
+      "key": "DY-183",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "Spinning Hexagon Physics Toy",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "A neon-pop physics playground with twenty candy-colored balls, moving walls and hands-on controls.",
+      "dna": [
+        [
+          "核心色板",
+          "deep_indigo #1B1464 / arena_indigo #241B7A / inner_ink #130D3F / hot_pink #FF3DA4 / tangerine #FF8A34 / lime #C7F43F"
+        ],
+        [
+          "字体体系",
+          "Fredoka（500/600） · DM Sans（400/500/700）"
+        ],
+        [
+          "核心结构与交互",
+          "Build [BRAND], an original single-page physics playground called [TOY_NAME]. Twenty glossy numbered balls in hot pink, tangerine, lime, cyan and violet move inside a real rota"
+        ],
+        [
+          "动效与质感护栏",
+          "Use requestAnimationFrame rendering with a 1/240-second physics accumulator and adaptive collision microsteps, independent of fram；Ball numbers and seams rotate with their com"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Spinning Hexagon Physics Toy\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], an original single-page physics playground called [TOY_NAME]. Twenty glossy numbered balls in hot pink, tangerine, lime, cyan and violet move inside a real rotating hexagon on mandatory deep indigo #1B1464. The first screen is the live toy, a concise invitation and a compact tuning lab, with every contact, ball spin and control implemented rather than staged.\n\n- Audience: [AUDIENCE]. The default project gives visitors a short creative break through [EXPERIMENT_THEME]; the alternate case may change that context while using the same physical toy.\n- Goal: Make the initial simulation immediately compelling, then let a visitor change gravity, friction, signed wall rotation, ball count, shake and simulation speed to discover different behavior. Preserve the exact palette, geometry, control meanings, fixed stack and arena-first composition when variables change.\n- Tone: Tactile, bright, curious and concise. Write friendly US English with concrete action labels. No pseudo-scientific claims, onboarding wall or marketing filler. Default copy appears below; adapt every context-dependent sentence to supplied variable values and keep all content in src/content.ts.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/spinning-hexagon-physics-toy",
+      "updatedAt": 1796717641319,
+      "refs": [
+        {
+          "title": "Spinning Hexagon Physics Toy · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-183-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Spinning Hexagon Physics Toy · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-183-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Spinning Hexagon Physics Toy · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-183-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Spinning Hexagon Physics Toy · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-183-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Spinning Hexagon Physics Toy · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-183-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Spinning Hexagon Physics Toy · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-183-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:spinning-hexagon-physics-toy"
+    },
+    {
+      "id": "dy-20261208-184",
+      "key": "DY-184",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "SaaS App Dashboard Starter",
+      "domain": "每日精选 / App · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "A working analytics app with onboarding, account tables, team settings, keys, and local billing flows.",
+      "dna": [
+        [
+          "核心色板",
+          "white_surface #FFFFFF / slate_canvas #F4F7FB / slate_ink #172338 / slate_muted #52627A / slate_line #E2E8F0 / confident_cobalt #2F5BFF"
+        ],
+        [
+          "字体体系",
+          "Manrope（600/700） · Inter（400/500/600）"
+        ],
+        [
+          "核心结构与交互",
+          "Build the complete logged-in product for [BRAND], a fictional analytics app for [AUDIENCE] focused on [FOCUS]. Open immediately on a richly populated overview for [WORKSPACE],"
+        ],
+        [
+          "动效与质感护栏",
+          "All seeded first-screen content is immediately visible. No intro loader, skeleton waiting on a network call or delayed reveal.；Use 120–180ms color/focus/overlay transitions wi"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# SaaS App Dashboard Starter\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild the complete logged-in product for [BRAND], a fictional analytics app for [AUDIENCE] focused on [FOCUS]. Open immediately on a richly populated overview for [WORKSPACE], then support accounts, integrations, settings, simulated auth and onboarding through one coherent local app.\n\n- Audience: [AUDIENCE]; the demo owner is [OWNER].\n- Goal: Make every visible control useful: explore sample analytics, operate a table, manage the workspace and complete all local account flows. The first view should look ready for work and every external-service operation must be replaceable through one typed local adapter.\n- Tone: Clear, precise and quietly confident. Use short US English product copy, honest demo language at service boundaries and specific fictional records; no marketing superlatives.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/saas-app-dashboard-starter",
+      "updatedAt": 1796717640319,
+      "refs": [
+        {
+          "title": "SaaS App Dashboard Starter · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-184-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "SaaS App Dashboard Starter · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-184-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "SaaS App Dashboard Starter · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-184-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "SaaS App Dashboard Starter · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-184-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "SaaS App Dashboard Starter · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-184-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "SaaS App Dashboard Starter · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-184-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:saas-app-dashboard-starter"
+    },
+    {
+      "id": "dy-20261208-185",
+      "key": "DY-185",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Gemini / GPT / Claude",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-08",
+      "title": "EV Charging Network Website",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Gemini / GPT / Claude",
+        "VibeFather"
+      ],
+      "essence": "A dark technical EV charging site with a filterable station map, pricing and a host form.",
+      "dna": [
+        [
+          "核心色板",
+          "graphite #101214 / raised #17191D / grid_line #24282D / volt #3CE97E / volt_deep #17603A / cloud #E8ECEF"
+        ],
+        [
+          "字体体系",
+          "Space Grotesk（500/700） · JetBrains Mono（400/500/700）"
+        ],
+        [
+          "核心结构与交互",
+          "A single-page marketing site for an EV charging network, all visuals drawn in SVG/CSS: a hero anchored by a stylized city map with pulsing station dots and live filters (speed"
+        ],
+        [
+          "动效与质感护栏",
+          "Map pulse: each available station's ring expands r 5→16 with opacity 0.6→0 over 2.4s, staggered by index×170ms — the city feels po；Filter re-light: changing any filter chip tr"
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# EV Charging Network Website\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA single-page marketing site for an EV charging network, all visuals drawn in SVG/CSS: a hero anchored by a stylized city map with pulsing station dots and live filters (speed, connector, availability) that re-light the map, a mono stats strip, per-kWh pricing with a day/night rate bar and tariff table, a CSS phone-mock app preview with a filling battery ring, a fleet section, and a client-side host-a-charger form.\n\n- Audience: EV charging networks and energy startups, e-mobility and infrastructure products, plus the studios building for them.\n- Goal: Show the network working before asking for anything: let visitors play with the map and filters, understand pricing in ten seconds, trust the app flow, then convert — drivers to the app pitch, businesses to fleet contact, property owners to the host form.\n- Tone: Technical, calm, exact — short lines, real numbers, mono labels; the confidence of infrastructure, not the hype of startups.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/ev-charging-network-website",
+      "updatedAt": 1796717639319,
+      "refs": [
+        {
+          "title": "EV Charging Network Website · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261208-185-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "EV Charging Network Website · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261208-185-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "EV Charging Network Website · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261208-185-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "EV Charging Network Website · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261208-185-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "EV Charging Network Website · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261208-185-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "EV Charging Network Website · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261208-185-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:ev-charging-network-website"
+    },
     {
       "id": "dy-20261207-156",
       "key": "DY-156",
@@ -14311,456 +15668,6 @@
         }
       ],
       "originalPrompt": "【复刻实现蓝图 · 歌词卡点的动漫风音乐视频】\n请使用代码端到端复刻「An anime music video with timed lyrics」（歌词卡点的动漫风音乐视频）的核心视觉与交互体验。\n- 原作者技术说明（@WesRoth）：Fable 5.2 is AMAZING at music video creation!! I'm not sure if I should be concerned about these lyrics or what?\n- 实测色板规范：中性光影层次 · 主底 #8F8978 / 高光/文字 #C9B8AF / 核心强调 #286D50 / 辅色 #5A4B3C / 辅色 #04211D\n- 推荐技术架构：WebAudio 实时声音合成 + 触感按键光影与声画帧级同步\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 37s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261126-1",
-      "key": "DY-1",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "other",
-      "modelName": "Gemini 4 Neon / GPT-6.2 Sol",
-      "routedViews": [
-        "daily",
-        "games",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-11-26",
-      "title": "Alpine Ski Run · 3D 阿尔卑斯第一人称滑雪游戏",
-      "domain": "每日精选 / 3D 网页游戏",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "Gemini 4 Neon",
-        "Three.js",
-        "3D Physics"
-      ],
-      "essence": "零外部模型文件、纯代码 Three.js 构建的 3D 第一人称滑雪游戏：压雪道纹理、松林、运行缆车与实时刻滑雪雾粒子一应俱全，配合蓝/红/黑三阶雪道与风声 Web Audio。",
-      "dna": [
-        [
-          "雪山高对比色板",
-          "新雪白 #F7FBFF / 冰川蓝 #7EC8E3 / 冷杉绿 #1F4D3A / 岩板黑 #0F2233 + 蓝/红/黑道语义色"
-        ],
-        [
-          "竞赛字阶体系",
-          "山地标题与极速读数 Barlow Condensed（700/800）+ 引导 Inter + 秒表/海拔 JetBrains Mono"
-        ],
-        [
-          "纯代码 3D 世界",
-          "100dvh 满屏雪道视口，压雪灯芯绒着色、实例化雪松林、移动红缆车与动态刻滑喷雪粒子"
-        ],
-        [
-          "极克制 HUD 护栏",
-          "14px 毛玻璃顶栏遥测条 + 首帧即开的出发胶囊，移动端自动补齐左右/收身/跳跃触控垫"
-        ]
-      ],
-      "notes": [
-        "3D 实时游戏 HUD 面积绝不超过视口 10%，严禁弹出遮挡雪道视线的重型弹窗菜单",
-        "速度感必须靠视野 FOV 动态拉伸、雪雾粒子与风声频谱联动，而不靠廉价动态模糊"
-      ],
-      "notesLabel": "红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/first-person-ski-run-game",
-      "updatedAt": 1795662791079,
-      "refs": [
-        {
-          "title": "第一人称滑雪实机动态录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261126-1-1.webp",
-          "caption": "纯代码 Three.js 阿尔卑斯雪道与实时刻滑物理演示。"
-        },
-        {
-          "title": "山顶出发台与蓝/红/黑雪道选择",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-1-2.jpg",
-          "caption": "14px 毛玻璃顶栏遥测条与全胶囊难度徽章。"
-        },
-        {
-          "title": "雪松林穿梭与旗门高速刻滑",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-1-3.jpg",
-          "caption": "实例化冷杉林、压雪道明暗与实时速度读数。"
-        },
-        {
-          "title": "自由式跳台腾空与雪雾粒子",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-1-4.jpg",
-          "caption": "跳跃特技提示与刻滑瞬间扬起的动态雪粒效果。"
-        },
-        {
-          "title": "山谷木屋终点段高速俯冲",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-1-5.jpg",
-          "caption": "远景雪峰与木质山谷小镇共同构成完整空间纵深。"
-        },
-        {
-          "title": "完赛计时成绩单与分段时间",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-1-6.jpg",
-          "caption": "JetBrains Mono 等宽秒表、垂直落差与一键重跑面板。"
-        }
-      ],
-      "originalPrompt": "# First-Person Ski Run Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a procedural Three.js 3D alpine ski run game titled [BRAND] set on fictional [MOUNTAIN_NAME] ([ELEVATION_DROP]) descending into alpine valley village [VILLAGE_NAME]. Render the entire 3D world in code (zero external model files): sculpted snow piste with groomed corduroy shading, mogul pockets, instanced snow-dusted pine forests (#1F4D3A), moving red gondola cabins gliding along overhead cables, sunlit distant peaks, wooden valley chalets, shimmering snow sparkle points, and dynamic carving spray particles. Deliver crisp carving physics (lean to turn, tuck to accelerate, edge-brake to throw spray and slow, Space/button to launch off freeride jumps for tricks), 3 runs of rising difficulty (Blue Glacier Cruiser, Red Timber Ridge, Black Ice Chute), timed slalom gates with gate bonuses, a localStorage translucent ghost replay of your fastest descent, an interactive SVG trail map, live weather toggles (Bluebird, Snowfall, Fog), Time of Day (Morning, Noon, Alpenglow), First-Person (with carving ski tips) and Chase cameras, Web Audio synthesized wind and ski-edge sound, and full keyboard, mouse, gamepad, and mobile touch support. Open on frame one standing at the top of the sunl\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
-    },
-    {
-      "id": "dy-20261126-2",
-      "key": "DY-2",
-      "type": "daily",
-      "category": "design",
-      "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "fable"
-      ],
-      "discoveredDate": "2026-11-26",
-      "title": "Moonfoil · Y2K 液态铬金潮牌视觉发售页",
-      "domain": "每日精选 / 先锋潮牌视觉设计",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "设计",
-        "Claude Opus 5.5",
-        "Y2K Chrome",
-        "Drop Design"
-      ],
-      "essence": "专为限量胶囊发售设计的 Y2K 液态铬金视觉页：首屏巨幅 3D 液态金属字标与实时倒计时，下滑衔接可拖拽模切贴纸商品轮播、暗夜型录与电子排队签。",
-      "dna": [
-        [
-          "Y2K 电光色板",
-          "虚空黑 #07060D / 紫外 #160B36 / 电光青 #27F2FF / 霓虹粉 #FF2FB3 / 酸性黄 #E8FF3A"
-        ],
-        [
-          "先锋平面字阶",
-          "宽体展示字 Unbounded（700/900）+ 正文 Hanken Grotesk + 倒计时/尺码/票签 Martian Mono"
-        ],
-        [
-          "限量发售节奏",
-          "巨幅 3D 铬金字标 → 跑马灯公告 → 贴纸覆盖的商品卡 → 暗夜 Lookbook → 前端排队电子票"
-        ],
-        [
-          "空间与留白护栏",
-          "120px 桌面纵向章节间距，即使高饱和撞色也不互相打架，主体服装照片保持高锐度主体"
-        ]
-      ],
-      "notes": [
-        "Y2K 撞色必须用 #07060D 近黑底层压住全局能量，绝不能把荧光色平铺当底色导致刺眼",
-        "倒计时与库存编号必须用等宽数字（tabular-nums）防止每秒跳动引发布局抖动"
-      ],
-      "notesLabel": "红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/y2k-chrome-fashion-drop-page",
-      "updatedAt": 1795662790079,
-      "refs": [
-        {
-          "title": "Moonfoil 3D 液态铬金字标动态录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261126-2-1.webp",
-          "caption": "电光青/紫丁香/霓虹粉打光下的液态金属首屏与实时倒计时。"
-        },
-        {
-          "title": "倒计时与排队人数实时指示区",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-2-2.jpg",
-          "caption": "Martian Mono 等宽倒计时数字与底部队列进度条。"
-        },
-        {
-          "title": "限量四件模切贴纸商品陈列",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-2-3.jpg",
-          "caption": "FOUR PIECES. ONE RUN. NO RESTOCK 粗体宣言与荧光贴纸角标。"
-        },
-        {
-          "title": "暗夜实拍型录 · SHOT AFTER HOURS",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-2-4.jpg",
-          "caption": "网格地球装饰线配暗调霓虹人像摄影，强化地下潮流质感。"
-        },
-        {
-          "title": "单品详情与尺码快速选配态",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-2-5.jpg",
-          "caption": "紧凑尺码胶囊与高对比购买/候补动作条。"
-        },
-        {
-          "title": "电子排队票签与发售规则收口",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-2-6.jpg",
-          "caption": "前端生成带编号的限量排队凭证与极简规则底栏。"
-        }
-      ],
-      "originalPrompt": "# Y2K Chrome Fashion Drop Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA one-page limited drop site for [BRAND], which makes [PRODUCT_LINE] in [HOME_BASE]. The page announces [DROP_NAME]: four pieces, [EDITION_SIZE] of each, no restock. The first screen is one huge liquid-metal 3D wordmark on near-black with cyan, lilac and pink light, and a live countdown to the drop. Below it: marquee, draggable product carousel with die-cut stickers, product detail with size picker, lookbook strip, front-end-only waitlist that ends in a queue ticket, drop rules and footer.\n\n- Audience: People who follow small labels and creator capsules, shop on their phones, know what a drop is and will set an alarm for one. On the template side: indie fashion labels, merch runs and creators selling a small batch on a set day.\n- Goal: Get the visitor to pick a piece and a size, then join the waitlist before the countdown ends. Every section feeds the same selection, and the page ends in a ticket the visitor would want to screenshot.\n- Tone: Loud, glossy and a little cocky, with short sentences and specific numbers. It sounds like a small crew that knows its run sizes, not a retailer. No exclamation marks, no 'elevate', no 'curated'.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
-    },
-    {
-      "id": "dy-20261126-3",
-      "key": "DY-3",
-      "type": "daily",
-      "category": "web",
-      "modelFamily": "other",
-      "modelName": "Gemini 4 Neon / GPT-6.2 Sol",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-11-26",
-      "title": "Aurelia · 24,000 GPU 粒子变形 3D 空间音频官网",
-      "domain": "每日精选 / 3D GPU 着色器网页",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "网页",
-        "Gemini 4 Neon",
-        "GPU Particles",
-        "Three.js"
-      ],
-      "essence": "固定全屏 Three.js 舞台实时驱动 24,000 颗自定义着色器粒子，随滚动丝滑变形为星云、空间耳机、声波曲线、全球听众地球与徽标五重 3D 形态，并支持鼠标排斥与配色切换。",
-      "dna": [
-        [
-          "深空极光色板",
-          "深空底 #07071A / 黑曜石玻璃 #10122D / 极光青 #4EF2C3 / 离子紫 #8C5CFF / 暖白 #F6F3EC"
-        ],
-        [
-          "字体体系",
-          "大标题与品名 Syne（700/800）+ 评测/说明 Inter + 声学频响参数 JetBrains Mono"
-        ],
-        [
-          "五幕粒子变形编排",
-          "1240px 居中滚动列配 96px 章节呼吸间距，让 5 种 3D 粒子剪影始终拥有无遮挡展示窗口"
-        ],
-        [
-          "光学质感细节",
-          "粒子带柔和景深散景（Bokeh）与鼠标柔和排斥，切换机身配色时整片粒子云实时染色"
-        ]
-      ],
-      "notes": [
-        "移动端需自动降档粒子规模（如 24k → 9k）并对 prefers-reduced-motion 提供静态退化帧",
-        "文案栏与粒子主剪影必须左右错位排布，绝不让白字叠压在最亮粒子群中心"
-      ],
-      "notesLabel": "红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/particle-morph-3d-landing-page",
-      "updatedAt": 1795662789079,
-      "refs": [
-        {
-          "title": "24,000 GPU 粒子五形态变形录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261126-3-1.webp",
-          "caption": "星云→耳机→声波→地球→徽标随滚动连续实时变形。"
-        },
-        {
-          "title": "空间耳机 3D 粒子剪影与选购首屏",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-3-2.jpg",
-          "caption": "右侧悬浮耳机粒子云，左侧 Syne 大标题与双版本价格卡。"
-        },
-        {
-          "title": "声学参考级参数与粒子声波形态",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-3-3.jpg",
-          "caption": "Engineered to reference-room tolerances + JetBrains Mono 声学指标。"
-        },
-        {
-          "title": "粒子形态过渡态与散景景深细节",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-3-4.jpg",
-          "caption": "万级粒子在形态切换中呈现星尘散射与极光蓝紫微光。"
-        },
-        {
-          "title": "全球听众评价与耳机配色粒子联动",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-3-5.jpg",
-          "caption": "切换不同机身版本，右侧 3D 粒子云同步变换主色调。"
-        },
-        {
-          "title": "预售卡片与 FAQ 收口结构",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-3-6.jpg",
-          "caption": "14px 磨砂黑曜石卡片承接 $389 / $499 预售转化。"
-        }
-      ],
-      "originalPrompt": "# Particle Morph 3D Landing Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a deep-space 3D product landing page for [BRAND]'s flagship spatial-audio headset [PRODUCT_NAME] ([PRICE], [BATTERY_SPEC]). A fixed Three.js WebGL stage renders tens of thousands of custom-shader GPU particles (~24,000 desktop / ~9,000 mobile) that morph seamlessly across five code-sampled 3D geometries aligned to scroll sections: Scattered Nebula (Hero), Spatial Headset (Features), Acoustic Sound Wave (Specs), Globe of Listeners (Reviews), and Studio Emblem (Pricing, FAQ & Pre-Order). Particles gently repel away from the pointer, display soft depth-of-field bokeh and aurora bloom, and change color live when visitors select editions in the Pricing color picker. Reduced motion displays crisp static shapes per section without continuous morph animation.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
-    },
-    {
-      "id": "dy-20261126-4",
-      "key": "DY-4",
-      "type": "daily",
-      "category": "product",
-      "modelFamily": "other",
-      "modelName": "GLM-5.3 / DeepSeek V4.1",
-      "routedViews": [
-        "daily",
-        "products",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-11-26",
-      "title": "Averkind · 独立机械腕表官网 × 实时表盘选配器",
-      "domain": "每日精选 / 静奢硬件产品官网",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "产品",
-        "GLM-5.3",
-        "Quiet Luxury",
-        "Live Configurator"
-      ],
-      "essence": "独立制表品牌的静奢双页产品官网：缟玛瑙黑 × 香槟金配色、微距表盘开屏、随滚动拆解机芯零部件的工艺叙事，以及支持实时切换表盘与表带并即时计价的 SVG 选配器。",
-      "dna": [
-        [
-          "制表金属色板",
-          "缟玛瑙 #0A0A0B / 石墨 #151619 / 铑灰线 #2A2D33 / 香槟金 #C8A96A / 瓷白 #EDEDEA"
-        ],
-        [
-          "铭文字体体系",
-          "罗马碑铭感衬线 Marcellus + 克制几何无衬线 Jost + 编号/价格宽字距 IBM Plex Mono（0.14em）"
-        ],
-        [
-          "零圆角结构美学",
-          "图片、表格与展板全面采用 0px 直角，规格表仅用 1px 铑灰细线 + 20px 宽松行距呈现"
-        ],
-        [
-          "产品选配闭环",
-          "微距表盘种草 → 机芯工艺四步拆解 → 三系列产品网格 → SVG 实时换盘换带选配与门店预约"
-        ]
-      ],
-      "notes": [
-        "高端机械/珠宝/手表产品站禁止使用圆润卡通卡片和浮夸阴影，靠材质微距摄影与 1px 细线立住高级感",
-        "选配器切换材质必须零延迟实时反映在主表盘预览图与价格上，绝不整页刷新"
-      ],
-      "notesLabel": "红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/luxury-watch-brand-website",
-      "updatedAt": 1795662788079,
-      "refs": [
-        {
-          "title": "Averkind 微距表盘与工艺滚动录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261126-4-1.webp",
-          "caption": "Time, told quietly. 低明度香槟金微距表盘开屏体验。"
-        },
-        {
-          "title": "品牌宣言与超大幅微距表冠光影",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-4-2.jpg",
-          "caption": "Marcellus 铭文衬线配极暗背景，凸显金属拉丝与指针反光。"
-        },
-        {
-          "title": "裸露机械机芯工艺叙事 · Eleven hands",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-4-3.jpg",
-          "caption": "微距机芯齿轮特写 + 1px 铑灰细线规格标注，克制而权威。"
-        },
-        {
-          "title": "系列腕表网格与精准参数表",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-4-4.jpg",
-          "caption": "0px 直角展板与 IBM Plex Mono 等宽机芯参数行。"
-        },
-        {
-          "title": "上手视角与佩戴尺度章节",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-4-5.jpg",
-          "caption": "See it on the wrist. 超大黑屏留白引导进入细节预览。"
-        },
-        {
-          "title": "SVG 表盘/表带实时选配与门店预约",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-4-6.jpg",
-          "caption": "无需后端即可交互式切换表盘配色、表带材质与实时估价。"
-        }
-      ],
-      "originalPrompt": "# Luxury Watch Brand Website\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA two-page site for an invented independent watch brand: a near-black, steel-and-champagne identity; a macro dial hero; a house strip; a craft section stepping through movement parts on scroll with code-drawn diagrams; a three-line collection grid; a query-routed model page whose SVG watch live-updates with dial and strap options and a sample price; and a client-side boutique appointment form.\n\n- Audience: Independent watch and accessory brands, micro-labels and the studios building their flagship pages.\n- Goal: Move the visitor from desire to specifics: fall for the macro dial, understand the craft in four scroll steps, pick a model, configure it, and request a viewing at a boutique.\n- Tone: Quiet, exact, unhurried — the confidence of a spec sheet delivered like poetry; short declarative lines, mono labels, zero exclamation.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
-    },
-    {
-      "id": "dy-20261126-5",
-      "key": "DY-5",
-      "type": "daily",
-      "category": "app",
-      "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
-      "routedViews": [
-        "daily",
-        "products",
-        "fable"
-      ],
-      "discoveredDate": "2026-11-26",
-      "title": "Gridlark / Wattline · 暗黑家庭能源监控仪表盘 App",
-      "domain": "每日精选 / 智能硬件监控 App",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "App",
-        "Claude Opus 5.5",
-        "OLED Dashboard",
-        "SVG Telemetry"
-      ],
-      "essence": "极高完成度的暗黑单屏能源管理 App：固定左侧导航、顶栏日/周/月/年全局切换、手绘 SVG 耗电与光伏双线面积图、实时功率环仪表，以及拨动开关即可重算总功耗的智能家电控制列表。",
-      "dna": [
-        [
-          "暗夜能源色板",
-          "深墨底 #0B0F14 / 面板 #11161D / 抬升层 #161D26 / 细线 #1F2833 + 酸柠绿 #C6FF3D & 琥珀 #FFB547"
-        ],
-        [
-          "仪表盘字阶",
-          "KPI 大数字与功率环 Space Grotesk + 导航/标签 Inter + 坐标轴/瓦特读数 JetBrains Mono"
-        ],
-        [
-          "全局单状态联动",
-          "点击顶栏 Day / Week / Month / Year 胶囊，四张 KPI 卡、主面积图、分时柱图与电价条同步平滑变形"
-        ],
-        [
-          "实时可控家电列表",
-          "右侧设备清单（热泵/冰箱/电动车桩等）配备真实拨动开关，开关瞬间重算总负荷环读数"
-        ]
-      ],
-      "notes": [
-        "专业监控类 App 最多使用 2 个高纯度数据色（如光伏绿 + 峰电琥珀），其余面板全部压回冷暗灰层级",
-        "数字指标必须启用等宽数字与平滑过渡，图表直接标注极值与单位，消灭多余装饰格线"
-      ],
-      "notesLabel": "红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/home-energy-dashboard",
-      "updatedAt": 1795662787079,
-      "refs": [
-        {
-          "title": "Gridlark 能源监控 App 动态录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261126-5-1.webp",
-          "caption": "日/周/月切换、SVG 曲线平滑形变与家电实时开关演示。"
-        },
-        {
-          "title": "日视图总览 · KPI 卡片 × 光伏/耗电双线图",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-5-2.jpg",
-          "caption": "酸柠绿 #C6FF3D 实时功率环（2.04 kW）与顶部四联 KPI 迷你图。"
-        },
-        {
-          "title": "月视图数据切换 · 623.1 kWh 趋势对比",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-5-3.jpg",
-          "caption": "单状态切换即让所有图表、电费估算与峰谷曲线同步重绘。"
-        },
-        {
-          "title": "悬停数据浮层与精细刻度交互",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-5-4.jpg",
-          "caption": "JetBrains Mono 精准显示每小时瓦特读数与光伏自给率。"
-        },
-        {
-          "title": "分房间柱状能耗图 × 右侧智能家电开关",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-5-5.jpg",
-          "caption": "热泵、电动车桩、照明等设备配真实开关，实时联动总负荷。"
-        },
-        {
-          "title": "分时电价带与家庭能耗活动时间线",
-          "tag": "实机截帧",
-          "src": "./assets/refs/daily-20261126-5-6.jpg",
-          "caption": "底部紧凑排布谷电/峰电电价条与异常能耗提示。"
-        }
-      ],
-      "originalPrompt": "# Home Energy Dashboard\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\n[BRAND] is a dark, single-screen analytics dashboard for [FOCUS] at [SITE_NAME], run by [OPERATOR_NAME]. It is an app shell with a fixed left sidebar, a sticky top bar holding a Day / Week / Month / Year range switcher, four KPI tiles with count-up numbers and sparklines, a hero consumption-vs-solar SVG line/area chart that morphs between data sets, a live-load SVG gauge, an SVG bar chart (by room or by hour) with staggered grow-in, a device list with real toggle switches that update the live totals, a time-of-use tariff strip and an activity timeline. All data is fake, deterministic and kept in one data file, and a single range state swaps every view. Default copy is written for a family home with solar panels and a heat pump. When the variable values differ, rewrite every piece of copy (greeting, site details, device names, rooms, tips, activity items) so it fits the new site, and keep the same structure, counts and number formats.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
     }
   ],
   "imagesPerWork": 6
