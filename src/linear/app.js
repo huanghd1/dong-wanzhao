@@ -163,16 +163,60 @@ function inferModelFamily(it) {
   if (it.type === "othermodel") return "other";
   if (["benchmark", "theory", "award", "product3d"].includes(it.type)) return "";
   const blob = `${it.modelName || ""} ${(it.labels || []).join(" ")} ${it.title || ""}`;
-  return /claude|fable|opus|sonnet/i.test(blob) ? "claude" : "other";
+  return /claude|fable|opus|sonnet|haiku|mythos|anthropic/i.test(blob) ? "claude" : "other";
 }
 
 function matchesModelFilter(it, filterId) {
   if (!filterId || filterId === "all") return true;
+  if (filterId.startsWith("exact:")) {
+    const target = filterId.slice(6).toLowerCase();
+    return (it.modelName || "").trim().toLowerCase() === target;
+  }
   const fam = inferModelFamily(it);
   if (filterId === "claude") return fam === "claude";
   if (filterId === "fable52") return /fable\s*5\.2/i.test(it.modelName || "");
   if (filterId === "other") return fam !== "claude";
   return true;
+}
+
+function buildDynamicModelChoices(viewPool, viewId) {
+  const counts = new Map();
+  const latestDate = new Map();
+  for (const it of viewPool) {
+    const nm = (it.modelName || "").trim();
+    if (!nm || /multi-model|gemini\s*\/\s*gpt/i.test(nm)) continue;
+    counts.set(nm, (counts.get(nm) || 0) + 1);
+    const d = it.discoveredDate || "";
+    if (d > (latestDate.get(nm) || "")) latestDate.set(nm, d);
+  }
+  const rankedNames = [...counts.keys()].sort((a, b) => {
+    const da = latestDate.get(a) || "";
+    const db = latestDate.get(b) || "";
+    if (da !== db) return db.localeCompare(da);
+    return (counts.get(b) || 0) - (counts.get(a) || 0);
+  });
+
+  if (viewId === "fable") {
+    const claudeNames = rankedNames.filter((n) => /claude|fable|opus|sonnet|haiku|mythos/i.test(n)).slice(0, 5);
+    return [
+      { id: "all", label: "全部 Claude" },
+      ...claudeNames.map((n) => ({ id: `exact:${n}`, label: n })),
+    ];
+  }
+  if (viewId === "othermodel") {
+    const otherNames = rankedNames.filter((n) => !/claude|fable|opus|sonnet|haiku|mythos/i.test(n)).slice(0, 6);
+    return [
+      { id: "all", label: "全部其他模型" },
+      ...otherNames.map((n) => ({ id: `exact:${n}`, label: n })),
+    ];
+  }
+  const topSpecific = rankedNames.slice(0, 3);
+  return [
+    { id: "all", label: "全部来源" },
+    { id: "claude", label: "Claude 系列" },
+    { id: "other", label: "其他前沿模型" },
+    ...topSpecific.map((n) => ({ id: `exact:${n}`, label: n })),
+  ];
 }
 
 function matchesView(it, viewId) {
@@ -333,7 +377,7 @@ function computeVisible() {
     if (state.view === "product3d" && state.subCategory !== "all") {
       if (inferProduct3dKind(it) !== state.subCategory) return false;
     }
-    if (["daily", "aiweb", "games", "products", "fable"].includes(state.view) && state.subModel !== "all") {
+    if (["daily", "aiweb", "games", "products", "fable", "othermodel"].includes(state.view) && state.subModel !== "all") {
       if (!matchesModelFilter(it, state.subModel)) return false;
     }
     if (!q) return true;
@@ -417,15 +461,9 @@ function renderDailyBar() {
   bar.hidden = false;
   const viewPool = state.items.filter((i) => matchesView(i, state.view));
   const showCats = ["daily", "awards", "product3d", "fable", "othermodel"].includes(state.view);
-  const showModels = ["daily", "aiweb", "games", "products", "fable"].includes(state.view);
+  const showModels = ["daily", "aiweb", "games", "products", "fable", "othermodel"].includes(state.view);
 
-  const modelChoices =
-    state.view === "fable"
-      ? [
-          { id: "all", label: "全部 Claude" },
-          { id: "fable52", label: "Claude Fable 5.2" },
-        ]
-      : DAILY_MODELS;
+  const modelChoices = showModels ? buildDynamicModelChoices(viewPool, state.view) : DAILY_MODELS;
 
   const catSource =
     state.view === "awards"

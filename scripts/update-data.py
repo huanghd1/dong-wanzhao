@@ -34,6 +34,7 @@ Usage:
 import argparse
 import colorsys
 import datetime
+import gzip
 import html
 import io
 import json
@@ -96,7 +97,7 @@ CATEGORY_META = {
     "app": "App",
 }
 
-# Ban generic brochure templates & low-aesthetic text/meme clips from Track A
+# Ban generic brochure templates, reskin-prone starters, resumes, slide decks & low-aesthetic promo clips from Track A
 GENERIC_AI_BAN_RE = re.compile(
     r"(?:^|\b)(?:hospital|clinic|dental|dentist|corporate\s+company|company\s+website|personal\s+blog|"
     r"campground|rv\s+park|plumbing|plumber|accounting|accountant|law\s+firm|attorney|insurance|"
@@ -104,13 +105,19 @@ GENERIC_AI_BAN_RE = re.compile(
     r"bakery|barber|salon|cleaning\s+service|moving\s+company|pet\s+shop|veterinary|kindergarten|"
     r"school\s+website|tourism\s+guide|travel\s+agency|gym\s+website|fitness\s+club|church|charity|"
     r"auto\s+repair|roofing|landscaping|catering|wedding|daycare|tutoring|"
+    r"dashboard\s+starter|starter\s+template|boilerplate|pitch\s+deck|business\s+deck|slide\s+deck|"
+    r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
+    r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
+    r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|"
     r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait)(?:\b|$)",
     re.I,
 )
 
-# Reject multi-project listicles/roundups/contests in Track B
+# Reject multi-project listicles/roundups/gift guides/news blurbs/contests in Track B
 LISTICLE_RE = re.compile(
     r"(?:^|\b)(?:open\s+call|call\s+for|competition|subscribe|podcast|roundup|weekly\s+roundup|"
+    r"gift\s+guide|buying\s+guide|shopping\s+guide|holiday\s+guide|editors['’]?\s*picks|"
+    r"year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
     r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|"
     r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:best|new|projects|buildings|houses|"
     r"designs|products|chairs|lamps|gadgets|novelty|ways|things|tips|trends))(?:\b|$)",
@@ -170,7 +177,7 @@ def fetch_bytes(url, timeout=22, retries=1, ua=UA_BROWSER, max_bytes=42 * 1024 *
         try:
             curl_bin = "curl.exe" if os.name == "nt" else "curl"
             cmd = [
-                curl_bin, "-sL", "--connect-timeout", "8", "--max-time", str(timeout),
+                curl_bin, "-sL", "--compressed", "--connect-timeout", "8", "--max-time", str(timeout),
                 "--max-filesize", str(max_bytes),
                 "-H", f"User-Agent: {ua}",
             ]
@@ -185,6 +192,17 @@ def fetch_bytes(url, timeout=22, retries=1, ua=UA_BROWSER, max_bytes=42 * 1024 *
                 break
         except Exception as e:
             last_err = e
+        # OpenSSL urllib fallback (especially helpful on Windows when Schannel drops TLS handshake)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
+                data = resp.read(max_bytes + 1)
+                if len(data) <= max_bytes and data:
+                    if resp.headers.get("Content-Encoding") == "gzip" or data[:2] == b"\x1f\x8b":
+                        data = gzip.decompress(data)
+                    return data
+        except Exception as e2:
+            last_err = f"{last_err}; urllib={e2}"
         if attempt < retries:
             time.sleep(0.35)
     raise RuntimeError(f"Failed to fetch {url[:85]}: {last_err}")
@@ -253,10 +271,14 @@ def canonical_url_keys(url):
         slug = u.rsplit("/templates/", 1)[-1].strip("/")
         if slug:
             keys.append(f"vf:{slug}")
-    if "skillry.dev/ai-videos/fable5-2/" in u:
-        slug = u.rsplit("/fable5-2/", 1)[-1].strip("/")
+    m_sk = re.search(r"skillry\.dev/ai-videos/([^/]+)/([^/?#]+)", u)
+    if m_sk:
+        route, slug = m_sk.group(1).strip("/"), m_sk.group(2).strip("/")
         if slug:
-            keys.append(f"f52:{slug}")
+            keys.append(f"skillry:{slug}")
+            keys.append(f"skillry:{route}:{slug}")
+            if route == "fable5-2":
+                keys.append(f"f52:{slug}")
     return keys
 
 
@@ -299,63 +321,82 @@ def clean_model_display(raw):
     return txt
 
 
-def guess_ai_category(text, section_hint=""):
+def guess_ai_category(text, section_hint="", type_tags=None):
+    """Accurately classify AI works without mistaking landing pages/playgrounds for games."""
+    t_tags = {str(x).lower() for x in (type_tags or [])}
     t = f"{text} {section_hint}".lower()
+
+    # Respect explicit upstream type facets first (e.g., VibeFather facet=type)
+    if any(k in t_tags for k in ("browser game", "game", "playable")):
+        return "game"
+    if any(k in t_tags for k in ("landing page", "landing-page", "portfolio", "editorial")):
+        return "web"
+    if any(k in t_tags for k in ("e-commerce", "ecommerce", "saas")):
+        return "product"
+    if any(k in t_tags for k in ("mobile app", "mobile-app")):
+        return "app"
+    if any(k in t_tags for k in ("interactive toy", "toy")):
+        return "design"
+
+    # Guard: a "Game Studio Landing Page" or "Code Playground" is web/app, NOT a playable game!
+    if re.search(r"\b(?:landing\s+page|homepage|website|portfolio|boutique|store|shop\s+page|product\s+page|configurator)\b", t):
+        return "product" if re.search(r"\b(?:product|shop|store|commerce|gadget|launch|saas|pricing)\b", t) else "web"
+    if re.search(r"\b(?:code\s+playground|ide|terminal|cli|dashboard|workspace|editor|calculator|calendar|notes|kanban|synthesizer|synth|daw|drum\s+machine|telegraph|messenger|whiteboard|music\s+theory)\b", t):
+        return "app"
+
     if any(k in t for k in (
         "game", "kart", "shooter", "fps", "rpg", "brawler", "minecraft", "voxel",
-        "party", "dungeon", "simulator", "arcade", "puzzle", "ski", "flight",
+        "dungeon", "simulator", "arcade", "puzzle", "ski", "flight", "multiplayer",
         "racing", "chess", "playable", "platformer", "battle", "horror", "roblox",
-        "tetris", "snake", "breakout", "sandbox", "quest", "pet ", "delivery",
+        "tetris", "snake", "breakout", "sandbox", "quest", "delivery", "star destroyer",
         "tower defense", "roguelike", "pinball", "pong", "drift", "racer", "pilot",
-        "boss fight", "parkour", "shooter", "maze", "pac-man", "mario", "zelda",
+        "boss fight", "parkour", "maze", "pac-man", "mario", "zelda", "fortnite",
         "pokemon", "gta", "doom", "quake", "flappy", "runner", "survivor", "arena",
-        "toy", "physics toy", "wooden fish", "game of life"
+        "game of life"
     )):
         return "game"
     if any(k in t for k in (
         "ios", "android", "macos", "desktop", "mobile app", "electron", "tauri",
-        "cli", "editor", "studio", "workspace", "dashboard", "tracker", "calendar",
-        "notes", "player", "synthesizer", "synth", "slider", "calculator", "terminal",
-        "ide", "os ", "app ", "chat app", "kanban", "messenger", "mail ", "music theory",
-        "command center", "agent system", "daw", "piano", "drum machine", "whiteboard",
-        "canvas tool", "tool", "utility", "converter", "browser"
+        "studio", "tracker", "player", "slider", "os ", "app ", "chat app", "mail ",
+        "command center", "agent system", "piano", "canvas tool", "utility", "converter", "browser"
     )):
         return "app"
     if any(k in t for k in (
-        "website", "landing", "homepage", "portfolio", "gallery", "museum", "site",
-        "aquarium", "cathedral", "colosseum", "floor plan", "configurator", "showcase",
-        "store", "boutique", "studio page", "festival", "event page", "magazine",
-        "editorial", "architecture", "exhibition", "directory", "community", "forum"
+        "gallery", "museum", "site", "aquarium", "cathedral", "colosseum", "floor plan",
+        "showcase", "festival", "event page", "magazine", "architecture", "exhibition",
+        "directory", "community", "forum", "field guide", "journal", "globe"
     )):
         return "web"
     if any(k in t for k in (
-        "saas", "startup", "launch", "platform", "crm", "analytics", "billing",
-        "assistant", "agent", "marketplace", "hardware", "watch", "headphones",
-        "device", "commerce", "pricing", "product", "brand film", "commercial", "crowdfunding"
+        "saas", "startup", "platform", "crm", "analytics", "billing", "assistant",
+        "agent", "marketplace", "hardware", "watch", "headphones", "device", "commerce",
+        "product", "crowdfunding"
     )):
         return "product"
     if "game" in section_hint.lower():
         return "game"
-    if "launch" in section_hint.lower():
-        return "product"
     return "design"
 
 
 def infer_model_info(model_name, model_family, blob):
+    """Future-proof model family & display name inference for current and upcoming AI models."""
     explicit_name = clean_model_display(model_name)
     explicit_family = (model_family or "").strip().lower()
     if not explicit_name:
         patterns = [
-            (r"claude\s*fable\s*5\.2|fable\s*5\.2", "Claude Fable 5.2"),
-            (r"claude\s*opus\s*[0-9.]+", None),
-            (r"claude\s*sonnet\s*[0-9.]+", None),
+            (r"claude\s*(?:opus|sonnet|haiku|fable|mythos)?\s*[0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
+            (r"\b(?:opus|sonnet|fable)\s*[0-9]+(?:\.[0-9]+)?", None),
             (r"claude\s*code", "Claude Code"),
-            (r"gemini\s*[0-9.]+\s*[a-z]*", None),
-            (r"gpt-[0-9.]+\s*[a-z]*", None),
-            (r"kimi\s*k[0-9.]+\s*[a-z]*", None),
-            (r"deepseek\s*v[0-9.]+\s*[a-z]*", None),
-            (r"glm-[0-9.]+", None),
-            (r"lovable", "Lovable"),
+            (r"gemini\s*[0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
+            (r"gpt-[0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
+            (r"\bo[3-9](?:-pro|-mini)?\b", None),
+            (r"kimi\s*k[0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
+            (r"deepseek\s*[vr][0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
+            (r"glm-[0-9]+(?:\.[0-9]+)?", None),
+            (r"grok\s*[0-9]+(?:\.[0-9]+)?", None),
+            (r"minimax\s*m[0-9]+(?:\.[0-9]+)?", None),
+            (r"qwen\s*[0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
+            (r"llama\s*[0-9]+(?:\.[0-9]+)?", None),
         ]
         for pat, fixed in patterns:
             m = re.search(pat, blob, flags=re.I)
@@ -363,10 +404,65 @@ def infer_model_info(model_name, model_family, blob):
                 explicit_name = fixed or m.group(0).strip()
                 break
         if not explicit_name:
-            explicit_name = "Claude Fable 5.2" if explicit_family == "claude" else "Multi-Model AI"
+            explicit_name = "Claude Series" if explicit_family == "claude" else "Multi-Model AI"
+
+    # Normalize bare "Opus 5.5" / "Sonnet 5.5" / "Fable 5.2" -> "Claude Opus 5.5" etc.
+    if re.match(r"^(?:opus|sonnet|haiku|fable|mythos)\b", explicit_name, re.I):
+        explicit_name = "Claude " + explicit_name
+
     if explicit_family not in ("claude", "other"):
-        explicit_family = "claude" if re.search(r"claude|fable|opus|sonnet", explicit_name + " " + blob, flags=re.I) else "other"
+        explicit_family = (
+            "claude"
+            if re.search(r"claude|fable|opus|sonnet|haiku|anthropic", explicit_name + " " + blob, flags=re.I)
+            else "other"
+        )
     return explicit_family, explicit_name
+
+
+def model_freshness_score(model_name, live_model_ranks=None, posted_at=""):
+    """
+    Score models by REAL upstream release order (live_model_ranks from vibefather.ai/models)
+    + actual work post date (posted_at), NOT naive version numbers (so Claude Fable 5.2 > Opus 5.5 today,
+    and any brand-new future model automatically jumps to #1 the day it launches!).
+    """
+    score = 0.0
+    nm = (model_name or "").lower()
+    slug_norm = re.sub(r"[^a-z0-9]+", "-", nm).strip("-")
+
+    # 1. Real live release order from vibefather.ai/models (index 0 = newest released model!)
+    ranks = live_model_ranks or {}
+    if slug_norm in ranks:
+        score += max(2.0, 40.0 - ranks[slug_norm] * 2.2)
+    else:
+        # Match partial slug if minor naming difference (e.g. gemini-4-argon vs gemini-4)
+        for rk_slug, rk_idx in ranks.items():
+            if rk_slug in slug_norm or slug_norm in rk_slug:
+                score += max(2.0, 36.0 - rk_idx * 2.2)
+                break
+        else:
+            # Fallback timeline tie-breaker if offline/unlisted
+            if "fable" in nm:
+                score += 32.0
+            elif "opus" in nm:
+                score += 20.0
+            elif "sonnet" in nm:
+                score += 18.0
+            elif any(k in nm for k in ("minimax", "glm-5.4", "gpt-6.2", "gemini 4")):
+                score += 30.0
+            else:
+                score += 12.0
+
+    # 2. Actual post recency (YYYY-MM-DD -> smooth recency bonus so newer showcases auto-lead)
+    m_dt = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(posted_at or ""))
+    if m_dt:
+        y, mo, da = int(m_dt.group(1)), int(m_dt.group(2)), int(m_dt.group(3))
+        # Relative days since 2026-01-01, capped cleanly
+        days = (y - 2026) * 365 + (mo - 1) * 30 + da
+        score += max(-10.0, min(60.0, days * 0.08))
+
+    if "multi-model" in nm or "gemini / gpt" in nm:
+        score -= 15.0
+    return score
 
 
 def compute_ai_routed_views(cat, model_family):
@@ -379,6 +475,155 @@ def compute_ai_routed_views(cat, model_family):
         views.append("products")
     views.append("fable" if model_family == "claude" else "othermodel")
     return views
+
+
+# ==================== ANTI-RESKIN & SEMANTIC ARCHETYPE DIVERSITY ENGINE ====================
+STYLE_NOISE_WORDS = {
+    "minimal", "minimalist", "neo", "brutalist", "retro", "vintage", "cyberpunk", "zen",
+    "dark", "light", "pastel", "y2k", "swiss", "glass", "glassmorphism", "neon", "kawaii",
+    "pixel", "vaporwave", "tactile", "editorial", "holographic", "holo", "modern", "classic",
+    "sleek", "playful", "monochrome", "kinetic", "futuristic", "steampunk", "aesthetic",
+    "handdrawn", "hand", "drawn", "watercolor", "ink", "paper", "vivid", "colorful", "clean",
+    "simple", "stylized", "custom", "interactive", "web", "online", "browser", "page",
+    "website", "site", "app", "game", "toy", "tool", "demo", "built", "made", "code", "coded",
+    "using", "with", "from", "scratch", "entirely", "style", "themed", "inspired", "version",
+    "remake", "remade", "tribute", "one", "shot", "prompt", "single", "full", "complete",
+    "project", "template", "starter", "studio", "showcase", "the", "and", "for", "that",
+    "this", "into", "over", "above", "under", "your", "you", "can", "all", "new", "real",
+    "time", "live", "free", "pro", "ultra", "super", "mini", "micro", "tiny", "big", "high",
+    "design", "designs", "designed", "building", "world", "3d", "2d", "ai", "claude", "fable",
+    "opus", "sonnet", "gemini", "gpt", "kimi", "deepseek",
+}
+
+ARCHETYPE_RULES = [
+    ("portfolio", r"\b(?:portfolio|personal\s+site|showcase\s+site|bio\s+page)\b"),
+    ("resume_cv", r"\b(?:resume|cv|curriculum\s+vitae)\b"),
+    ("slide_deck", r"\b(?:deck|keynote|slides?|presentation)\b"),
+    ("launch_promo", r"\b(?:launch\s+video|launch\s+film|product\s+video|motion\s+spot|promo|commercial|trailer|announcement)\b"),
+    ("physics_toy", r"\b(?:physics\s+toy|web\s+toy|squish|hexagon|pendulum|koi\s+pond|fluid\s+sim|particle\s+toy|sand\s+box|fidget|wooden\s+fish|flower\s+garden\s+toy)\b"),
+    ("ray_tracer", r"\b(?:ray\s*trac|path\s*trac|bryce|caustic|shader\s+toy)\b"),
+    ("voxel_world", r"\b(?:voxel|minecraft|block\s+world|isometric\s+garden|diorama)\b"),
+    ("configurator_3d", r"\b(?:configurator|customizer|build\s+your\s+own|car\s+config|shoe\s+config|headphone\s+config)\b"),
+    ("music_synth", r"\b(?:synth|synthesizer|keyboard\s+film|drum\s+machine|piano|beat\s+maker|daw|music\s+theory|sound\s+design|sequencer|chord|melody|audio\s+mixer)\b"),
+    ("virtual_pet", r"\b(?:virtual\s+pet|pet\s+companion|pet\s+robot|tamagotchi)\b"),
+    ("dashboard_saas", r"\b(?:dashboard|analytics|monitor|control\s+panel|command\s+center|saas\s+app|crm|telemetry|energy\s+monitor)\b"),
+    ("code_playground", r"\b(?:code\s+playground|code\s+editor|ide|terminal|cli|regex|markdown\s+editor|json\s+viewer)\b"),
+    ("ecommerce_shop", r"\b(?:shop|store|boutique|ecommerce|e-commerce|product\s+page|product\s+launch|ceramics|sneaker|watch\s+brand|charging\s+network)\b"),
+    ("fps_shooter", r"\b(?:fps|first[- ]?person|shooter|doom|quake|gears\s+of\s+war|fortnite|counter[- ]?strike|gunfight)\b"),
+    ("space_flight", r"\b(?:x-wing|star\s+destroyer|star\s+wars|spaceship|space\s+battle|flight\s+sim|dogfight|pilot|rocket|orbital|solar\s+system|galaxy)\b"),
+    ("racing_driving", r"\b(?:racing|racer|drift|kart|car\s+game|driving|rally|f1|ski\s+run|bike|motorcycle)\b"),
+    ("delivery_sim", r"\b(?:delivery|courier|taxi|train\s+sim|bus\s+sim|truck\s+sim|harbor\s+town)\b"),
+    ("tower_battle", r"\b(?:battle\s+sim|tower\s+defense|draw\s+battle|arena|brawler|fighting|clash|combat|rts|strategy)\b"),
+    ("rpg_dungeon", r"\b(?:dungeon|roguelike|rpg|quest|adventure|zelda|dragon|medieval|castle|ascii\s+dungeon)\b"),
+    ("arcade_puzzle", r"\b(?:puzzle|tetris|sudoku|wordle|chess|mahjong|breakout|pinball|pong|snake|pac-man|minesweeper|spend\s+a\s+billion|clicker|idle\s+game)\b"),
+    ("platformer_runner", r"\b(?:platformer|runner|parkour|mario|flappy|jump|side[- ]?scroller)\b"),
+    ("city_builder", r"\b(?:city\s+builder|town\s+builder|village|market|alley|street|metropolis|urban\s+sim|geometry\s+nodes.*street)\b"),
+    ("globe_map", r"\b(?:globe|world\s+map|travel\s+journal|flight\s+tracker|atlas|cartography|topography)\b"),
+    ("drawing_canvas", r"\b(?:drawing|sketch|paint|whiteboard|pixel\s+art|collage|canvas\s+editor|plotter)\b"),
+    ("card_deck", r"\b(?:trading\s+card|tarot|poker|solitaire|card\s+game|deck\s+builder|holographic\s+card)\b"),
+    ("field_guide", r"\b(?:field\s+guide|encyclopedia|museum|archive|catalog|index|herbarium|taxonomy|butterfly|bird\s+guide)\b"),
+    ("morse_hardware", r"\b(?:telegraph|morse|oscilloscope|calculator|clock|watch|walkman|radio|retro\s+os|desktop\s+os|macintosh)\b"),
+    ("agency_landing", r"\b(?:landing\s+page|agency|studio\s+site|startup\s+site|brand\s+site)\b"),
+    # Track B Design/3D archetypes
+    ("arch_house", r"\b(?:house|home|villa|residence|cabin|apartment|pavilion|courtyard)\b"),
+    ("arch_public", r"\b(?:museum|library|school|university|theater|stadium|station|tower|commercial\s+building|hotel|gallery)\b"),
+    ("render_character", r"\b(?:cat|dog|creature|character|portrait|girl|man|warrior|monster|dragon|animal)\b"),
+    ("render_vehicle", r"\b(?:car|porsche|ferrari|bmw|truck|train|aircraft|ship|spaceship|motorcycle|tank)\b"),
+    ("product_cnc_robot", r"\b(?:cnc|lathe|milling|robot|mech|arm|machine|engine|turbine)\b"),
+]
+
+# Narrow/easily-reskinned archetypes capped to MAX 1 per 7 days; broad genres capped to MAX 2 per 7 days
+STRICT_COOLDOWN_ARCHETYPES = {
+    "portfolio", "resume_cv", "slide_deck", "launch_promo", "physics_toy", "ray_tracer",
+    "voxel_world", "configurator_3d", "music_synth", "virtual_pet", "dashboard_saas",
+    "code_playground", "ecommerce_shop", "delivery_sim", "card_deck", "field_guide",
+    "globe_map", "drawing_canvas", "morse_hardware", "agency_landing",
+}
+
+
+def classify_archetype(title, desc="", tags=None, cat=""):
+    blob = f"{title} {desc} {' '.join(str(x) for x in (tags or []))}".lower()
+    for arch, pat in ARCHETYPE_RULES:
+        if re.search(pat, blob, re.I):
+            return arch
+    return f"unique:{cat or 'general'}"
+
+
+def concept_tokens(title, desc=""):
+    """Extract style-stripped functional concept tokens so 'Neo-Brutalist Portfolio' == 'Minimal Portfolio'."""
+    blob = f"{title} {(desc or '')[:100]}".lower()
+    raw = re.findall(r"[a-z]{3,}", blob)
+    out = set()
+    for w in raw:
+        if w in STYLE_NOISE_WORDS:
+            continue
+        # Light stemming
+        if len(w) > 5 and w.endswith("ing"):
+            w = w[:-3]
+        elif len(w) > 4 and w.endswith("ed"):
+            w = w[:-2]
+        elif len(w) > 4 and w.endswith("es"):
+            w = w[:-2]
+        elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        if len(w) >= 3 and w not in STYLE_NOISE_WORDS:
+            out.add(w)
+    return out
+
+
+def token_jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    inter = len(a & b)
+    if inter == 0:
+        return 0.0
+    return inter / float(len(a | b))
+
+
+def build_recent_diversity_state(feed_items):
+    """Build rolling 7-day archetype counts + 120-item style-stripped concept fingerprints."""
+    recent_7d_arch = {}
+    recent_120_tokens = []
+    # Determine cutoff date (7 days ago in Asia/Shanghai)
+    cutoff = (datetime.datetime.now(TZ_CN) - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
+    for it in (feed_items or [])[:120]:
+        t = it.get("title", "")
+        e = it.get("essence", "")
+        cat = it.get("category", "")
+        arch = it.get("archetype") or classify_archetype(t, e, it.get("labels") or [], cat)
+        toks = concept_tokens(t, e)
+        recent_120_tokens.append((it.get("key", ""), arch, toks))
+        if (it.get("discoveredDate") or "") >= cutoff and not arch.startswith("unique:"):
+            recent_7d_arch[arch] = recent_7d_arch.get(arch, 0) + 1
+    return recent_7d_arch, recent_120_tokens
+
+
+def is_reskin_duplicate(cand_arch, cand_tokens, recent_7d_arch, recent_120_tokens, today_archs, today_tokens, strict=True):
+    """Return reason string if candidate is a reskinned clone or exceeds archetype diversity cap, else ''."""
+    # 1. Hard same-day uniqueness: never 2 works of the same functional archetype on the same day
+    if not cand_arch.startswith("unique:") and cand_arch in today_archs:
+        return f"same-day archetype duplicate ({cand_arch})"
+
+    # 2. Same-day style-stripped concept overlap
+    for prev_toks in today_tokens:
+        sim = token_jaccard(cand_tokens, prev_toks)
+        if sim >= 0.36:
+            return f"same-day reskin overlap (jaccard={sim:.2f})"
+
+    # 3. Rolling 120-item cross-history reskin similarity block
+    for prev_key, prev_arch, prev_toks in recent_120_tokens:
+        sim = token_jaccard(cand_tokens, prev_toks)
+        if sim >= 0.48:
+            return f"history reskin of {prev_key} (jaccard={sim:.2f})"
+
+    # 4. Rolling 7-day archetype cooldown cap
+    if not cand_arch.startswith("unique:"):
+        cnt7 = recent_7d_arch.get(cand_arch, 0)
+        cap = (1 if cand_arch in STRICT_COOLDOWN_ARCHETYPES else 2) if strict else (2 if cand_arch in STRICT_COOLDOWN_ARCHETYPES else 3)
+        if cnt7 >= cap:
+            return f"7-day archetype cap reached ({cand_arch}: {cnt7}/{cap})"
+
+    return ""
 
 
 # ==================== IMAGE QUALITY, VIDEO DECODING & 6-IMAGE BUILDERS ====================
@@ -548,9 +793,14 @@ def decode_mp4_frames(mp4_bytes, num_frames=22, max_w=1200):
         return frames, [per_dur_ms] * len(frames), (nat_w, nat_h)
 
 
-_FABLE52_CATALOG = None
+_SKILLRY_CATALOG = None
 _VF_SPEC_CACHE = {}
+_VF_LIVE_MODELS_CACHE = None
 LIVE_PAGES_BASE = "https://huanghd1.github.io/dong-wanzhao/"
+SKILLRY_NON_MODEL_ROUTES = {
+    "skills", "all", "ai-motion-graphics", "product-launch-video",
+    "manus-2-launch-video", "youtube-animations", "launch-video",
+}
 
 
 def _read_js_string_at(text, start_idx):
@@ -571,6 +821,10 @@ def _read_js_string_at(text, start_idx):
                 pass
             elif nxt == "t":
                 out.append("\t")
+            elif nxt == "x" and i + 3 < n and re.match(r"[0-9a-fA-F]{2}", text[i + 2 : i + 4]):
+                out.append(chr(int(text[i + 2 : i + 4], 16)))
+                i += 4
+                continue
             elif nxt == "u" and i + 5 < n and re.match(r"[0-9a-fA-F]{4}", text[i + 2 : i + 6]):
                 out.append(chr(int(text[i + 2 : i + 6], 16)))
                 i += 6
@@ -594,54 +848,213 @@ def _extract_js_str_field(chunk, key):
     return val.strip()
 
 
-def fetch_skillry_fable52_catalog():
-    """Fetch & parse skillry.dev's fable52-videos-data bundle once per run (verbatim prompts, postText, titleZh, demoUrl, 1080p MP4)."""
-    global _FABLE52_CATALOG
-    if _FABLE52_CATALOG is not None:
-        return _FABLE52_CATALOG
+def _skillry_route_to_model_name(route, page_title=""):
+    """Turn a dynamic skillry.dev /ai-videos/<route> into a crisp display model name."""
+    rt = (route or "").strip().lower()
+    if rt in ("fable5-2", "fable-5-2", "claude-fable-5-2"):
+        return "Claude Fable 5.2"
+    if rt in ("opus-5-5", "claude-opus-5-5"):
+        return "Claude Opus 5.5"
+    if rt in ("sonnet-5-5", "claude-sonnet-5-5"):
+        return "Claude Sonnet 5.5"
+    # Extract model name from <title> like "Gemini 4 Argon videos: ..." or "Claude 6 videos: ..."
+    m = re.match(r"([A-Za-z0-9 ._-]{3,36}?)\s+videos\b", clean_plain_text(page_title, 90), re.I)
+    if m:
+        nm = m.group(1).strip()
+        if re.match(r"^(?:opus|sonnet|haiku|fable|mythos)\b", nm, re.I):
+            nm = "Claude " + nm
+        return nm
+    # Fallback: humanize route slug (e.g. "claude-6-opus" -> "Claude 6 Opus", "kimi-k3-1" -> "Kimi K3.1")
+    pretty = re.sub(r"(\d)-(\d)", r"\1.\2", rt).replace("-", " ").title()
+    if re.match(r"^(?:Opus|Sonnet|Haiku|Fable|Mythos)\b", pretty):
+        pretty = "Claude " + pretty
+    return pretty
+
+
+def _derive_concise_title_from_prompt(prompt_text, slug=""):
+    """Turn an Opus 5.5 / SSR verbatim prompt into a crisp 16-76 char display title; reject casual tweet chatter."""
+    txt = re.sub(r"<[^>]+>", " ", prompt_text or "")
+    txt = re.sub(r"\s+", " ", txt).strip().strip('"').strip("'")
+    # Reject raw system-instruction prompts or first-person Twitter commentary
+    if not txt or len(txt) < 16 or re.match(
+        r"^(?:ask me|you are|system|role:|instructions?:|i\s+(?:guess|have|just|was|am|'ve|'m|think|tried)|we\s+|so\s+i\s+|finally\s+|today\s+|check\s+out\s+|here'?s\s+my\s+|just\s+|ok\s+|wow\s+|this\s+is\s+crazy)",
+        txt,
+        re.I,
+    ):
+        return ""
+    if "@" in txt[:80] or "http" in txt[:80]:
+        return ""
+    # Strip polite lead-ins like "Build me ", "Create a ", "Make a ", "I want you to build "
+    cleaned = re.sub(
+        r"^(?:please\s+|can\s+you\s+|i\s+want\s+you\s+to\s+|help\s+me\s+)?(?:build|create|make|design|generate|code|write)\s+(?:me\s+)?(?:a\s+|an\s+)?",
+        "",
+        txt,
+        flags=re.I,
+    ).strip()
+    first = re.split(r"[.!?\n;]|(?:\s+where\s+the\s+players\s+)|(?:\s+that\s+lets\s+you\s+)|(?:\s+using\s+only\s+)", cleaned, maxsplit=1)[0].strip(" ,:-")
+    if len(first) < 14:
+        first = cleaned[:72]
+    if len(first) > 76:
+        first = first[:76].rsplit(" ", 1)[0].strip(" ,:-")
+    if len(first.split()) < 3 or len(first) < 14:
+        return ""
+    return first[0].upper() + first[1:]
+
+
+def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family):
+    """Parse BOTH *-videos-data-*.js bundle format AND SSR-embedded {slug:...} records (e.g. opus-5-5)."""
+    recs = []
+    parts = blob_txt.split('{slug:"')
+    for part in parts[1:]:
+        slug, _ = _read_js_string_at('"' + part, 0)
+        if not slug or len(slug) < 4 or "/" in slug:
+            continue
+        # Only take bounded object slice so regexes don't bleed into the next record
+        chunk = part[:2600]
+        title = _extract_js_str_field(chunk, "title")
+        title_zh = _extract_js_str_field(chunk, "titleZh")
+        author = _extract_js_str_field(chunk, "authorHandle")
+        post_url = _extract_js_str_field(chunk, "postUrl")
+        post_text = _extract_js_str_field(chunk, "postText")
+        cat_raw = _extract_js_str_field(chunk, "category")
+        video_key = _extract_js_str_field(chunk, "videoKey")
+        demo_url = _extract_js_str_field(chunk, "demoUrl")
+        posted_at = _extract_js_str_field(chunk, "postedAt") or _extract_js_str_field(chunk, "addedAt")
+        remake_mp4 = _extract_js_str_field(chunk, "remakePreviewUrl")
+        orig_mp4 = _extract_js_str_field(chunk, "originalPreviewUrl")
+        poster_url = _extract_js_str_field(chunk, "remakePosterUrl") or _extract_js_str_field(chunk, "posterUrl")
+
+        prompt_text = ""
+        m_pr_obj = re.search(r'prompt:\{text:(["`])', chunk)
+        if m_pr_obj:
+            ptxt, _ = _read_js_string_at(chunk, m_pr_obj.start(1))
+            prompt_text = ptxt.strip().strip('"').strip()
+        else:
+            direct_pr = _extract_js_str_field(chunk, "prompt")
+            if direct_pr:
+                prompt_text = direct_pr.strip().strip('"').strip()
+
+        tech_tags = []
+        m_tags = re.search(r"techTags:[^[]*\[([^\]]{1,240})\]", chunk)
+        if m_tags:
+            tech_tags = re.findall(r'"([^"]{1,32})"', m_tags.group(1))
+
+        mp4_url = ""
+        if video_key:
+            mp4_url = f"https://media.skillry.dev/{video_key.lstrip('/')}"
+        elif remake_mp4 or orig_mp4:
+            mp4_url = remake_mp4 or orig_mp4
+        if not mp4_url:
+            continue
+
+        if not title:
+            title = _derive_concise_title_from_prompt(prompt_text, slug)
+        if not title or len(title) < 6:
+            continue
+
+        rec = {
+            "slug": slug,
+            "route": route,
+            "modelName": model_name,
+            "modelFamily": model_family,
+            "title": title,
+            "titleZh": title_zh,
+            "authorHandle": author,
+            "postUrl": post_url,
+            "postText": post_text,
+            "category": cat_raw,
+            "techTags": tech_tags,
+            "videoKey": video_key,
+            "mp4Url": mp4_url,
+            "posterUrl": poster_url,
+            "demoUrl": demo_url,
+            "postedAt": posted_at,
+            "promptText": prompt_text,
+            "pageUrl": f"https://skillry.dev/ai-videos/{route}/{slug}",
+        }
+        m_w = re.search(r"(?<![A-Za-z0-9_])width:(\d+)", chunk)
+        m_h = re.search(r"(?<![A-Za-z0-9_])height:(\d+)", chunk)
+        m_d = re.search(r"(?<![A-Za-z0-9_])durationSeconds:(\d+(?:\.\d+)?)", chunk)
+        if m_w:
+            rec["width"] = int(m_w.group(1))
+        if m_h:
+            rec["height"] = int(m_h.group(1))
+        if m_d:
+            rec["durationSeconds"] = float(m_d.group(1))
+        recs.append(rec)
+    return recs
+
+
+def fetch_skillry_all_catalogs(discover_all_routes=True):
+    """
+    Dynamically discover ALL model showcase routes on skillry.dev/ai-videos
+    (today: Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Argon, Kimi K3.1;
+     tomorrow: ANY newly published Claude/GPT/Gemini/Kimi/DeepSeek model showcase!).
+    Returns dict[slug_lower -> record].
+    """
+    global _SKILLRY_CATALOG
+    if _SKILLRY_CATALOG is not None:
+        return _SKILLRY_CATALOG
+
     catalog = {}
-    try:
-        index_html = fetch_text("https://skillry.dev/ai-videos/fable5-2", timeout=16)
-        m_js = re.search(r"/assets/fable52-videos-data-[A-Za-z0-9_-]+\.js", index_html or "")
-        js_url = f"https://skillry.dev{m_js.group(0)}" if m_js else ""
-        js_txt = fetch_text(js_url, timeout=22) if js_url else ""
-        if js_txt:
-            parts = js_txt.split('{slug:"')
-            for part in parts[1:]:
-                slug, _ = _read_js_string_at('"' + part, 0)
-                if not slug:
+    routes = ["fable5-2"]
+    if discover_all_routes:
+        hub_html = fetch_text("https://skillry.dev/ai-videos", timeout=16)
+        if hub_html:
+            found = sorted(set(re.findall(r"/ai-videos/([a-z0-9][a-z0-9._-]{1,36})", hub_html, re.I)))
+            for rt in found:
+                rtl = rt.lower()
+                if rtl in SKILLRY_NON_MODEL_ROUTES or "/" in rtl:
                     continue
-                rec = {
-                    "slug": slug,
-                    "title": _extract_js_str_field(part, "title"),
-                    "titleZh": _extract_js_str_field(part, "titleZh"),
-                    "authorHandle": _extract_js_str_field(part, "authorHandle"),
-                    "postUrl": _extract_js_str_field(part, "postUrl"),
-                    "postText": _extract_js_str_field(part, "postText"),
-                    "category": _extract_js_str_field(part, "category"),
-                    "videoKey": _extract_js_str_field(part, "videoKey"),
-                    "demoUrl": _extract_js_str_field(part, "demoUrl"),
-                    "promptText": "",
-                }
-                m_w = re.search(r"(?<![A-Za-z0-9_])width:(\d+)", part)
-                m_h = re.search(r"(?<![A-Za-z0-9_])height:(\d+)", part)
-                m_d = re.search(r"(?<![A-Za-z0-9_])durationSeconds:(\d+(?:\.\d+)?)", part)
-                if m_w:
-                    rec["width"] = int(m_w.group(1))
-                if m_h:
-                    rec["height"] = int(m_h.group(1))
-                if m_d:
-                    rec["durationSeconds"] = float(m_d.group(1))
-                m_pr = re.search(r'prompt:\{text:(["`])', part)
-                if m_pr:
-                    ptxt, _ = _read_js_string_at(part, m_pr.start(1))
-                    rec["promptText"] = ptxt.strip().strip('"').strip()
-                catalog[slug.lower()] = rec
-            print(f"    [dna] Loaded skillry.dev Fable 5.2 catalog: {len(catalog)} entries", flush=True)
-    except Exception as e:
-        print(f"    [WARN] skillry catalog load failed: {e}", file=sys.stderr, flush=True)
-    _FABLE52_CATALOG = catalog
-    return _FABLE52_CATALOG
+                if rtl not in routes:
+                    routes.append(rtl)
+        # Ensure known flagship routes exist even if hub nav changes
+        for must_rt in ("fable5-2", "opus-5-5", "gemini-4-argon", "kimi-k3-1"):
+            if must_rt not in routes:
+                routes.append(must_rt)
+
+    for rt in routes[:10]:
+        try:
+            page_html = fetch_text(f"https://skillry.dev/ai-videos/{rt}", timeout=18)
+            if not page_html:
+                continue
+            m_t = re.search(r"<title>(.*?)</title>", page_html, re.I | re.S)
+            page_title = m_t.group(1) if m_t else ""
+            model_name = _skillry_route_to_model_name(rt, page_title)
+            model_family, model_name = infer_model_info(model_name, "", f"{rt} {page_title}")
+
+            # Format A: external *-videos-data-*.js bundle
+            m_js = re.search(r"/assets/[a-z0-9_-]*videos-data-[A-Za-z0-9_-]+\.js", page_html, re.I)
+            recs = []
+            if m_js:
+                js_txt = fetch_text(f"https://skillry.dev{m_js.group(0)}", timeout=22)
+                if js_txt:
+                    recs = _parse_skillry_records_from_text(js_txt, rt, model_name, model_family)
+            # Format B: SSR-embedded records inside HTML (like opus-5-5!)
+            if not recs and '{slug:"' in page_html:
+                recs = _parse_skillry_records_from_text(page_html, rt, model_name, model_family)
+
+            if recs:
+                newest = max((r.get("postedAt") or "" for r in recs), default="")[:10]
+                for r in recs:
+                    k = r["slug"].lower()
+                    if k not in catalog:
+                        catalog[k] = r
+                print(
+                    f"    [skillry] /ai-videos/{rt:16s} -> {model_name:18s} ({model_family:6s}) | "
+                    f"{len(recs):3d} works (newest={newest or '?'})",
+                    flush=True,
+                )
+        except Exception as e:
+            print(f"    [WARN] skillry route {rt} failed: {e}", file=sys.stderr, flush=True)
+
+    _SKILLRY_CATALOG = catalog
+    return _SKILLRY_CATALOG
+
+
+def fetch_skillry_fable52_catalog():
+    """Backward-compatible alias returning the unified multi-model Skillry catalog."""
+    return fetch_skillry_all_catalogs(discover_all_routes=True)
 
 
 def fetch_vibefather_specs(slug):
@@ -869,18 +1282,21 @@ def extract_visual_palette(refs, allow_remote_fallback=False):
 
 
 def resolve_skillry_hd_mp4(page_url):
-    """Fetch full 1080p MP4 (w1920.mp4 / video.*.mp4) from skillry.dev Fable 5.2 showcase catalog or page."""
-    if "skillry.dev/ai-videos/fable5-2/" not in (page_url or ""):
+    """Fetch full HD MP4 from ANY skillry.dev/ai-videos/<model-route>/<slug> catalog or page."""
+    m = re.search(r"skillry\.dev/ai-videos/([^/]+)/([^/?#]+)", page_url or "", re.I)
+    if not m:
         return ""
-    slug = page_url.split("?")[0].rstrip("/").rsplit("/fable5-2/", 1)[-1].lower()
-    cat = fetch_skillry_fable52_catalog()
+    slug = m.group(2).strip("/").lower()
+    cat = fetch_skillry_all_catalogs()
     rec = cat.get(slug)
+    if rec and rec.get("mp4Url"):
+        return rec["mp4Url"]
     if rec and rec.get("videoKey"):
         return f"https://media.skillry.dev/{rec['videoKey'].lstrip('/')}"
     page = fetch_text(page_url, timeout=14)
     if not page:
         return ""
-    mp4s = sorted(set(re.findall(r'https://media\.skillry\.dev/fable-5-2/[^\s"\'<>\\]+?\.mp4', page)))
+    mp4s = sorted(set(re.findall(r'https://media\.skillry\.dev/[^\s"\'<>\\]+?\.mp4', page)))
     if not mp4s:
         return ""
     non_1920 = [u for u in mp4s if ".w1920." not in u]
@@ -1126,60 +1542,136 @@ def save_design_6_refs(prefix, cand, max_webp_kb=240):
     return built
 
 
-# ==================== TRACK A: 13 CUTTING-EDGE AI WORKS (CLAUDE-LEANING, GAME-HEAVY + WEB/APP) ====================
-def parse_vibefather_live_pages(max_pages=4):
-    """Parse vibefather.ai/templates pages 1..4 for real AI-built games, apps, 3D & standout websites (1440x900 MP4)."""
+# ==================== TRACK A: 13 CUTTING-EDGE AI WORKS (DYNAMIC MULTI-MODEL + ANTI-RESKIN) ====================
+def fetch_vibefather_live_models():
+    """
+    Fetch vibefather.ai/models once per run to obtain:
+      - live_models: ordered list of (slug, name, is_claude) newest-released first!
+      - live_ranks:  dict[slug -> rank_index] so newly released models (Claude 6, GPT-7, etc.) auto-lead!
+    """
+    global _VF_LIVE_MODELS_CACHE
+    if _VF_LIVE_MODELS_CACHE is not None:
+        return _VF_LIVE_MODELS_CACHE
+    models = []
+    ranks = {}
+    raw = fetch_text("https://vibefather.ai/models", timeout=16)
+    if raw:
+        unesc = raw.replace('\\"', '"')
+        seen = set()
+        # Only capture real LLM model entries (those with "vendor":"...") in reverse-chronological order
+        for m in re.finditer(r'"slug":"([a-z0-9-]+)","name":"([^"]+)"[^}]{0,220}"vendor":"([^"]+)"', unesc):
+            sl, nm, vendor = m.group(1).strip().lower(), decode_json_escapes(m.group(2).strip()), m.group(3)
+            if sl in seen or not sl or len(nm) < 2:
+                continue
+            seen.add(sl)
+            is_claude = bool(re.search(r"claude|fable|opus|sonnet|haiku|anthropic", f"{sl} {nm} {vendor}", re.I))
+            ranks[sl] = len(models)
+            models.append((sl, nm, is_claude))
+        print(
+            f"    [models] Live vibefather.ai/models order ({len(models)}): "
+            + ", ".join(nm for _, nm, _ in models[:8]),
+            flush=True,
+        )
+    _VF_LIVE_MODELS_CACHE = (models, ranks)
+    return _VF_LIVE_MODELS_CACHE
+
+
+def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="", default_model_family=""):
+    """Extract VibeFather template cards with REAL nested model.name, facet=type tags, and popular signal."""
+    cards = []
+    if not raw_html:
+        return cards
+    unesc = raw_html.replace('\\"', '"').replace('\\\\', '\\')
+    for m in re.finditer(r'"slug":"([a-z0-9-]{4,80})","name":"([^"]+)","title":"([^"]+)","tagline":"([^"]*)"', unesc):
+        slug = m.group(1)
+        if slug in seen_slugs:
+            continue
+        chunk = unesc[max(0, m.start() - 250):min(len(unesc), m.end() + 1400)]
+        m_mp4 = re.search(r'"mp4":"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?\.mp4)"', chunk)
+        m_webp = re.search(r'"webp":"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?\.webp)"', chunk)
+        if not m_webp:
+            m_webp = re.search(r'"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?shot_desktop[^"]+?\.webp)"', chunk)
+        if not (m_mp4 or m_webp):
+            continue
+
+        title = decode_json_escapes(m.group(3).strip())
+        tagline = decode_json_escapes(m.group(4).strip())
+        m_stack = re.search(r'"stack":"([^"]*)"', chunk)
+        stack = m_stack.group(1) if m_stack else ""
+
+        # Parse real nested "model":{"slug":"...","name":"..."}
+        m_mod_obj = re.search(r'"model":\{[^}]*"name":"([^"]{2,48})"', chunk)
+        model_raw = decode_json_escapes(m_mod_obj.group(1).strip()) if m_mod_obj else default_model_name
+        if not model_raw:
+            m_mod_str = re.search(r'"modelName":"([^"]{2,48})"', chunk)
+            model_raw = decode_json_escapes(m_mod_str.group(1).strip()) if m_mod_str else ""
+
+        # Parse real type & style tags
+        type_tags = re.findall(r'"name":"([^"]{2,32})","facet":"type"', chunk)
+        effect_tags = re.findall(r'"name":"([^"]{2,32})","facet":"effect"', chunk)
+        is_popular = '"popular":true' in chunk
+
+        blob = f"{title} {slug} {tagline} {stack} {' '.join(type_tags)} {' '.join(effect_tags)}"
+        if GENERIC_AI_BAN_RE.search(blob):
+            continue
+        # Also reject pure Slide Deck / Resume / Generic Portfolio types via VibeFather facet=type
+        tl_set = {x.lower() for x in type_tags}
+        if tl_set & {"slides", "resume", "portfolio"}:
+            continue
+
+        seen_slugs.add(slug)
+        fam, mname = infer_model_info(model_raw, default_model_family, blob)
+        cat = guess_ai_category(blob, type_tags=type_tags)
+        cards.append({
+            "track": "ai",
+            "source": "VibeFather",
+            "canonicalId": f"vf:{slug}",
+            "title": title,
+            "url": f"https://vibefather.ai/templates/{slug}",
+            "mp4Url": m_mp4.group(1) if m_mp4 else "",
+            "animatedWebp": m_webp.group(1) if m_webp else "",
+            "modelFamily": fam,
+            "modelName": mname,
+            "category": cat,
+            "popular": is_popular,
+            "postedAt": today_dash(),
+            "hasVerbatimPrompt": True,
+            "typeTags": type_tags,
+            "priorityRank": 0 if (cat == "game" or is_popular) else (1 if m_mp4 else 2),
+            "description": tagline or f"VibeFather 精选 AI 实机作品：{title}。",
+        })
+    return cards
+
+
+def parse_vibefather_live_pages(max_pages=6):
+    """Scan vibefather.ai/templates pages 1..N PLUS dynamic newest & Claude-family /models/<slug> pages."""
     results = []
     seen_slugs = set()
+    live_models, _ = fetch_vibefather_live_models()
+
+    # 1. Scan latest template pages across all models
     for page_num in range(1, max_pages + 1):
         url = "https://vibefather.ai/templates" if page_num == 1 else f"https://vibefather.ai/templates?page={page_num}"
         raw = fetch_text(url, timeout=16)
-        if not raw:
-            continue
-        unesc = raw.replace('\\"', '"').replace('\\\\', '\\')
-        for m in re.finditer(r'"slug":"([a-z0-9-]{4,80})","name":"([^"]+)","title":"([^"]+)","tagline":"([^"]*)"', unesc):
-            slug = m.group(1)
-            if slug in seen_slugs:
-                continue
-            chunk = unesc[max(0, m.start() - 600):min(len(unesc), m.end() + 1400)]
-            m_mp4 = re.search(r'"mp4":"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?\.mp4)"', chunk)
-            m_webp = re.search(r'"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?shot_desktop[^"]+?\.webp)"', chunk)
-            if not (m_mp4 or m_webp):
-                continue
-            title = decode_json_escapes(m.group(3).strip())
-            tagline = decode_json_escapes(m.group(4).strip())
-            m_stack = re.search(r'"stack":"([^"]+)"', chunk)
-            stack = m_stack.group(1) if m_stack else ""
-            blob = f"{title} {slug} {tagline} {stack}"
-            if GENERIC_AI_BAN_RE.search(blob):
-                continue
-            seen_slugs.add(slug)
-            m_mod = re.search(r'"model[^"]*":"([^"]+)"', chunk, re.I)
-            model_raw = m_mod.group(1) if m_mod else ""
-            fam, mname = infer_model_info(model_raw, "", blob)
-            if mname == "Multi-Model AI":
-                mname = "Gemini / GPT / Claude"
-            cat = guess_ai_category(blob)
-            results.append({
-                "track": "ai",
-                "source": "VibeFather",
-                "canonicalId": f"vf:{slug}",
-                "title": title,
-                "url": f"https://vibefather.ai/templates/{slug}",
-                "mp4Url": m_mp4.group(1) if m_mp4 else "",
-                "animatedWebp": m_webp.group(1) if m_webp else "",
-                "modelFamily": fam,
-                "modelName": mname,
-                "category": cat,
-                "priorityRank": 0 if cat == "game" else (1 if m_mp4 else 2),
-                "description": tagline or f"VibeFather 精选 AI 实机作品：{title}（{stack}）。",
-            })
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
+
+    # 2. Scan ALL Claude-family model pages (newest first: Fable 5.2, Opus 5.5, Sonnet 5.5, future Claude 6...)
+    #    + top 4 newest non-Claude frontier models (MiniMax M4, GLM-5.4, GPT-6.2 Sol, Gemini 4 Carbon, future...)
+    claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c][:4]
+    other_newest = [(sl, nm) for sl, nm, is_c in live_models if not is_c][:4]
+    for sl, nm in claude_models + other_newest:
+        raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
+        fam = "claude" if any(c[0] == sl for c in claude_models) else "other"
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family=fam))
+
     return results
 
 
-def discover_ai_candidates(seen_urls, seen_titles):
+def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
     candidates = []
     added = set()
+    if live_model_ranks is None:
+        _, live_model_ranks = fetch_vibefather_live_models()
 
     def push(c):
         ukeys = canonical_url_keys(c.get("url"))
@@ -1192,125 +1684,144 @@ def discover_ai_candidates(seen_urls, seen_titles):
             return
         if GENERIC_AI_BAN_RE.search(f"{c.get('title','')} {c.get('description','')}"):
             return
+        arch = classify_archetype(c.get("title", ""), c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
+        if arch in ("launch_promo", "resume_cv", "slide_deck"):
+            return
+        c["archetype"] = arch
+        c["conceptTokens"] = concept_tokens(c.get("title", ""), c.get("description", ""))
+        fresh = model_freshness_score(c.get("modelName", ""), live_model_ranks, c.get("postedAt", ""))
+        quality_bonus = (
+            (8.0 if c.get("category") == "game" else 0.0)
+            + (6.0 if c.get("popular") else 0.0)
+            + (5.0 if c.get("hasVerbatimPrompt") else 0.0)
+            + (4.0 if c.get("mp4Url") else 0.0)
+            + (4.0 if c.get("demoUrl") else 0.0)
+        )
+        c["rankScore"] = fresh + quality_bonus
         for k in ukeys:
             added.add(k)
         candidates.append(c)
 
-    # 1. Awesome Fable 5.2 Showcase (Claude Fable 5.2 — games, 3D scenes, interactive apps, motion; upgrades to 1080p MP4!)
-    f52_md = fetch_text("https://raw.githubusercontent.com/yihui-dev/awesome-fable5-2-videos/main/README.md")
-    f52_count = 0
-    if f52_md:
-        cur_sec = "design"
-        for line in f52_md.splitlines():
-            if line.startswith("## "):
-                cur_sec = line[3:].strip()
-            if "<td" not in line:
-                continue
-            for card in re.findall(r"<td[^>]*>.*?</td>", line):
-                m_u = re.search(r'href="(https://skillry\.dev/ai-videos/fable5-2/([^"?]+))', card)
-                m_img = re.search(r'src="(https://media\.skillry\.dev/fable-5-2/[^"]+\.webp)"', card)
-                m_b = re.search(r"<b>([^<]+)</b>", card)
-                m_author = re.search(r"(@[A-Za-z0-9_]+)", card)
-                if not (m_u and m_img and m_b):
-                    continue
-                title = html.unescape(m_b.group(1).strip())
-                slug = m_u.group(2).rstrip("/")
-                author = m_author.group(1) if m_author else ""
-                cat = guess_ai_category(title, cur_sec)
-                is_highlight = "highlight" in cur_sec.lower() or "game" in cur_sec.lower() or "3d" in cur_sec.lower()
-                push({
-                    "track": "ai",
-                    "source": "Fable5.2-Showcase",
-                    "canonicalId": f"f52:{slug}",
-                    "title": title,
-                    "url": m_u.group(1).rstrip("/"),
-                    "animatedWebp": m_img.group(1),
-                    "modelFamily": "claude",
-                    "modelName": "Claude Fable 5.2",
-                    "category": cat if cat in AI_CATEGORIES else "design",
-                    "priorityRank": 0 if is_highlight else 1,
-                    "description": f"Claude Fable 5.2 前沿高赞实机作品（{author} · {cur_sec}）。".strip(),
-                })
-                f52_count += 1
-    print(f"    [scan] Fable5.2-Showcase (Claude) -> {f52_count} cards", flush=True)
+    # 1. Dynamic Multi-Model Skillry.dev Discovery (Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Argon, Kimi K3.1, AND future models!)
+    skillry_all = fetch_skillry_all_catalogs(discover_all_routes=True)
+    sk_pushed = 0
+    for rec in skillry_all.values():
+        cat_raw = (rec.get("category") or "").lower()
+        # Skip generic promo / commercial / launch-film clips
+        if cat_raw in ("promo", "commercial", "ad"):
+            continue
+        cls_blob = f"{rec['title']} {rec.get('titleZh','')} {' '.join(rec.get('techTags') or [])}"
+        if cat_raw in ("3d", "motion", "film", "animation") and not re.search(
+            r"\b(?:game|fps|shooter|rpg|racing|playable|simulator|arcade|puzzle|platformer|website|landing|app|dashboard|configurator|editor|synth)\b",
+            cls_blob,
+            re.I,
+        ):
+            cat = "design"
+        else:
+            cat = guess_ai_category(cls_blob, cat_raw, type_tags=rec.get("techTags"))
+        route = rec.get("route", "fable5-2")
+        src_label = "Fable5.2-Showcase" if route == "fable5-2" else f"Skillry-{rec['modelName']}"
+        cid = f"f52:{rec['slug']}" if route == "fable5-2" else f"skillry:{rec['slug']}"
+        desc = (
+            f"{rec['titleZh']}。{clean_plain_text(rec.get('postText') or rec.get('promptText') or '', 150)}"
+            if rec.get("titleZh")
+            else clean_plain_text(rec.get("postText") or rec.get("promptText") or f"{rec['modelName']} 前沿实机作品。", 180)
+        )
+        push({
+            "track": "ai",
+            "source": src_label,
+            "canonicalId": cid,
+            "title": rec["title"],
+            "url": rec["pageUrl"],
+            "mp4Url": rec["mp4Url"],
+            "animatedWebp": "",
+            "modelFamily": rec["modelFamily"],
+            "modelName": rec["modelName"],
+            "category": cat if cat in AI_CATEGORIES else "design",
+            "postedAt": rec.get("postedAt", ""),
+            "hasVerbatimPrompt": bool(rec.get("promptText")),
+            "demoUrl": rec.get("demoUrl", ""),
+            "typeTags": rec.get("techTags") or [],
+            "description": desc,
+        })
+        sk_pushed += 1
+    print(f"    [scan] skillry.dev dynamic multi-model pool -> {sk_pushed} unseen candidates", flush=True)
 
-    # 2. VibeFather Live Catalog (pages 1-4, 1440x900 MP4 — AI games, apps, 3D & standout websites across models)
-    vf_live = parse_vibefather_live_pages(max_pages=4)
+    # 2. VibeFather Live Catalog (pages 1-6 + ALL Claude /models/* + top 4 newest other /models/*)
+    vf_live = parse_vibefather_live_pages(max_pages=6)
+    vf_pushed = 0
     for c in vf_live:
+        before = len(candidates)
         push(c)
-    print(f"    [scan] vibefather.ai/templates -> {len(vf_live)} cards", flush=True)
-
-    # 3. VibeFather GitHub README (extra curated entries with explicit multi-model tags like Gemini / DeepSeek / GPT / Claude)
-    vf_md = fetch_text("https://raw.githubusercontent.com/liyupi/awesome-vibe-coding-websites/main/README.md")
-    vf_gh_count = 0
-    if vf_md:
-        for card in re.findall(r"<td[^>]*>.*?</td>", vf_md, flags=re.S):
-            m_t = re.search(r"<b>(?:<a[^>]*>)?([^<]+)", card)
-            m_u = re.search(r'href="(https://vibefather\.ai/templates/([^"?]+))', card)
-            m_img = re.search(r'src="(https://media\.vibefather\.ai/[^"]+\.webp)"', card)
-            subs = [clean_plain_text(s, 180) for s in re.findall(r"<sub>(.*?)</sub>", card)]
-            if not (m_t and m_u and m_img):
-                continue
-            url = m_u.group(1).rstrip("/")
-            slug = m_u.group(2).rstrip("/")
-            title = html.unescape(m_t.group(1).strip())
-            desc = subs[0] if subs else ""
-            models = clean_model_display(subs[1]) if len(subs) > 1 else ""
-            fam, mname = infer_model_info(models, "", f"{title} {desc} {models}")
-            cat = guess_ai_category(f"{title} {desc}")
-            push({
-                "track": "ai",
-                "source": "VibeFather",
-                "canonicalId": f"vf:{slug}",
-                "title": title,
-                "url": url,
-                "animatedWebp": m_img.group(1),
-                "modelFamily": fam,
-                "modelName": models or mname,
-                "category": cat,
-                "priorityRank": 1 if cat == "game" else 2,
-                "description": desc,
-            })
-            vf_gh_count += 1
-    print(f"    [scan] VibeFather README -> {vf_gh_count} cards", flush=True)
+        if len(candidates) > before:
+            vf_pushed += 1
+    print(f"    [scan] vibefather.ai multi-model live catalog -> {vf_pushed} unseen candidates (raw={len(vf_live)})", flush=True)
 
     return candidates
 
 
-def select_balanced_ai(candidates, quota):
-    """Game-heavy (~6/13 games, +web/app/design/product) & Claude-leaning (~70% Claude + ~30% other models)."""
+def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_120_tokens=None):
+    """
+    Game-heavy (~6/13 games, +web/app/design/product) & Claude-leaning (~70% Claude + ~30% other cutting-edge models),
+    STRICTLY enforcing anti-reskin archetype uniqueness, 7-day cooldown, style-stripped similarity gate,
+    and per-model diversity (max 2 per single non-Claude model/day).
+    """
+    recent_7d_arch = dict(recent_7d_arch or {})
+    recent_120_tokens = list(recent_120_tokens or [])
     buckets = {
         (cat, fam): []
         for cat in AI_CATEGORIES
         for fam in ("claude", "other")
     }
-    for c in sorted(candidates, key=lambda x: (x.get("priorityRank", 2), 0 if x.get("mp4Url") else 1)):
+    for c in sorted(candidates, key=lambda x: -(x.get("rankScore") or 0.0)):
         cat = c.get("category", "design")
         if cat not in AI_CATEGORIES:
             cat = "design"
         fam = "claude" if c.get("modelFamily") == "claude" else "other"
         buckets[(cat, fam)].append(c)
 
+    today_archs = set()
+    today_tokens = []
+    other_model_counts = {}
+
+    def pop_diverse(pool, want_fam, strict=True):
+        for idx, c in enumerate(pool):
+            arch = c.get("archetype") or classify_archetype(c.get("title", ""), c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
+            toks = c.get("conceptTokens") or concept_tokens(c.get("title", ""), c.get("description", ""))
+            # Cap any single non-Claude model to max 2 in the primary batch so frontier models stay diverse
+            mname = (c.get("modelName") or "").lower()
+            if strict and want_fam == "other" and other_model_counts.get(mname, 0) >= 2:
+                continue
+            reason = is_reskin_duplicate(arch, toks, recent_7d_arch, recent_120_tokens, today_archs, today_tokens, strict=strict)
+            if reason:
+                continue
+            picked = pool.pop(idx)
+            if not arch.startswith("unique:"):
+                today_archs.add(arch)
+                recent_7d_arch[arch] = recent_7d_arch.get(arch, 0) + 1
+            today_tokens.append(toks)
+            if want_fam == "other":
+                other_model_counts[mname] = other_model_counts.get(mname, 0) + 1
+            return picked
+        return None
+
     def pop_best(want_cat, want_fam):
-        # 1. Exact category + exact model family
-        if buckets[(want_cat, want_fam)]:
-            return buckets[(want_cat, want_fam)].pop(0)
-        # 2. Exact category + alternate model family
         alt_fam = "other" if want_fam == "claude" else "claude"
-        if buckets[(want_cat, alt_fam)]:
-            return buckets[(want_cat, alt_fam)].pop(0)
-        # 3. Fallback category priority (game -> web -> app -> design -> product) with exact model family
-        for fc in AI_CATEGORIES:
-            if buckets[(fc, want_fam)]:
-                return buckets[(fc, want_fam)].pop(0)
-        # 4. Any remaining candidate
-        for fc in AI_CATEGORIES:
-            if buckets[(fc, alt_fam)]:
-                return buckets[(fc, alt_fam)].pop(0)
+        search_order = [
+            (want_cat, want_fam),
+            (want_cat, alt_fam),
+            *[(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat],
+            *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat],
+        ]
+        for strict in (True, False):
+            for c_cat, c_fam in search_order:
+                hit = pop_diverse(buckets[(c_cat, c_fam)], c_fam, strict=strict)
+                if hit is not None:
+                    return hit
         return None
 
     selected = []
-    target_buf = max(quota * 2 + 6, 28)
+    target_buf = max(quota * 2 + 6, 30)
     for i in range(target_buf):
         want_cat = AI_SLOT_CATEGORY_PLAN[i % len(AI_SLOT_CATEGORY_PLAN)]
         want_fam = AI_SLOT_FAMILY_PLAN[i % len(AI_SLOT_FAMILY_PLAN)]
@@ -1773,23 +2284,26 @@ def synthesize_rich_dna_and_prompt(
             "demoUrl": "",
         }
 
-    # ---------- Case 2: Claude Fable 5.2 (skillry.dev structured catalog with verbatim prompt & postText) ----------
-    if "skillry.dev/ai-videos/fable5-2/" in url_l or source == "Fable5.2-Showcase":
-        slug = url_l.split("?")[0].rstrip("/").rsplit("/fable5-2/", 1)[-1] if "/fable5-2/" in url_l else ""
-        rec = fetch_skillry_fable52_catalog().get(slug, {})
+    # ---------- Case 2: Any skillry.dev multi-model AI showcase (Fable 5.2, Opus 5.5, Gemini 4 Argon, Kimi K3.1, future models!) ----------
+    m_sk_url = re.search(r"skillry\.dev/ai-videos/([^/]+)/([^/?#]+)", url_l)
+    if m_sk_url or source == "Fable5.2-Showcase" or source.startswith("Skillry-"):
+        slug = m_sk_url.group(2).strip("/").lower() if m_sk_url else ""
+        rec = fetch_skillry_all_catalogs().get(slug, {})
         title_zh = rec.get("titleZh") or ""
         post_text = re.sub(r"\s+", " ", rec.get("postText") or "").strip()
         verbatim_prompt = (rec.get("promptText") or "").strip()
         handle = f"@{rec['authorHandle']}" if rec.get("authorHandle") else (author or "")
         demo_url = rec.get("demoUrl") or ""
+        rec_model = rec.get("modelName") or model_name or "Claude Fable 5.2"
+        rec_tags = rec.get("techTags") or []
         w, h = rec.get("width", 0), rec.get("height", 0)
         dur = rec.get("durationSeconds", 0)
 
-        blob = f"{title} {title_zh} {post_text} {verbatim_prompt} {description}"
+        blob = f"{title} {title_zh} {post_text} {verbatim_prompt} {' '.join(rec_tags)} {description}"
         traits = _detect_tech_signals(blob)
         tech_dna = "；".join(traits[:2]) if traits else (
-            "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
-        )
+            ("技术栈：" + " / ".join(rec_tags[:4]) + "；") if rec_tags else ""
+        ) + "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
 
         if verbatim_prompt:
             prompt_core = re.sub(r"\s+", " ", verbatim_prompt)[:175]
@@ -1797,7 +2311,7 @@ def synthesize_rich_dna_and_prompt(
         elif post_text:
             dna_prompt_row = ["原创作思路（作者实录）", f"{handle + '：' if handle else ''}{post_text[:160]}"]
         else:
-            dna_prompt_row = ["核心构想与目标", f"{title_zh or title}（由 {model_name or 'Claude Fable 5.2'} 端到端代码生成）"]
+            dna_prompt_row = ["核心构想与目标", f"{title_zh or title}（由 {rec_model} 端到端代码生成）"]
 
         if w and h:
             ratio_tag = "横屏影院 16:9" if w > h * 1.3 else ("竖屏全画幅 9:16" if h > w * 1.3 else "方画幅/紧凑视口")
@@ -1814,10 +2328,9 @@ def synthesize_rich_dna_and_prompt(
         ]
         notes = _category_redlines(cat, blob)
 
-        # Build executable Agent Prompt (preserving verbatim prompt when upstream provides it!)
         prompt_blocks = []
         if verbatim_prompt:
-            prompt_blocks.append(f"【原版实测 Prompt（{handle or 'Claude Fable 5.2'}）】\n{verbatim_prompt}")
+            prompt_blocks.append(f"【原版实测 Prompt（{rec_model}{(' · ' + handle) if handle else ''}）】\n{verbatim_prompt}")
         prompt_blocks.append(
             f"【复刻实现蓝图 · {title_zh or title}】\n"
             f"请使用代码端到端复刻「{title}」"
@@ -1831,16 +2344,17 @@ def synthesize_rich_dna_and_prompt(
             + "- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
         )
 
-        # Enrich generic essence with real Chinese title + author postText
         upgraded_essence = description
-        if title_zh or post_text:
+        if title_zh or post_text or verbatim_prompt:
             parts = []
             if title_zh:
                 parts.append(f"{title_zh}。")
             if post_text:
                 parts.append(f"作者 {handle} 实录：{post_text[:150]}")
+            elif verbatim_prompt and (not description or len(description) < 35):
+                parts.append(f"{rec_model} 实机复刻：{re.sub(r'\\s+', ' ', verbatim_prompt)[:150]}")
             elif not description or "前沿高赞实机作品" in description:
-                parts.append(f"Claude Fable 5.2 端到端代码生成的高完成度{cat_cn}实机作品。")
+                parts.append(f"{rec_model} 端到端代码生成的高完成度{cat_cn}实机作品。")
             upgraded_essence = " ".join(parts).strip()
 
         return {
@@ -2131,21 +2645,26 @@ def verify_six_pack(refs):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Daily 15-item updater for 东东设计万物 (13 AI Claude/Game-leaning + 2 Design/3D, 1 anim + 5 work photos)")
+    parser = argparse.ArgumentParser(description="Daily 15-item updater for 东东设计万物 (13 AI dynamic multi-model + 2 Design/3D, anti-reskin, 1 anim + 5 work photos)")
     parser.add_argument("--ai-quota", type=int, default=int(os.environ.get("AI_QUOTA", "13")), help="Cutting-edge AI works per run (default: 13)")
     parser.add_argument("--design-quota", type=int, default=int(os.environ.get("DESIGN_QUOTA", "2")), help="High-quality World Design / 3D works per run (default: 2)")
     parser.add_argument("--max-items", type=int, default=int(os.environ.get("MAX_FEED_ITEMS", "180")), help="Rolling daily archive cap (default: 180)")
     parser.add_argument("--skip-if-today", action="store_true", help="Exit cleanly if items for today (Asia/Shanghai) were already ingested")
     parser.add_argument("--enrich-all", action="store_true", help="Backfill real Design DNA & executable Agent Prompts for existing daily-feed.json items")
+    parser.add_argument("--feed-file", type=Path, default=None, help="Optional override feed JSON path (useful for --dry-run testing)")
     parser.add_argument("--dry-run", action="store_true", help="Discover and print selected 15 works without modifying files")
     args = parser.parse_args()
+
+    global FEED_PATH
+    if args.feed_file is not None:
+        FEED_PATH = args.feed_file
 
     if args.enrich_all:
         enrich_existing_feed(allow_remote_palette=True)
         return
 
+    existing_feed = load_feed()
     if args.skip_if_today and not args.dry_run:
-        existing_feed = load_feed()
         today_str = today_dash()
         today_count = sum(1 for it in existing_feed.get("items", []) if it.get("discoveredDate") == today_str)
         if today_count > 0:
@@ -2157,22 +2676,37 @@ def main():
     total_target = ai_quota + design_quota
 
     seen_urls, seen_titles = existing_urls_and_titles()
+    recent_7d_arch, recent_120_tokens = build_recent_diversity_state(existing_feed.get("items", []))
+    _, live_model_ranks = fetch_vibefather_live_models() if ai_quota > 0 else ([], {})
 
-    print(f"[1/3] Discovering Track A (Real AI Claude/Game-leaning target={ai_quota}) & Track B (Design/3D target={design_quota})...", flush=True)
-    ai_raw = discover_ai_candidates(seen_urls, seen_titles) if ai_quota > 0 else []
+    print(
+        f"[1/3] Discovering Track A (Dynamic Multi-Model AI target={ai_quota}) & Track B (Design/3D target={design_quota}) "
+        f"[anti-reskin: {len(recent_7d_arch)} recent archetypes, {len(recent_120_tokens)} history fingerprints]...",
+        flush=True,
+    )
+    ai_raw = discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=live_model_ranks) if ai_quota > 0 else []
     design_buckets = discover_design_3d_candidates(seen_urls, seen_titles) if design_quota > 0 else {}
-    print(f"  Track A AI pool: {len(ai_raw)} candidates", flush=True)
+    print(f"  Track A AI pool: {len(ai_raw)} unseen candidates", flush=True)
     print(f"  Track B Design/3D pool: { {k: len(v) for k, v in design_buckets.items()} }", flush=True)
 
-    ai_ranked = select_balanced_ai(ai_raw, ai_quota) if ai_quota > 0 else []
+    ai_ranked = select_balanced_ai(
+        ai_raw,
+        ai_quota,
+        recent_7d_arch=recent_7d_arch,
+        recent_120_tokens=recent_120_tokens,
+    ) if ai_quota > 0 else []
     design_ranked = select_balanced_design(design_buckets, design_quota) if design_quota > 0 else []
 
     if args.dry_run:
         print(f"[2/3] Dry-run preview (target={total_target}: {ai_quota} AI + {design_quota} Design/3D, 6 imgs each):")
         for i, c in enumerate(design_ranked[:design_quota * 2], 1):
-            print(f"  D{i:02d}. [{c['category']}] ({c['source']}, score={c.get('score')}) {c['title']} -> {c['url']}")
+            arch = classify_archetype(c.get("title", ""), c.get("description", ""), c.get("tags") or [], c.get("category", ""))
+            print(f"  D{i:02d}. [{c['category']:12s}] arch={arch:18s} ({c['source']}) {c['title'][:64]}")
         for i, c in enumerate(ai_ranked[:ai_quota], 1):
-            print(f"  A{i:02d}. [{c['category']}/{c['modelFamily']}] ({c['source']}) {c['title']} -> {c['url']}")
+            print(
+                f"  A{i:02d}. [{c['category']:7s}/{c['modelFamily']:6s}] model={c['modelName']:20s} "
+                f"arch={c.get('archetype',''):16s} score={c.get('rankScore',0):5.1f} | {c['title'][:58]}"
+            )
         return
 
     feed = load_feed()
@@ -2186,6 +2720,9 @@ def main():
     date_tag = today_compact()
     date_str = today_dash()
     now_ms = int(time.time() * 1000)
+
+    today_archs = set()
+    today_tokens = []
 
     def ingest_track(pool, quota, label, enforce_distinct_cats=False):
         added = []
@@ -2201,6 +2738,16 @@ def main():
                     ukeys.append(cand["canonicalId"].lower())
                 t = (cand.get("title") or "").strip().lower()
                 if not ukeys or any(k in seen_urls for k in ukeys) or t in seen_titles:
+                    continue
+                cand_arch = cand.get("archetype") or classify_archetype(
+                    cand.get("title", ""), cand.get("description", ""), cand.get("typeTags") or cand.get("tags") or [], cand.get("category", "")
+                )
+                cand_toks = cand.get("conceptTokens") or concept_tokens(cand.get("title", ""), cand.get("description", ""))
+                dup_reason = is_reskin_duplicate(
+                    cand_arch, cand_toks, recent_7d_arch, recent_120_tokens, today_archs, today_tokens, strict=(pass_num == 1)
+                )
+                if dup_reason:
+                    print(f"  [ANTI-RESKIN/{label}] Skip '{cand.get('title', '')[:45]}': {dup_reason}", flush=True)
                     continue
                 cur_num = next_num + len(added)
                 key = f"DY-{cur_num}"
@@ -2222,13 +2769,22 @@ def main():
                     cleanup_prefix(prefix)
                     continue
                 item = build_item(cand, key, item_id, date_str, now_ms, len(added) + 1, refs)
+                item["archetype"] = cand_arch
                 added.append(item)
                 for k in ukeys:
                     seen_urls.add(k)
                 seen_titles.add(t)
                 used_cats.add(cand["category"])
-                print(f"  [OK/{label}] {key} [{item['category']}/{item.get('modelFamily', 'design')}] {item['title']} ({detail}, 1 anim + 5 refs)", flush=True)
-            if len(added) >= quota or not enforce_distinct_cats:
+                if not cand_arch.startswith("unique:"):
+                    today_archs.add(cand_arch)
+                    recent_7d_arch[cand_arch] = recent_7d_arch.get(cand_arch, 0) + 1
+                today_tokens.append(cand_toks)
+                print(
+                    f"  [OK/{label}] {key} [{item['category']}/{item.get('modelName', 'design')}] "
+                    f"arch={cand_arch} {item['title']} ({detail}, 1 anim + 5 refs)",
+                    flush=True,
+                )
+            if len(added) >= quota:
                 break
         return added
 
@@ -2236,7 +2792,7 @@ def main():
     design_ingested = ingest_track(design_ranked, design_quota, "DESIGN", enforce_distinct_cats=True)
     next_num += len(design_ingested)
 
-    print(f"[3/3] Ingesting Track A ({ai_quota} cutting-edge AI works, Claude/Game-leaning, 1 anim + 5 work photos each)...", flush=True)
+    print(f"[3/3] Ingesting Track A ({ai_quota} cutting-edge AI works, dynamic multi-model + anti-reskin)...", flush=True)
     ai_ingested = ingest_track(ai_ranked, ai_quota, "AI", enforce_distinct_cats=False)
 
     ingested = design_ingested + ai_ingested
@@ -2245,7 +2801,7 @@ def main():
         return
 
     feed["schemaVersion"] = 3
-    feed["schedule"] = "GitHub Actions Daily 07:17 CST (+ 07:53 / 08:13 backup)"
+    feed["schedule"] = "GitHub Actions Daily 00:17 CST (+ 03:37 / 06:23 / 10:41 backup)"
     feed["dailyQuota"] = total_target
     feed["aiQuota"] = ai_quota
     feed["designQuota"] = design_quota
@@ -2257,9 +2813,10 @@ def main():
     total_imgs = sum(len(i["refs"]) for i in ingested)
     game_cnt = sum(1 for i in ai_ingested if i.get("category") == "game")
     claude_cnt = sum(1 for i in ai_ingested if i.get("modelFamily") == "claude")
+    model_names = list(dict.fromkeys(i.get("modelName") for i in ai_ingested if i.get("modelName")))[:4]
     feed["lastRunSummary"] = (
-        f"{date_str} 自动新增 {len(ingested)} 部（顶尖 AI {len(ai_ingested)} 部：含游戏 {game_cnt} 部 / Claude {claude_cnt} 部，"
-        f"设计/3D 精品 {len(design_ingested)} 部），每部 1 动图 + 5 作品图（共 {total_imgs} 张）"
+        f"{date_str} 自动新增 {len(ingested)} 部（顶尖 AI {len(ai_ingested)} 部：含游戏 {game_cnt} 部 / Claude {claude_cnt} 部"
+        f" · {' / '.join(model_names)}，设计/3D 精品 {len(design_ingested)} 部），每部 1 动图 + 5 作品图（共 {total_imgs} 张）"
     )
     save_feed(feed)
     print(f"DONE: Added {len(ingested)} works ({len(ai_ingested)} AI [games={game_cnt}, claude={claude_cnt}] + {len(design_ingested)} Design/3D, {total_imgs} imgs). Total daily items: {len(feed['items'])}.")
