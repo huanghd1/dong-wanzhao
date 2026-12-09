@@ -118,9 +118,9 @@ LISTICLE_RE = re.compile(
     r"(?:^|\b)(?:open\s+call|call\s+for|competition|subscribe|podcast|roundup|weekly\s+roundup|"
     r"gift\s+guide|buying\s+guide|shopping\s+guide|holiday\s+guide|editors['’]?\s*picks|"
     r"year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
-    r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|"
-    r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:best|new|projects|buildings|houses|"
-    r"designs|products|chairs|lamps|gadgets|novelty|ways|things|tips|trends))(?:\b|$)",
+    r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|selects\s+\d+|"
+    r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:[a-z-]+\s+){0,2}(?:best|new|projects|buildings|houses|"
+    r"designs|products|chairs|lamps|gadgets|novelty|ways|things|tips|trends|works|picks|ideas))(?:\b|$)",
     re.I,
 )
 

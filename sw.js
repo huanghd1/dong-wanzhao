@@ -1,7 +1,7 @@
 // Service Worker for 东东设计万物 — eliminates repeat GitHub Pages 10-min cache-expiry stalls
-const SHELL_CACHE = "ddv-shell-v18";
+const SHELL_CACHE = "ddv-shell-v19";
 const IMG_CACHE = "ddv-img-v1";
-const DATA_CACHE = "ddv-data-v1";
+const DATA_CACHE = "ddv-data-v2";
 const MAX_IMG_ENTRIES = 500;
 
 self.addEventListener("install", () => {
@@ -41,16 +41,16 @@ async function cacheFirst(request, cacheName, maxEntries = 0) {
   return res;
 }
 
-async function networkFirst(request, cacheName) {
+async function networkFirst(request, cacheName, cacheKey = request) {
   const cache = await caches.open(cacheName);
   try {
-    const res = await fetch(request);
+    const res = await fetch(request, { cache: "no-store" });
     if (res && res.status === 200 && res.type === "basic") {
-      cache.put(request, res.clone());
+      cache.put(cacheKey, res.clone());
     }
     return res;
   } catch {
-    const hit = await cache.match(request);
+    const hit = await cache.match(cacheKey);
     if (hit) return hit;
     throw new Error("Network unavailable and no cached fallback");
   }
@@ -68,8 +68,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2. HTML navigation & daily feed JSON: NetworkFirst (always latest, offline resilient)
-  if (request.mode === "navigate" || url.pathname.endsWith("/daily-feed.json")) {
+  // 2. Daily feed JSON: NetworkFirst with canonical cache key (strips ?t= timestamp so cache never leaks & fallback always works)
+  if (url.pathname.endsWith("/daily-feed.json")) {
+    const canonicalKey = url.origin + url.pathname;
+    event.respondWith(networkFirst(request, DATA_CACHE, canonicalKey));
+    return;
+  }
+
+  // 3. HTML navigation: NetworkFirst (always latest, offline resilient)
+  if (request.mode === "navigate") {
     event.respondWith(networkFirst(request, DATA_CACHE));
     return;
   }

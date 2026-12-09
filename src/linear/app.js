@@ -285,12 +285,50 @@ function rowChips(it) {
 
 // ---------------- Daily auto-feed sync (dual-persisted: data/daily-feed.json + localStorage) ----------------
 let lastAutoSyncAt = 0;
+let syncState = "idle"; // "idle" | "syncing" | "ok" | "error"
+
+function parseKeyNum(key) {
+  const m = String(key || "").match(/(\d+)$/);
+  return m ? Number(m[1]) : 0;
+}
+
+function getLatestDailyDate() {
+  let latest = "";
+  for (const it of state.items) {
+    if (it.discoveredDate && it.discoveredDate > latest) latest = it.discoveredDate;
+  }
+  return latest;
+}
+
+async function fetchFeedJsonWithRetry() {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 22_000);
+    try {
+      const res = await fetch(`./data/daily-feed.json?t=${Date.now()}`, {
+        cache: "no-store",
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      clearTimeout(timer);
+      lastErr = e;
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 600));
+    }
+  }
+  throw lastErr;
+}
+
 async function syncDailyFeed(manual = false) {
   lastAutoSyncAt = Date.now();
+  syncState = "syncing";
+  renderDailyBar();
   try {
-    const res = await fetch(`./data/daily-feed.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return;
-    const feed = await res.json();
+    const feed = await fetchFeedJsonWithRetry();
+    syncState = "ok";
     state.dailyMeta = {
       lastUpdatedAt: feed.lastUpdatedAt || null,
       dailyQuota: feed.dailyQuota || 15,
@@ -329,7 +367,7 @@ async function syncDailyFeed(manual = false) {
         added++;
       } else {
         // Keep user status/priority/starred edits, refresh content, DNA, prompts & routing metadata cleanly
-        for (const field of ["title", "domain", "essence", "sourceUrl", "demoUrl", "originalPrompt", "category", "modelFamily", "modelName", "discoveredDate", "subKind", "notesLabel"]) {
+        for (const field of ["title", "domain", "essence", "sourceUrl", "demoUrl", "originalPrompt", "category", "modelFamily", "modelName", "discoveredDate", "subKind", "notesLabel", "archetype"]) {
           if (raw[field] !== undefined && prev[field] !== raw[field]) {
             prev[field] = raw[field];
             metaUpdated++;
@@ -350,12 +388,15 @@ async function syncDailyFeed(manual = false) {
     if (added > 0 || metaUpdated > 0 || removedStale > 0) persist();
     render();
     if (manual) {
-      toast(added > 0 ? `已同步 ${added} 部最新 AI 作品并自动归类入库` : `已是最新抓取列表（共 ${incoming.length} 部已持久化并自动归类）`, false);
+      const latestD = getLatestDailyDate();
+      toast(added > 0 ? `已同步 ${added} 部最新作品（最新日期 ${latestD}）` : `已是最新数据（最新批次 ${latestD}，共 ${incoming.length} 部）`, false);
     } else if (added > 0) {
-      toast(`自动同步 ${added} 部新作品并已自动归类至对应标题`, false);
+      toast(`已自动同步 ${added} 部最新作品（置顶展示）`, false);
     }
   } catch {
-    if (manual) toast("暂无最新抓取数据（已保留本地缓存条目）", false);
+    syncState = "error";
+    renderDailyBar();
+    if (manual) toast("网络拉取失败，请检查网络后点「刷新列表」重试", false);
   }
 }
 
@@ -397,10 +438,26 @@ function computeVisible() {
       .includes(q);
   });
 
+  if (state.view === "daily") {
+    // Daily view: ALWAYS newest date first (today at row #1!), then newest DY number first
+    list.sort((a, b) => {
+      const da = a.discoveredDate || "";
+      const db = b.discoveredDate || "";
+      if (da !== db) return db.localeCompare(da);
+      return parseKeyNum(b.key) - parseKeyNum(a.key);
+    });
+    return list;
+  }
+
   const order = STATUSES.map((s) => s.id);
   list.sort((a, b) => {
     const s = order.indexOf(a.status) - order.indexOf(b.status);
     if (s) return s;
+    // Put newest daily updates at the very top of their status group instead of burying them at the bottom!
+    const da = a.discoveredDate || "";
+    const db = b.discoveredDate || "";
+    if (da !== db) return db.localeCompare(da);
+    if (da && db) return parseKeyNum(b.key) - parseKeyNum(a.key);
     const pa = a.priority || 9;
     const pb = b.priority || 9;
     if (pa !== pb) return pa - pb;
@@ -502,16 +559,26 @@ function renderDailyBar() {
 
   const stamp = state.dailyMeta.lastUpdatedAt
     ? state.dailyMeta.lastUpdatedAt.replace("T", " ").slice(0, 16)
-    : "待首次执行";
+    : "待首次同步";
   const quota = state.dailyMeta.dailyQuota || 15;
   const dailyRoutedCount = viewPool.filter((i) => i.type === "daily").length;
+  const latestDate = getLatestDailyDate();
+  const latestCount = latestDate ? state.items.filter((i) => i.discoveredDate === latestDate).length : 0;
+  const syncText =
+    syncState === "syncing"
+      ? "正在同步最新数据…"
+      : syncState === "error"
+      ? `网络拉取失败（当前仅本地缓存 · 最新 ${latestDate || "未知"}）`
+      : latestDate
+      ? `最新批次 ${latestDate}（${latestCount} 部已置顶）· 更新于 ${stamp}`
+      : `每日自动更新 ${quota} 部 · 上次：${stamp}`;
 
   const rightMeta =
     state.view === "daily"
       ? `<div class="daily-meta">
-          <span class="daily-dot" aria-hidden="true"></span>
-          <span>每日自动更新 ${quota} 部（前沿 AI 13 + 建筑/工业/美术/渲染/3D 2）· 上次：${esc(stamp)}</span>
-          <button type="button" class="ghost-btn" data-action="refresh-daily">刷新列表</button>
+          <span class="daily-dot" data-state="${esc(syncState)}" aria-hidden="true"></span>
+          <span>${esc(syncText)}</span>
+          <button type="button" class="ghost-btn" data-action="refresh-daily">${syncState === "error" ? "点击重试" : "刷新列表"}</button>
         </div>`
       : state.view === "awards"
       ? `<div class="daily-meta">
@@ -525,7 +592,8 @@ function renderDailyBar() {
         </div>`
       : `<div class="daily-meta">
           <span class="daily-dot" aria-hidden="true"></span>
-          <span>已自动同步 ${dailyRoutedCount} 部每日抓取作品 · 每日 ${quota} 部自动归入对应标题</span>
+          <span>已自动同步 ${dailyRoutedCount} 部每日作品（最新 ${esc(latestDate || "—")} 已置顶）</span>
+          <button type="button" class="ghost-btn" data-action="refresh-daily">刷新</button>
         </div>`;
 
   bar.innerHTML = `
@@ -535,6 +603,36 @@ function renderDailyBar() {
       ${modelHtml}
     </div>
     ${rightMeta}`;
+}
+
+function renderRowHtml(it, latestDate) {
+  const p = priorityById(it.priority);
+  const st = statusById(it.status);
+  const d = it.discoveredDate || "";
+  const isLatest = Boolean(d && d === latestDate);
+  const dateBadge = d
+    ? `<span class="row-date${isLatest ? " is-latest" : ""}">${isLatest ? "最新 " : ""}${esc(d.slice(5))}</span>`
+    : "";
+  return `
+        <div
+          class="row"
+          id="row-${esc(it.id)}"
+          role="option"
+          data-id="${esc(it.id)}"
+          data-status="${esc(it.status)}"
+          aria-selected="${it.id === state.selectedId}"
+          aria-label="${esc(it.key)} ${esc(it.title)}，${esc(st.label)}${d ? `，${esc(d)}` : ""}${it.starred ? "，已加星" : ""}"
+        >
+          <span class="row-priority" data-p="${p.id}" title="${esc(p.label)}" aria-hidden="true">${p.icon}</span>
+          <span class="row-key">${esc(it.key)}</span>
+          <span class="status-icon" data-s="${esc(it.status)}" title="${esc(st.label)}" aria-hidden="true">${st.icon}</span>
+          <span class="row-title">${dateBadge}${esc(it.title)}</span>
+          <span class="row-labels">${rowChips(it)
+            .map((c) => `<span class="label-chip" style="--chip-dot:${c.dot}">${esc(c.text)}</span>`)
+            .join("")}</span>
+          <span class="row-domain">${esc(it.domain)}</span>
+          <span class="row-star" data-on="${Boolean(it.starred)}" aria-hidden="true">★</span>
+        </div>`;
 }
 
 function renderList() {
@@ -549,40 +647,41 @@ function renderList() {
     return;
   }
 
+  const latestDate = getLatestDailyDate();
   let html = "";
-  for (const status of STATUSES) {
-    const group = state.visible.filter((i) => i.status === status.id);
-    if (!group.length) continue;
-    html += `
+
+  if (state.view === "daily") {
+    // Group strictly by discoveredDate DESC so today's fresh 15 works sit right at the top!
+    const dateGroups = new Map();
+    for (const it of state.visible) {
+      const dk = it.discoveredDate || "早期收录";
+      if (!dateGroups.has(dk)) dateGroups.set(dk, []);
+      dateGroups.get(dk).push(it);
+    }
+    for (const [dk, group] of dateGroups.entries()) {
+      const isLatest = dk === latestDate;
+      html += `
+      <div class="group-header${isLatest ? " is-latest-group" : ""}" role="presentation">
+        <span class="status-icon" data-s="${isLatest ? "vault" : "backlog"}" aria-hidden="true">${isLatest ? "✹" : "◌"}</span>
+        <span>${isLatest ? `最新更新 · ${esc(dk)}` : esc(dk)}</span>
+        <span class="group-count">${group.length}</span>
+      </div>`;
+      for (const it of group) html += renderRowHtml(it, latestDate);
+    }
+  } else {
+    for (const status of STATUSES) {
+      const group = state.visible.filter((i) => i.status === status.id);
+      if (!group.length) continue;
+      html += `
       <div class="group-header" role="presentation">
         <span class="status-icon" data-s="${status.id}" aria-hidden="true">${status.icon}</span>
         <span>${esc(status.label)}</span>
         <span class="group-count">${group.length}</span>
       </div>`;
-    for (const it of group) {
-      const p = priorityById(it.priority);
-      html += `
-        <div
-          class="row"
-          id="row-${esc(it.id)}"
-          role="option"
-          data-id="${esc(it.id)}"
-          data-status="${esc(it.status)}"
-          aria-selected="${it.id === state.selectedId}"
-          aria-label="${esc(it.key)} ${esc(it.title)}，${esc(status.label)}${it.starred ? "，已加星" : ""}"
-        >
-          <span class="row-priority" data-p="${p.id}" title="${esc(p.label)}" aria-hidden="true">${p.icon}</span>
-          <span class="row-key">${esc(it.key)}</span>
-          <span class="status-icon" data-s="${esc(it.status)}" title="${esc(status.label)}" aria-hidden="true">${status.icon}</span>
-          <span class="row-title">${esc(it.title)}</span>
-          <span class="row-labels">${rowChips(it)
-            .map((c) => `<span class="label-chip" style="--chip-dot:${c.dot}">${esc(c.text)}</span>`)
-            .join("")}</span>
-          <span class="row-domain">${esc(it.domain)}</span>
-          <span class="row-star" data-on="${Boolean(it.starred)}" aria-hidden="true">★</span>
-        </div>`;
+      for (const it of group) html += renderRowHtml(it, latestDate);
     }
   }
+
   listEl.innerHTML = html;
   if (state.selectedId) listEl.setAttribute("aria-activedescendant", `row-${state.selectedId}`);
 }

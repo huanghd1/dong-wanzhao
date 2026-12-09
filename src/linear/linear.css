@@ -482,6 +482,8 @@
     background: var(--status-vault);
     flex-shrink: 0;
   }
+  .daily-dot[data-state="syncing"] { background: var(--status-studying); }
+  .daily-dot[data-state="error"] { background: var(--priority-urgent); }
 
   /* ---------- List ---------- */
   .item-list {
@@ -572,6 +574,30 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .row-date {
+    display: inline-block;
+    margin-inline-end: 6px;
+    padding: 0 5px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 16px;
+    vertical-align: 1px;
+    color: var(--text-muted);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+  }
+  .row-date.is-latest {
+    color: var(--status-vault);
+    background: color-mix(in oklab, var(--status-vault) 14%, transparent);
+    border-color: color-mix(in oklab, var(--status-vault) 38%, transparent);
+    font-weight: 600;
+  }
+
+  .group-header.is-latest-group {
+    color: var(--status-vault);
   }
 
   .row[data-status="archived"] .row-title { color: var(--text-muted); text-decoration: line-through; }
