@@ -28,6 +28,11 @@ on:
         required: false
         default: "2"
         type: string
+      replace_today:
+        description: "是否覆盖刷新今日（北京时间）已入库批次"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -59,10 +64,21 @@ jobs:
         env:
           AI_QUOTA_INPUT: ${{ inputs.ai_quota || '13' }}
           DESIGN_QUOTA_INPUT: ${{ inputs.design_quota || '2' }}
+          REPLACE_TODAY_INPUT: ${{ inputs.replace_today || 'false' }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           EXTRA_ARGS=""
-          if [ "$EVENT_NAME" = "schedule" ] || [ "$EVENT_NAME" = "push" ]; then
+          if [ "$REPLACE_TODAY_INPUT" = "true" ]; then
+            EXTRA_ARGS="--replace-today"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            NEEDS_REFRESH=$(python -c "import json, datetime; tz=datetime.timezone(datetime.timedelta(hours=8)); today=datetime.datetime.now(tz).strftime('%Y-%m-%d'); items=[it for it in json.load(open('data/daily-feed.json', encoding='utf-8')).get('items', []) if it.get('discoveredDate')==today]; bad=any('opus-5-5' in (it.get('sourceUrl') or '').lower() or 'personal website' in (it.get('title') or '').lower() for it in items); print('yes' if bad else 'no')")
+            if [ "$NEEDS_REFRESH" = "yes" ]; then
+              echo "[AUTO-HEAL] Today's batch contains deprecated raw-tweet or duplicate personal-site entries -> running --replace-today once."
+              EXTRA_ARGS="--replace-today"
+            else
+              EXTRA_ARGS="--skip-if-today"
+            fi
+          elif [ "$EVENT_NAME" = "schedule" ]; then
             EXTRA_ARGS="--skip-if-today"
           fi
           python scripts/update-data.py --ai-quota "$AI_QUOTA_INPUT" --design-quota "$DESIGN_QUOTA_INPUT" $EXTRA_ARGS
@@ -74,7 +90,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/daily-feed.json assets/refs/
+          git add -A data/daily-feed.json assets/refs/
           if git diff --cached --quiet; then
             echo "No new data changes to commit."
             exit 0

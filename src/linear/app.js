@@ -611,7 +611,7 @@ function renderRowHtml(it, latestDate) {
   const d = it.discoveredDate || "";
   const isLatest = Boolean(d && d === latestDate);
   const dateBadge = d
-    ? `<span class="row-date${isLatest ? " is-latest" : ""}">${isLatest ? "最新 " : ""}${esc(d.slice(5))}</span>`
+    ? `<span class="row-date${isLatest ? " is-latest" : ""}" title="更新日期：${esc(d)}">${isLatest ? "最新 " : ""}${esc(d)}</span>`
     : "";
   return `
         <div
@@ -872,6 +872,12 @@ function renderInspector() {
         </dd>
         <dt>优先级</dt>
         <dd><span class="row-priority" data-p="${p.id}" aria-hidden="true">${p.icon}</span> ${esc(p.label)}</dd>
+        ${
+          it.discoveredDate
+            ? `<dt>更新日期</dt>
+               <dd><span class="row-date${it.discoveredDate === getLatestDailyDate() ? " is-latest" : ""}">${esc(it.discoveredDate)}</span></dd>`
+            : ""
+        }
         ${
           it.modelName
             ? `<dt>所属模型</dt>

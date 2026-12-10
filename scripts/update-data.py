@@ -72,13 +72,15 @@ TZ_CN = datetime.timezone(datetime.timedelta(hours=8))
 # Game-heavy 13-slot daily plan: 6 games + 3 web + 2 app + 1 design + 1 product = 13
 AI_CATEGORIES = ("game", "web", "app", "design", "product")
 AI_SLOT_CATEGORY_PLAN = (
-    "game", "web", "game", "app", "game", "web", "game",
-    "design", "game", "app", "web", "product", "game",
+    "game", "web", "game", "app", "game", "product", "game",
+    "web", "game", "app", "design", "web", "game",
 )
 # Claude-leaning (~70% Claude, ~30% other cutting-edge models): 9 claude + 4 other = 13
+# Place the 4 distinct non-Claude frontier slots on games (ensuring 5-6 genuine games/day across distinct studios),
+# while the 9 Claude slots cover Claude games + web + app + 3D product + design!
 AI_SLOT_FAMILY_PLAN = (
-    "claude", "claude", "other", "claude", "claude", "other", "claude",
-    "claude", "other", "claude", "claude", "other", "claude",
+    "claude", "claude", "other", "claude", "other", "claude", "other",
+    "claude", "other", "claude", "claude", "claude", "claude",
 )
 
 DESIGN_CATEGORIES = ("architecture", "render", "product3d", "industrial", "art")
@@ -97,14 +99,17 @@ CATEGORY_META = {
     "app": "App",
 }
 
-# Ban generic brochure templates, reskin-prone starters, resumes, slide decks & low-aesthetic promo clips from Track A
+# Ban generic brochure templates, personal sites, showreels, benchmark memes, reskin-prone starters, resumes, slide decks & low-aesthetic promo clips from Track A
 GENERIC_AI_BAN_RE = re.compile(
     r"(?:^|\b)(?:hospital|clinic|dental|dentist|corporate\s+company|company\s+website|personal\s+blog|"
+    r"personal\s+website|personal\s+site|showreel|demo\s+reel|portfolio\s+website|portfolio\s+site|"
     r"campground|rv\s+park|plumbing|plumber|accounting|accountant|law\s+firm|attorney|insurance|"
     r"real\s+estate|logistics|manufacturing\s+company|resume|curriculum\s+vitae|coffee\s+shop|"
     r"bakery|barber|salon|cleaning\s+service|moving\s+company|pet\s+shop|veterinary|kindergarten|"
-    r"school\s+website|tourism\s+guide|travel\s+agency|gym\s+website|fitness\s+club|church|charity|"
-    r"auto\s+repair|roofing|landscaping|catering|wedding|daycare|tutoring|"
+    r"school\s+website|tourism\s+guide|travel\s+agency|gym\s+website|fitness\s+club|youth\s+sports|"
+    r"sports\s+club|brand\s+guidelines|church|charity|auto\s+repair|roofing|landscaping|catering|"
+    r"wedding|daycare|tutoring|pelican\s+(?:on\s+a\s+bicycle|riding)|bicycle\s+svg|"
+    r"explained\s+in\s+(?:japanese|chinese|spanish|french|german|korean)|"
     r"dashboard\s+starter|starter\s+template|boilerplate|pitch\s+deck|business\s+deck|slide\s+deck|"
     r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
     r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
@@ -113,14 +118,16 @@ GENERIC_AI_BAN_RE = re.compile(
     re.I,
 )
 
-# Reject multi-project listicles/roundups/gift guides/news blurbs/contests in Track B
+# Reject multi-project listicles/roundups/gift guides/book lists/news blurbs/retrospectives/contests in Track B
 LISTICLE_RE = re.compile(
     r"(?:^|\b)(?:open\s+call|call\s+for|competition|subscribe|podcast|roundup|weekly\s+roundup|"
     r"gift\s+guide|buying\s+guide|shopping\s+guide|holiday\s+guide|editors['’]?\s*picks|"
-    r"year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
+    r"must[- ]?read|books?\s+of\s+20\d\d|reading\s+list|niche\s+and\s+notable|best\s+books|"
+    r"looking\s+back\s+at|\d+\s+years\s+of\b|activism|retrospective|obituary|dies\s+at|passes\s+away|"
+    r"telescope\s+unveils|year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
     r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|selects\s+\d+|"
     r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:[a-z-]+\s+){0,2}(?:best|new|projects|buildings|houses|"
-    r"designs|products|chairs|lamps|gadgets|novelty|ways|things|tips|trends|works|picks|ideas))(?:\b|$)",
+    r"designs|products|chairs|lamps|gadgets|novelty|ways|things|tips|trends|works|picks|ideas|books))(?:\b|$)",
     re.I,
 )
 
@@ -282,10 +289,12 @@ def canonical_url_keys(url):
     return keys
 
 
-def existing_urls_and_titles():
+def existing_urls_and_titles(exclude_date=None):
     seen_urls, seen_titles = set(), set()
     feed = load_feed()
     for it in feed.get("items", []):
+        if exclude_date and it.get("discoveredDate") == exclude_date:
+            continue
         for k in canonical_url_keys(it.get("sourceUrl")):
             seen_urls.add(k)
         if it.get("canonicalId"):
@@ -322,11 +331,31 @@ def clean_model_display(raw):
 
 
 def guess_ai_category(text, section_hint="", type_tags=None):
-    """Accurately classify AI works without mistaking landing pages/playgrounds for games."""
+    """Accurately classify AI works without mistaking launch pages, consoles, or explainers for games."""
     t_tags = {str(x).lower() for x in (type_tags or [])}
     t = f"{text} {section_hint}".lower()
 
-    # Respect explicit upstream type facets first (e.g., VibeFather facet=type)
+    # Guard FIRST against non-game pages/tools whose title happens to mention "game" (e.g. "Indie Game Launch Page", "API Replay Console")
+    if re.search(
+        r"\b(?:launch\s+page|landing\s+page|homepage|website|portfolio|boutique|store|shop\s+page|"
+        r"product\s+page|configurator|studio\s+website|event\s+page|field\s+guide|travel\s+journal)\b",
+        t,
+    ):
+        return "product" if re.search(r"\b(?:product|shop|store|commerce|gadget|launch|saas|pricing|banner\s+studio)\b", t) else "web"
+    if re.search(
+        r"\b(?:webhook|inspector|replay\s+console|api\s+|code\s+playground|ide|terminal|cli|dashboard|"
+        r"workspace|editor|calculator|calendar|notes|kanban|synthesizer|synth|daw|drum\s+machine|"
+        r"telegraph|messenger|whiteboard|music\s+theory|voice\s+notes|meeting\s+summary|explainer|"
+        r"visualizer|converter|banner\s+studio|thumbnail|orrery|cymatics|chladni|acoustic\s+plate|"
+        r"physics\s+lab|science\s+lab|lighting\s+simulator|wallpaper\s+studio|route\s+planner|"
+        r"kubernetes|pod\s+scheduling|scheduling\s+simulator|circuit\s+simulator|network\s+simulator)\b",
+        t,
+    ):
+        return "product" if re.search(r"\b(?:saas|voice\s+notes|meeting\s+summary|banner\s+studio|thumbnail|crm|billing)\b", t) else "app"
+    if re.search(r"\blab\b", t) and not re.search(r"\b(?:game|shooter|rpg|arcade|puzzle|runner|platformer|racing)\b", t):
+        return "design"
+
+    # Respect explicit upstream type facets (e.g., VibeFather facet=type)
     if any(k in t_tags for k in ("browser game", "game", "playable")):
         return "game"
     if any(k in t_tags for k in ("landing page", "landing-page", "portfolio", "editorial")):
@@ -335,14 +364,10 @@ def guess_ai_category(text, section_hint="", type_tags=None):
         return "product"
     if any(k in t_tags for k in ("mobile app", "mobile-app")):
         return "app"
+    if any(k in t_tags for k in ("interactive explainer", "explainer")):
+        return "app"
     if any(k in t_tags for k in ("interactive toy", "toy")):
         return "design"
-
-    # Guard: a "Game Studio Landing Page" or "Code Playground" is web/app, NOT a playable game!
-    if re.search(r"\b(?:landing\s+page|homepage|website|portfolio|boutique|store|shop\s+page|product\s+page|configurator)\b", t):
-        return "product" if re.search(r"\b(?:product|shop|store|commerce|gadget|launch|saas|pricing)\b", t) else "web"
-    if re.search(r"\b(?:code\s+playground|ide|terminal|cli|dashboard|workspace|editor|calculator|calendar|notes|kanban|synthesizer|synth|daw|drum\s+machine|telegraph|messenger|whiteboard|music\s+theory)\b", t):
-        return "app"
 
     if any(k in t for k in (
         "game", "kart", "shooter", "fps", "rpg", "brawler", "minecraft", "voxel",
@@ -357,14 +382,14 @@ def guess_ai_category(text, section_hint="", type_tags=None):
         return "game"
     if any(k in t for k in (
         "ios", "android", "macos", "desktop", "mobile app", "electron", "tauri",
-        "studio", "tracker", "player", "slider", "os ", "app ", "chat app", "mail ",
-        "command center", "agent system", "piano", "canvas tool", "utility", "converter", "browser"
+        "tracker", "player", "slider", "os ", "app ", "chat app", "mail ",
+        "command center", "agent system", "piano", "canvas tool", "utility", "browser"
     )):
         return "app"
     if any(k in t for k in (
         "gallery", "museum", "site", "aquarium", "cathedral", "colosseum", "floor plan",
-        "showcase", "festival", "event page", "magazine", "architecture", "exhibition",
-        "directory", "community", "forum", "field guide", "journal", "globe"
+        "showcase", "festival", "magazine", "architecture", "exhibition",
+        "directory", "community", "forum", "globe"
     )):
         return "web"
     if any(k in t for k in (
@@ -484,26 +509,35 @@ STYLE_NOISE_WORDS = {
     "pixel", "vaporwave", "tactile", "editorial", "holographic", "holo", "modern", "classic",
     "sleek", "playful", "monochrome", "kinetic", "futuristic", "steampunk", "aesthetic",
     "handdrawn", "hand", "drawn", "watercolor", "ink", "paper", "vivid", "colorful", "clean",
-    "simple", "stylized", "custom", "interactive", "web", "online", "browser", "page",
-    "website", "site", "app", "game", "toy", "tool", "demo", "built", "made", "code", "coded",
-    "using", "with", "from", "scratch", "entirely", "style", "themed", "inspired", "version",
-    "remake", "remade", "tribute", "one", "shot", "prompt", "single", "full", "complete",
-    "project", "template", "starter", "studio", "showcase", "the", "and", "for", "that",
-    "this", "into", "over", "above", "under", "your", "you", "can", "all", "new", "real",
-    "time", "live", "free", "pro", "ultra", "super", "mini", "micro", "tiny", "big", "high",
-    "design", "designs", "designed", "building", "world", "3d", "2d", "ai", "claude", "fable",
-    "opus", "sonnet", "gemini", "gpt", "kimi", "deepseek",
+    "simple", "stylized", "custom", "interactive", "animated", "animation", "motion", "dynamic",
+    "web", "online", "browser", "page", "website", "site", "app", "game", "toy", "tool", "demo",
+    "built", "made", "code", "coded", "using", "with", "from", "scratch", "entirely", "style",
+    "themed", "inspired", "version", "remake", "remade", "tribute", "one", "shot", "prompt",
+    "single", "full", "complete", "project", "template", "starter", "studio", "showcase",
+    "gallery", "experience", "the", "and", "for", "that", "this", "into", "over", "above",
+    "under", "your", "you", "can", "all", "new", "real", "time", "live", "free", "pro", "ultra",
+    "super", "mini", "micro", "tiny", "big", "high", "design", "designs", "designed", "building",
+    "world", "3d", "2d", "ai", "claude", "fable", "opus", "sonnet", "gemini", "gpt", "kimi",
+    "deepseek", "minimax", "glm", "grok", "awesome", "cool", "epic", "insane", "pretty", "best",
 }
 
 ARCHETYPE_RULES = [
-    ("portfolio", r"\b(?:portfolio|personal\s+site|showcase\s+site|bio\s+page)\b"),
+    ("portfolio", r"\b(?:portfolio|personal\s+website|personal\s+site|showcase\s+site|showreel|demo\s+reel|bio\s+page)\b"),
     ("resume_cv", r"\b(?:resume|cv|curriculum\s+vitae)\b"),
     ("slide_deck", r"\b(?:deck|keynote|slides?|presentation)\b"),
-    ("launch_promo", r"\b(?:launch\s+video|launch\s+film|product\s+video|motion\s+spot|promo|commercial|trailer|announcement)\b"),
+    ("launch_promo", r"\b(?:launch\s+video|launch\s+film|launch\s+page|product\s+video|motion\s+spot|promo|commercial|trailer|announcement)\b"),
+    ("science_lab", r"\b(?:orrery|cymatics|chladni|acoustic\s+plate|physics\s+lab|science\s+lab|wave\s+lab|optics\s+lab)\b"),
+    ("science_explainer", r"\b(?:explainer|how\s+the\s+[\w\s]+works|water\s+cycle|anatomy|periodic\s+table|why\s+the\s+sky)\b"),
+    ("dev_console", r"\b(?:webhook|webhook\s+inspector|http\s+inspector|replay\s+console|api\s+(?:client|tester|debug|console)|http\s+client|sql\s+editor|log\s+viewer)\b"),
+    ("shader_wallpaper", r"\b(?:wallpaper|shader\s+art|generative\s+art|screen\s*saver)\b"),
+    ("banner_maker", r"\b(?:thumbnail|banner\s+studio|poster\s+maker|og\s+image|social\s+card)\b"),
+    ("voice_notes", r"\b(?:voice\s+notes|meeting\s+(?:notes|summary)|transcript|audio\s+notes|dictation)\b"),
+    ("kanban_tasks", r"\b(?:kanban|task\s+manager|todo\s+app|issue\s+tracker|linear\s+clone|project\s+board)\b"),
+    ("weather_clock", r"\b(?:weather\s+app|forecast|world\s+clock|pomodoro|timer\s+app)\b"),
     ("physics_toy", r"\b(?:physics\s+toy|web\s+toy|squish|hexagon|pendulum|koi\s+pond|fluid\s+sim|particle\s+toy|sand\s+box|fidget|wooden\s+fish|flower\s+garden\s+toy)\b"),
     ("ray_tracer", r"\b(?:ray\s*trac|path\s*trac|bryce|caustic|shader\s+toy)\b"),
     ("voxel_world", r"\b(?:voxel|minecraft|block\s+world|isometric\s+garden|diorama)\b"),
-    ("configurator_3d", r"\b(?:configurator|customizer|build\s+your\s+own|car\s+config|shoe\s+config|headphone\s+config)\b"),
+    ("configurator_3d", r"\b(?:configurator|customizer|build\s+your\s+own|car\s+config|shoe\s+config|headphone\s+config|apparel\s+mockup|sneaker\s+colorway)\b"),
     ("music_synth", r"\b(?:synth|synthesizer|keyboard\s+film|drum\s+machine|piano|beat\s+maker|daw|music\s+theory|sound\s+design|sequencer|chord|melody|audio\s+mixer)\b"),
     ("virtual_pet", r"\b(?:virtual\s+pet|pet\s+companion|pet\s+robot|tamagotchi)\b"),
     ("dashboard_saas", r"\b(?:dashboard|analytics|monitor|control\s+panel|command\s+center|saas\s+app|crm|telemetry|energy\s+monitor)\b"),
@@ -511,14 +545,14 @@ ARCHETYPE_RULES = [
     ("ecommerce_shop", r"\b(?:shop|store|boutique|ecommerce|e-commerce|product\s+page|product\s+launch|ceramics|sneaker|watch\s+brand|charging\s+network)\b"),
     ("fps_shooter", r"\b(?:fps|first[- ]?person|shooter|doom|quake|gears\s+of\s+war|fortnite|counter[- ]?strike|gunfight)\b"),
     ("space_flight", r"\b(?:x-wing|star\s+destroyer|star\s+wars|spaceship|space\s+battle|flight\s+sim|dogfight|pilot|rocket|orbital|solar\s+system|galaxy)\b"),
-    ("racing_driving", r"\b(?:racing|racer|drift|kart|car\s+game|driving|rally|f1|ski\s+run|bike|motorcycle)\b"),
+    ("racing_driving", r"\b(?:racing|racer|drift|kart|car\s+game|driving|rally|f1|ski\s+run|bike|motorcycle|hovercar)\b"),
     ("delivery_sim", r"\b(?:delivery|courier|taxi|train\s+sim|bus\s+sim|truck\s+sim|harbor\s+town)\b"),
     ("tower_battle", r"\b(?:battle\s+sim|tower\s+defense|draw\s+battle|arena|brawler|fighting|clash|combat|rts|strategy)\b"),
     ("rpg_dungeon", r"\b(?:dungeon|roguelike|rpg|quest|adventure|zelda|dragon|medieval|castle|ascii\s+dungeon)\b"),
     ("arcade_puzzle", r"\b(?:puzzle|tetris|sudoku|wordle|chess|mahjong|breakout|pinball|pong|snake|pac-man|minesweeper|spend\s+a\s+billion|clicker|idle\s+game)\b"),
     ("platformer_runner", r"\b(?:platformer|runner|parkour|mario|flappy|jump|side[- ]?scroller)\b"),
-    ("city_builder", r"\b(?:city\s+builder|town\s+builder|village|market|alley|street|metropolis|urban\s+sim|geometry\s+nodes.*street)\b"),
-    ("globe_map", r"\b(?:globe|world\s+map|travel\s+journal|flight\s+tracker|atlas|cartography|topography)\b"),
+    ("city_builder", r"\b(?:city\s+builder|town\s+builder|colony\s+builder|village|market|alley|street|metropolis|urban\s+sim|geometry\s+nodes.*street)\b"),
+    ("globe_map", r"\b(?:globe|world\s+map|travel\s+journal|flight\s+tracker|route\s+planner|topographic|atlas|cartography|topography)\b"),
     ("drawing_canvas", r"\b(?:drawing|sketch|paint|whiteboard|pixel\s+art|collage|canvas\s+editor|plotter)\b"),
     ("card_deck", r"\b(?:trading\s+card|tarot|poker|solitaire|card\s+game|deck\s+builder|holographic\s+card)\b"),
     ("field_guide", r"\b(?:field\s+guide|encyclopedia|museum|archive|catalog|index|herbarium|taxonomy|butterfly|bird\s+guide)\b"),
@@ -534,30 +568,33 @@ ARCHETYPE_RULES = [
 
 # Narrow/easily-reskinned archetypes capped to MAX 1 per 7 days; broad genres capped to MAX 2 per 7 days
 STRICT_COOLDOWN_ARCHETYPES = {
-    "portfolio", "resume_cv", "slide_deck", "launch_promo", "physics_toy", "ray_tracer",
-    "voxel_world", "configurator_3d", "music_synth", "virtual_pet", "dashboard_saas",
-    "code_playground", "ecommerce_shop", "delivery_sim", "card_deck", "field_guide",
-    "globe_map", "drawing_canvas", "morse_hardware", "agency_landing",
+    "portfolio", "resume_cv", "slide_deck", "launch_promo", "science_lab", "science_explainer",
+    "dev_console", "shader_wallpaper", "banner_maker", "voice_notes", "kanban_tasks",
+    "weather_clock", "physics_toy", "ray_tracer", "voxel_world", "configurator_3d",
+    "music_synth", "virtual_pet", "dashboard_saas", "code_playground", "ecommerce_shop",
+    "delivery_sim", "card_deck", "field_guide", "globe_map", "drawing_canvas",
+    "morse_hardware", "agency_landing",
 }
 
 
 def classify_archetype(title, desc="", tags=None, cat=""):
-    blob = f"{title} {desc} {' '.join(str(x) for x in (tags or []))}".lower()
+    t_low = (title or "").lower()
+    for arch, pat in ARCHETYPE_RULES:
+        if re.search(pat, t_low, re.I):
+            return arch
+    blob = f"{t_low} {(desc or '')[:120]} {' '.join(str(x) for x in (tags or []))}".lower()
     for arch, pat in ARCHETYPE_RULES:
         if re.search(pat, blob, re.I):
             return arch
     return f"unique:{cat or 'general'}"
 
 
-def concept_tokens(title, desc=""):
-    """Extract style-stripped functional concept tokens so 'Neo-Brutalist Portfolio' == 'Minimal Portfolio'."""
-    blob = f"{title} {(desc or '')[:100]}".lower()
-    raw = re.findall(r"[a-z]{3,}", blob)
+def _stem_extract_tokens(text):
+    raw = re.findall(r"[a-z]{3,}", (text or "").lower())
     out = set()
     for w in raw:
         if w in STYLE_NOISE_WORDS:
             continue
-        # Light stemming
         if len(w) > 5 and w.endswith("ing"):
             w = w[:-3]
         elif len(w) > 4 and w.endswith("ed"):
@@ -571,6 +608,20 @@ def concept_tokens(title, desc=""):
     return out
 
 
+def title_tokens(title):
+    """Pure style-stripped title tokens (ZERO description dilution) so 'Personal website' == 'Animated Personal Website'."""
+    toks = _stem_extract_tokens(title)
+    if not toks:
+        # Fallback: keep raw alpha tokens (>=3) excluding trivial stop words when title is all style words
+        toks = {w for w in re.findall(r"[a-z]{3,}", (title or "").lower()) if w not in {"the", "and", "for", "with"}}
+    return toks
+
+
+def concept_tokens(title, desc=""):
+    """Extract style-stripped functional concept tokens from title + short lead description."""
+    return _stem_extract_tokens(f"{title} {(desc or '')[:100]}")
+
+
 def token_jaccard(a, b):
     if not a or not b:
         return 0.0
@@ -581,42 +632,65 @@ def token_jaccard(a, b):
 
 
 def build_recent_diversity_state(feed_items):
-    """Build rolling 7-day archetype counts + 120-item style-stripped concept fingerprints."""
+    """Build rolling 7-day archetype counts + 150-item pure-title & concept fingerprints."""
     recent_7d_arch = {}
-    recent_120_tokens = []
-    # Determine cutoff date (7 days ago in Asia/Shanghai)
+    recent_150_tokens = []
     cutoff = (datetime.datetime.now(TZ_CN) - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
-    for it in (feed_items or [])[:120]:
+    for it in (feed_items or [])[:150]:
         t = it.get("title", "")
         e = it.get("essence", "")
         cat = it.get("category", "")
         arch = it.get("archetype") or classify_archetype(t, e, it.get("labels") or [], cat)
-        toks = concept_tokens(t, e)
-        recent_120_tokens.append((it.get("key", ""), arch, toks))
+        t_toks = title_tokens(t)
+        c_toks = concept_tokens(t, e)
+        recent_150_tokens.append((it.get("key", ""), arch, t_toks, c_toks))
         if (it.get("discoveredDate") or "") >= cutoff and not arch.startswith("unique:"):
             recent_7d_arch[arch] = recent_7d_arch.get(arch, 0) + 1
-    return recent_7d_arch, recent_120_tokens
+    return recent_7d_arch, recent_150_tokens
 
 
-def is_reskin_duplicate(cand_arch, cand_tokens, recent_7d_arch, recent_120_tokens, today_archs, today_tokens, strict=True):
+def is_reskin_duplicate(
+    cand_arch,
+    cand_title_tokens,
+    cand_concept_tokens,
+    recent_7d_arch,
+    recent_150_tokens,
+    today_archs,
+    today_title_tokens,
+    today_concept_tokens,
+    strict=True,
+):
     """Return reason string if candidate is a reskinned clone or exceeds archetype diversity cap, else ''."""
-    # 1. Hard same-day uniqueness: never 2 works of the same functional archetype on the same day
+    # 1. Hard same-day uniqueness (NEVER relaxed): zero duplicate archetypes on the same day
     if not cand_arch.startswith("unique:") and cand_arch in today_archs:
         return f"same-day archetype duplicate ({cand_arch})"
 
-    # 2. Same-day style-stripped concept overlap
-    for prev_toks in today_tokens:
-        sim = token_jaccard(cand_tokens, prev_toks)
-        if sim >= 0.36:
-            return f"same-day reskin overlap (jaccard={sim:.2f})"
+    # 2. Hard same-day pure-title reskin & subset containment (NEVER relaxed)
+    for prev_t in today_title_tokens:
+        tsim = token_jaccard(cand_title_tokens, prev_t)
+        if tsim >= 0.34:
+            return f"same-day title reskin (jaccard={tsim:.2f})"
+        if cand_title_tokens and prev_t and (cand_title_tokens <= prev_t or prev_t <= cand_title_tokens):
+            return "same-day title subset reskin"
 
-    # 3. Rolling 120-item cross-history reskin similarity block
-    for prev_key, prev_arch, prev_toks in recent_120_tokens:
-        sim = token_jaccard(cand_tokens, prev_toks)
-        if sim >= 0.48:
-            return f"history reskin of {prev_key} (jaccard={sim:.2f})"
+    # 3. Same-day style-stripped concept overlap
+    for prev_c in today_concept_tokens:
+        sim = token_jaccard(cand_concept_tokens, prev_c)
+        if sim >= 0.34:
+            return f"same-day concept reskin (jaccard={sim:.2f})"
 
-    # 4. Rolling 7-day archetype cooldown cap
+    # 4. Rolling 150-item cross-history reskin similarity block
+    for prev_key, _prev_arch, prev_t, prev_c in recent_150_tokens:
+        tsim = token_jaccard(cand_title_tokens, prev_t)
+        if tsim >= 0.45:
+            return f"history title reskin of {prev_key} (jaccard={tsim:.2f})"
+        if len(cand_title_tokens) >= 2 and len(prev_t) >= 2 and (cand_title_tokens <= prev_t or prev_t <= cand_title_tokens):
+            return f"history title subset reskin of {prev_key}"
+        csim = token_jaccard(cand_concept_tokens, prev_c)
+        if csim >= 0.45:
+            return f"history concept reskin of {prev_key} (jaccard={csim:.2f})"
+
+    # 5. Rolling 7-day archetype cooldown cap
     if not cand_arch.startswith("unique:"):
         cnt7 = recent_7d_arch.get(cand_arch, 0)
         cap = (1 if cand_arch in STRICT_COOLDOWN_ARCHETYPES else 2) if strict else (2 if cand_arch in STRICT_COOLDOWN_ARCHETYPES else 3)
@@ -987,9 +1061,11 @@ def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family):
 
 def fetch_skillry_all_catalogs(discover_all_routes=True):
     """
-    Dynamically discover ALL model showcase routes on skillry.dev/ai-videos
-    (today: Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Argon, Kimi K3.1;
-     tomorrow: ANY newly published Claude/GPT/Gemini/Kimi/DeepSeek model showcase!).
+    Dynamically discover curated model showcase routes on skillry.dev/ai-videos
+    that ship an editorial *-videos-data-*.js bundle (e.g. Claude Fable 5.2,
+    Gemini 4 Argon, Kimi K3.1, and any future curated model showcase).
+    Intentionally skips uncurated raw-tweet SSR dumps (such as opus-5-5, whose
+    clean curated works are pulled from VibeFather /models/claude-opus-5-5 instead).
     Returns dict[slug_lower -> record].
     """
     global _SKILLRY_CATALOG
@@ -1008,8 +1084,8 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                     continue
                 if rtl not in routes:
                     routes.append(rtl)
-        # Ensure known flagship routes exist even if hub nav changes
-        for must_rt in ("fable5-2", "opus-5-5", "gemini-4-argon", "kimi-k3-1"):
+        # Ensure known curated editorial bundle routes exist even if hub nav changes
+        for must_rt in ("fable5-2", "gemini-4-argon", "kimi-k3-1"):
             if must_rt not in routes:
                 routes.append(must_rt)
 
@@ -1023,16 +1099,16 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
             model_name = _skillry_route_to_model_name(rt, page_title)
             model_family, model_name = infer_model_info(model_name, "", f"{rt} {page_title}")
 
-            # Format A: external *-videos-data-*.js bundle
+            # Only accept Format A: curated external *-videos-data-*.js editorial bundles
             m_js = re.search(r"/assets/[a-z0-9_-]*videos-data-[A-Za-z0-9_-]+\.js", page_html, re.I)
-            recs = []
-            if m_js:
-                js_txt = fetch_text(f"https://skillry.dev{m_js.group(0)}", timeout=22)
-                if js_txt:
-                    recs = _parse_skillry_records_from_text(js_txt, rt, model_name, model_family)
-            # Format B: SSR-embedded records inside HTML (like opus-5-5!)
-            if not recs and '{slug:"' in page_html:
-                recs = _parse_skillry_records_from_text(page_html, rt, model_name, model_family)
+            if not m_js:
+                print(
+                    f"    [skillry] /ai-videos/{rt:16s} -> skipped (no curated editorial bundle; raw SSR dump ignored)",
+                    flush=True,
+                )
+                continue
+            js_txt = fetch_text(f"https://skillry.dev{m_js.group(0)}", timeout=22)
+            recs = _parse_skillry_records_from_text(js_txt, rt, model_name, model_family) if js_txt else []
 
             if recs:
                 newest = max((r.get("postedAt") or "" for r in recs), default="")[:10]
@@ -1042,7 +1118,7 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                         catalog[k] = r
                 print(
                     f"    [skillry] /ai-videos/{rt:16s} -> {model_name:18s} ({model_family:6s}) | "
-                    f"{len(recs):3d} works (newest={newest or '?'})",
+                    f"{len(recs):3d} curated works (newest={newest or '?'})",
                     flush=True,
                 )
         except Exception as e:
@@ -1643,8 +1719,17 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
     return cards
 
 
-def parse_vibefather_live_pages(max_pages=6):
-    """Scan vibefather.ai/templates pages 1..N PLUS dynamic newest & Claude-family /models/<slug> pages."""
+RAW_TWEET_TITLE_RE = re.compile(
+    r"^(?:i'?m\b|i\s+(?:just|made|built|asked|tried|love|hate|can'?t|had)\b|we\s+(?:just|made|built)\b|"
+    r"tried\s+|always\s+|this\s+is\s+|what\s+if\s+|vibe\s+coding\b|just\s+(?:built|made|asked|tried)\b|"
+    r"my\s+first\b|look\s+at\b|check\s+out\b|here'?s\s+(?:my|a)\b|so\s+much\s+fun\b|holy\s+shit\b|"
+    r"(?:opus|fable|sonnet|claude|gemini|gpt|kimi)\s+\d[\d.]*\s+is\s+)",
+    re.I,
+)
+
+
+def parse_vibefather_live_pages(max_pages=10):
+    """Scan vibefather.ai/templates pages 1..N PLUS dynamic newest & ALL Claude-family /models/<slug> pages."""
     results = []
     seen_slugs = set()
     live_models, _ = fetch_vibefather_live_models()
@@ -1655,14 +1740,21 @@ def parse_vibefather_live_pages(max_pages=6):
         raw = fetch_text(url, timeout=16)
         results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
 
-    # 2. Scan ALL Claude-family model pages (newest first: Fable 5.2, Opus 5.5, Sonnet 5.5, future Claude 6...)
-    #    + top 4 newest non-Claude frontier models (MiniMax M4, GLM-5.4, GPT-6.2 Sol, Gemini 4 Carbon, future...)
-    claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c][:4]
-    other_newest = [(sl, nm) for sl, nm, is_c in live_models if not is_c][:4]
-    for sl, nm in claude_models + other_newest:
+    # 2. Scan ALL Claude-family model pages with pagination (pages 1..4 so all 75 Opus 5.5 + 36 Sonnet 5.5 + Fable 5.2 + future Claude are discovered!)
+    #    + top 6 newest non-Claude frontier models (MiniMax M4, GLM-5.4, GPT-6.2 Sol, Gemini 4 Carbon/Neon, Kimi K3.1...)
+    claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c][:6]
+    other_newest = [(sl, nm) for sl, nm, is_c in live_models if not is_c][:6]
+    for sl, nm in claude_models:
+        for mp in range(1, 5):
+            m_url = f"https://vibefather.ai/models/{sl}" if mp == 1 else f"https://vibefather.ai/models/{sl}?page={mp}"
+            raw = fetch_text(m_url, timeout=16)
+            got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude")
+            results.extend(got)
+            if not got:
+                break
+    for sl, nm in other_newest:
         raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
-        fam = "claude" if any(c[0] == sl for c in claude_models) else "other"
-        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family=fam))
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
 
     return results
 
@@ -1677,18 +1769,22 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         ukeys = canonical_url_keys(c.get("url"))
         if c.get("canonicalId"):
             ukeys.append(c["canonicalId"].lower())
-        t = (c.get("title") or "").strip().lower()
-        if not ukeys or not (c.get("mp4Url") or c.get("animatedWebp")):
+        raw_title = (c.get("title") or "").strip()
+        t = raw_title.lower()
+        if not ukeys or not raw_title or not (c.get("mp4Url") or c.get("animatedWebp")):
+            return
+        if len(raw_title) > 84 or RAW_TWEET_TITLE_RE.search(raw_title):
             return
         if any(k in seen_urls or k in added for k in ukeys) or t in seen_titles:
             return
-        if GENERIC_AI_BAN_RE.search(f"{c.get('title','')} {c.get('description','')}"):
+        if GENERIC_AI_BAN_RE.search(f"{raw_title} {c.get('description','')}"):
             return
-        arch = classify_archetype(c.get("title", ""), c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
-        if arch in ("launch_promo", "resume_cv", "slide_deck"):
+        arch = classify_archetype(raw_title, c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
+        if arch in ("launch_promo", "resume_cv", "slide_deck", "portfolio"):
             return
         c["archetype"] = arch
-        c["conceptTokens"] = concept_tokens(c.get("title", ""), c.get("description", ""))
+        c["titleTokens"] = title_tokens(raw_title)
+        c["conceptTokens"] = concept_tokens(raw_title, c.get("description", ""))
         fresh = model_freshness_score(c.get("modelName", ""), live_model_ranks, c.get("postedAt", ""))
         quality_bonus = (
             (8.0 if c.get("category") == "game" else 0.0)
@@ -1702,7 +1798,7 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             added.add(k)
         candidates.append(c)
 
-    # 1. Dynamic Multi-Model Skillry.dev Discovery (Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Argon, Kimi K3.1, AND future models!)
+    # 1. Dynamic Multi-Model Curated Skillry.dev Discovery (Claude Fable 5.2, Gemini 4 Argon, Kimi K3.1, AND future curated models!)
     skillry_all = fetch_skillry_all_catalogs(discover_all_routes=True)
     sk_pushed = 0
     for rec in skillry_all.values():
@@ -1727,6 +1823,7 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             if rec.get("titleZh")
             else clean_plain_text(rec.get("postText") or rec.get("promptText") or f"{rec['modelName']} 前沿实机作品。", 180)
         )
+        before = len(candidates)
         push({
             "track": "ai",
             "source": src_label,
@@ -1744,11 +1841,12 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             "typeTags": rec.get("techTags") or [],
             "description": desc,
         })
-        sk_pushed += 1
-    print(f"    [scan] skillry.dev dynamic multi-model pool -> {sk_pushed} unseen candidates", flush=True)
+        if len(candidates) > before:
+            sk_pushed += 1
+    print(f"    [scan] skillry.dev dynamic multi-model pool -> {sk_pushed} unseen curated candidates", flush=True)
 
-    # 2. VibeFather Live Catalog (pages 1-6 + ALL Claude /models/* + top 4 newest other /models/*)
-    vf_live = parse_vibefather_live_pages(max_pages=6)
+    # 2. VibeFather Live Catalog (pages 1-10 + ALL Claude /models/* + top 6 newest other /models/*)
+    vf_live = parse_vibefather_live_pages(max_pages=10)
     vf_pushed = 0
     for c in vf_live:
         before = len(candidates)
@@ -1760,14 +1858,14 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
     return candidates
 
 
-def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_120_tokens=None):
+def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens=None):
     """
     Game-heavy (~6/13 games, +web/app/design/product) & Claude-leaning (~70% Claude + ~30% other cutting-edge models),
-    STRICTLY enforcing anti-reskin archetype uniqueness, 7-day cooldown, style-stripped similarity gate,
-    and per-model diversity (max 2 per single non-Claude model/day).
+    STRICTLY enforcing anti-reskin archetype uniqueness, pure-title & concept similarity gates,
+    7-day cooldown, and per-model diversity (max 2 per single non-Claude model/day).
     """
     recent_7d_arch = dict(recent_7d_arch or {})
-    recent_120_tokens = list(recent_120_tokens or [])
+    recent_150_tokens = list(recent_150_tokens or [])
     buckets = {
         (cat, fam): []
         for cat in AI_CATEGORIES
@@ -1781,25 +1879,39 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_120_tokens
         buckets[(cat, fam)].append(c)
 
     today_archs = set()
-    today_tokens = []
+    today_title_tokens = []
+    today_concept_tokens = []
     other_model_counts = {}
 
     def pop_diverse(pool, want_fam, strict=True):
         for idx, c in enumerate(pool):
             arch = c.get("archetype") or classify_archetype(c.get("title", ""), c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
-            toks = c.get("conceptTokens") or concept_tokens(c.get("title", ""), c.get("description", ""))
-            # Cap any single non-Claude model to max 2 in the primary batch so frontier models stay diverse
+            t_toks = c.get("titleTokens") or title_tokens(c.get("title", ""))
+            c_toks = c.get("conceptTokens") or concept_tokens(c.get("title", ""), c.get("description", ""))
+            # Spread non-Claude slots across distinct frontier models (max 1 per model in strict pass, max 2 in fallback)
             mname = (c.get("modelName") or "").lower()
-            if strict and want_fam == "other" and other_model_counts.get(mname, 0) >= 2:
+            other_cap = 1 if strict else 2
+            if want_fam == "other" and other_model_counts.get(mname, 0) >= other_cap:
                 continue
-            reason = is_reskin_duplicate(arch, toks, recent_7d_arch, recent_120_tokens, today_archs, today_tokens, strict=strict)
+            reason = is_reskin_duplicate(
+                arch,
+                t_toks,
+                c_toks,
+                recent_7d_arch,
+                recent_150_tokens,
+                today_archs,
+                today_title_tokens,
+                today_concept_tokens,
+                strict=strict,
+            )
             if reason:
                 continue
             picked = pool.pop(idx)
             if not arch.startswith("unique:"):
                 today_archs.add(arch)
                 recent_7d_arch[arch] = recent_7d_arch.get(arch, 0) + 1
-            today_tokens.append(toks)
+            today_title_tokens.append(t_toks)
+            today_concept_tokens.append(c_toks)
             if want_fam == "other":
                 other_model_counts[mname] = other_model_counts.get(mname, 0) + 1
             return picked
@@ -1807,14 +1919,18 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_120_tokens
 
     def pop_best(want_cat, want_fam):
         alt_fam = "other" if want_fam == "claude" else "claude"
-        search_order = [
-            (want_cat, want_fam),
-            (want_cat, alt_fam),
-            *[(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat],
-            *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat],
+        # Preserve the planned Claude vs. other-model ratio FIRST (never let other models cannibalize Claude slots),
+        # while always keeping same-day uniqueness & pure-title anti-reskin gates 100% locked!
+        phases = [
+            ([(want_cat, want_fam)], True),
+            ([(want_cat, want_fam)], False),
+            ([(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat], True),
+            ([(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat], False),
+            ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat]], True),
+            ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat]], False),
         ]
-        for strict in (True, False):
-            for c_cat, c_fam in search_order:
+        for pairs, strict in phases:
+            for c_cat, c_fam in pairs:
                 hit = pop_diverse(buckets[(c_cat, c_fam)], c_fam, strict=strict)
                 if hit is not None:
                     return hit
@@ -2098,6 +2214,13 @@ def cleanup_prefix(prefix):
             fp.unlink()
         except OSError:
             pass
+    thumbs_dir = REFS_DIR / "thumbs"
+    if thumbs_dir.exists():
+        for fp in thumbs_dir.glob(f"{prefix}-*"):
+            try:
+                fp.unlink()
+            except OSError:
+                pass
 
 
 META_DNA_KEYS = {"来源渠道", "模型家族", "自动归属", "图集规范", "精选指标", "作者 / 机构"}
@@ -2617,12 +2740,15 @@ def prune_old_daily_items(feed, max_items):
                 if fp.exists():
                     fp.unlink()
                     removed += 1
+                thumb_fp = REFS_DIR / "thumbs" / f"{Path(src).stem}.webp"
+                if thumb_fp.exists():
+                    thumb_fp.unlink()
     if removed:
         print(f"[PRUNE] Trimmed {len(dropped)} old items and removed {removed} orphaned daily refs.")
 
 
 def verify_six_pack(refs):
-    """Hard invariant check: exactly 6 files on disk = 1 multi-frame animated .webp + 5 .jpgs."""
+    """Hard invariant check: exactly 6 files on disk = 1 multi-frame animated .webp + 5 .jpgs + 6 fast thumbs."""
     if len(refs) != 6:
         return False
     first = refs[0].get("src", "")
@@ -2637,9 +2763,14 @@ def verify_six_pack(refs):
                 return False
     except Exception:
         return False
+    if not (REFS_DIR / "thumbs" / f"{p0.stem}.webp").exists():
+        return False
     for r in refs[1:]:
         s = r.get("src", "")
-        if not s.endswith(".jpg") or not (ROOT / s.lstrip("./")).exists():
+        p = ROOT / s.lstrip("./")
+        if not s.endswith(".jpg") or not p.exists():
+            return False
+        if not (REFS_DIR / "thumbs" / f"{p.stem}.webp").exists():
             return False
     return True
 
@@ -2650,6 +2781,7 @@ def main():
     parser.add_argument("--design-quota", type=int, default=int(os.environ.get("DESIGN_QUOTA", "2")), help="High-quality World Design / 3D works per run (default: 2)")
     parser.add_argument("--max-items", type=int, default=int(os.environ.get("MAX_FEED_ITEMS", "180")), help="Rolling daily archive cap (default: 180)")
     parser.add_argument("--skip-if-today", action="store_true", help="Exit cleanly if items for today (Asia/Shanghai) were already ingested")
+    parser.add_argument("--replace-today", action="store_true", help="Replace today's (Asia/Shanghai) existing batch cleanly with a fresh 15-work batch")
     parser.add_argument("--enrich-all", action="store_true", help="Backfill real Design DNA & executable Agent Prompts for existing daily-feed.json items")
     parser.add_argument("--feed-file", type=Path, default=None, help="Optional override feed JSON path (useful for --dry-run testing)")
     parser.add_argument("--dry-run", action="store_true", help="Discover and print selected 15 works without modifying files")
@@ -2664,8 +2796,8 @@ def main():
         return
 
     existing_feed = load_feed()
-    if args.skip_if_today and not args.dry_run:
-        today_str = today_dash()
+    today_str = today_dash()
+    if args.skip_if_today and not args.replace_today and not args.dry_run:
         today_count = sum(1 for it in existing_feed.get("items", []) if it.get("discoveredDate") == today_str)
         if today_count > 0:
             print(f"[SKIP] Today ({today_str}) already has {today_count} ingested works; skipping duplicate scheduled run.", flush=True)
@@ -2675,13 +2807,29 @@ def main():
     design_quota = max(0, min(args.design_quota, 10))
     total_target = ai_quota + design_quota
 
-    seen_urls, seen_titles = existing_urls_and_titles()
-    recent_7d_arch, recent_120_tokens = build_recent_diversity_state(existing_feed.get("items", []))
+    exclude_date = today_str if args.replace_today else None
+    history_items = [
+        it for it in existing_feed.get("items", [])
+        if not (exclude_date and it.get("discoveredDate") == exclude_date)
+    ]
+    old_today_items = [
+        it for it in existing_feed.get("items", [])
+        if exclude_date and it.get("discoveredDate") == exclude_date
+    ]
+    if args.replace_today:
+        print(
+            f"[REPLACE-TODAY] Will cleanly replace {len(old_today_items)} existing works from {today_str} "
+            f"(keeping {len(history_items)} historical works untouched).",
+            flush=True,
+        )
+
+    seen_urls, seen_titles = existing_urls_and_titles(exclude_date=exclude_date)
+    recent_7d_arch, recent_150_tokens = build_recent_diversity_state(history_items)
     _, live_model_ranks = fetch_vibefather_live_models() if ai_quota > 0 else ([], {})
 
     print(
         f"[1/3] Discovering Track A (Dynamic Multi-Model AI target={ai_quota}) & Track B (Design/3D target={design_quota}) "
-        f"[anti-reskin: {len(recent_7d_arch)} recent archetypes, {len(recent_120_tokens)} history fingerprints]...",
+        f"[anti-reskin: {len(recent_7d_arch)} recent archetypes, {len(recent_150_tokens)} history fingerprints]...",
         flush=True,
     )
     ai_raw = discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=live_model_ranks) if ai_quota > 0 else []
@@ -2693,7 +2841,7 @@ def main():
         ai_raw,
         ai_quota,
         recent_7d_arch=recent_7d_arch,
-        recent_120_tokens=recent_120_tokens,
+        recent_150_tokens=recent_150_tokens,
     ) if ai_quota > 0 else []
     design_ranked = select_balanced_design(design_buckets, design_quota) if design_quota > 0 else []
 
@@ -2710,19 +2858,31 @@ def main():
         return
 
     feed = load_feed()
+    base_items = [
+        it for it in feed.get("items", [])
+        if not (args.replace_today and it.get("discoveredDate") == today_str)
+    ]
+    old_today_srcs = {
+        (r.get("src") or "").lstrip("./")
+        for it in feed.get("items", [])
+        if args.replace_today and it.get("discoveredDate") == today_str
+        for r in it.get("refs", [])
+        if (r.get("src") or "").lstrip("./").startswith("assets/refs/daily-")
+    }
     existing_nums = [
         int(m.group(1))
-        for it in feed.get("items", [])
+        for it in base_items
         for m in [re.match(r"DY-(\d+)", it.get("key", ""))]
         if m
     ]
     next_num = max(existing_nums, default=0) + 1
     date_tag = today_compact()
-    date_str = today_dash()
+    date_str = today_str
     now_ms = int(time.time() * 1000)
 
     today_archs = set()
-    today_tokens = []
+    today_title_tokens = []
+    today_concept_tokens = []
 
     def ingest_track(pool, quota, label, enforce_distinct_cats=False):
         added = []
@@ -2742,9 +2902,18 @@ def main():
                 cand_arch = cand.get("archetype") or classify_archetype(
                     cand.get("title", ""), cand.get("description", ""), cand.get("typeTags") or cand.get("tags") or [], cand.get("category", "")
                 )
-                cand_toks = cand.get("conceptTokens") or concept_tokens(cand.get("title", ""), cand.get("description", ""))
+                cand_t_toks = cand.get("titleTokens") or title_tokens(cand.get("title", ""))
+                cand_c_toks = cand.get("conceptTokens") or concept_tokens(cand.get("title", ""), cand.get("description", ""))
                 dup_reason = is_reskin_duplicate(
-                    cand_arch, cand_toks, recent_7d_arch, recent_120_tokens, today_archs, today_tokens, strict=(pass_num == 1)
+                    cand_arch,
+                    cand_t_toks,
+                    cand_c_toks,
+                    recent_7d_arch,
+                    recent_150_tokens,
+                    today_archs,
+                    today_title_tokens,
+                    today_concept_tokens,
+                    strict=(pass_num == 1),
                 )
                 if dup_reason:
                     print(f"  [ANTI-RESKIN/{label}] Skip '{cand.get('title', '')[:45]}': {dup_reason}", flush=True)
@@ -2778,7 +2947,8 @@ def main():
                 if not cand_arch.startswith("unique:"):
                     today_archs.add(cand_arch)
                     recent_7d_arch[cand_arch] = recent_7d_arch.get(cand_arch, 0) + 1
-                today_tokens.append(cand_toks)
+                today_title_tokens.append(cand_t_toks)
+                today_concept_tokens.append(cand_c_toks)
                 print(
                     f"  [OK/{label}] {key} [{item['category']}/{item.get('modelName', 'design')}] "
                     f"arch={cand_arch} {item['title']} ({detail}, 1 anim + 5 refs)",
@@ -2800,6 +2970,25 @@ def main():
         print("[WARN] Zero new items could be ingested this run; daily-feed.json left unchanged.")
         return
 
+    if args.replace_today and old_today_srcs:
+        new_today_srcs = {
+            (r.get("src") or "").lstrip("./")
+            for it in ingested
+            for r in it.get("refs", [])
+            if r.get("src")
+        }
+        removed_old = 0
+        for src in old_today_srcs - new_today_srcs:
+            fp = ROOT / src
+            if fp.exists():
+                fp.unlink()
+                removed_old += 1
+            thumb_fp = REFS_DIR / "thumbs" / f"{Path(src).stem}.webp"
+            if thumb_fp.exists():
+                thumb_fp.unlink()
+        if removed_old:
+            print(f"[REPLACE-TODAY] Cleaned up {removed_old} superseded asset files from {today_str}.", flush=True)
+
     feed["schemaVersion"] = 3
     feed["schedule"] = "GitHub Actions Daily 00:17 CST (+ 03:37 / 06:23 / 10:41 backup)"
     feed["dailyQuota"] = total_target
@@ -2807,7 +2996,7 @@ def main():
     feed["designQuota"] = design_quota
     feed["imagesPerWork"] = 6
     feed["maxImagesPerWork"] = 6
-    feed["items"] = ingested + feed.get("items", [])
+    feed["items"] = ingested + base_items
     prune_old_daily_items(feed, args.max_items)
     feed["lastUpdatedAt"] = now_iso()
     total_imgs = sum(len(i["refs"]) for i in ingested)
