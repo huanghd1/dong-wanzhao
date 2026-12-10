@@ -2879,6 +2879,7 @@ def main():
     date_tag = today_compact()
     date_str = today_str
     now_ms = int(time.time() * 1000)
+    rev_suffix = f"-r{datetime.datetime.now(TZ_CN).strftime('%H%M')}" if args.replace_today else ""
 
     today_archs = set()
     today_title_tokens = []
@@ -2921,7 +2922,7 @@ def main():
                 cur_num = next_num + len(added)
                 key = f"DY-{cur_num}"
                 item_id = f"dy-{date_tag}-{cur_num}"
-                prefix = f"daily-{date_tag}-{cur_num}"
+                prefix = f"daily-{date_tag}-{cur_num}{rev_suffix}"
                 try:
                     if cand.get("track") == "design":
                         refs = save_design_6_refs(prefix, cand)

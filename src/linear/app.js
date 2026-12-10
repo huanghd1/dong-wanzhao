@@ -366,20 +366,24 @@ async function syncDailyFeed(manual = false) {
         existingById.set(raw.id, itemData);
         added++;
       } else {
-        // Keep user status/priority/starred edits, refresh content, DNA, prompts & routing metadata cleanly
-        for (const field of ["title", "domain", "essence", "sourceUrl", "demoUrl", "originalPrompt", "category", "modelFamily", "modelName", "discoveredDate", "subKind", "notesLabel", "archetype"]) {
+        // Keep user status/priority/starred edits, refresh content, DNA, prompts, updatedAt & routing metadata cleanly
+        for (const field of ["title", "domain", "essence", "sourceUrl", "demoUrl", "originalPrompt", "category", "modelFamily", "modelName", "discoveredDate", "subKind", "notesLabel", "archetype", "updatedAt"]) {
           if (raw[field] !== undefined && prev[field] !== raw[field]) {
             prev[field] = raw[field];
             metaUpdated++;
           }
         }
-        for (const arrField of ["labels", "dna", "notes"]) {
+        for (const arrField of ["labels", "dna", "notes", "routedViews"]) {
           if (Array.isArray(raw[arrField]) && JSON.stringify(prev[arrField] || []) !== JSON.stringify(raw[arrField])) {
             prev[arrField] = raw[arrField];
             metaUpdated++;
           }
         }
       }
+    }
+
+    if (added > 0 || metaUpdated > 0 || removedStale > 0) {
+      prefetchedUrls.clear();
     }
 
     try {
@@ -694,12 +698,23 @@ function isAnimatedRef(src) {
   return /\.(?:webp|gif)(?:\?|$)/i.test(src || "");
 }
 
-function thumbSrcFor(src) {
-  if (!src || !/^\.?\/?assets\/refs\/[^/]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(src)) return src;
-  const clean = src.replace(/^\.\//, "");
+function versionedSrc(src, item) {
+  if (!src) return src;
+  const v = item?.updatedAt;
+  if (!v || /[?&]v=/.test(src)) return src;
+  return `${src}${src.includes("?") ? "&" : "?"}v=${v}`;
+}
+
+function thumbSrcFor(src, item = null) {
+  if (!src) return src;
+  const baseSrc = src.split("?")[0];
+  if (!/^\.?\/?assets\/refs\/[^/]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(baseSrc)) {
+    return versionedSrc(src, item);
+  }
+  const clean = baseSrc.replace(/^\.\//, "");
   const name = clean.slice("assets/refs/".length);
   const stem = name.replace(/\.[^.]+$/, "");
-  return `./assets/refs/thumbs/${stem}.webp`;
+  return versionedSrc(`./assets/refs/thumbs/${stem}.webp`, item);
 }
 
 function prefetchImage(url, lowPriority = true) {
@@ -713,9 +728,10 @@ function prefetchImage(url, lowPriority = true) {
 }
 
 function prefetchItemThumbs(itemId) {
+  const it = getItem(itemId);
   const refs = (refsMap[itemId] || []).slice(0, 6);
   for (const r of refs) {
-    prefetchImage(thumbSrcFor(r.src), true);
+    prefetchImage(thumbSrcFor(r.src, it), true);
   }
 }
 
@@ -832,11 +848,12 @@ function renderInspector() {
                 ${itemRefs
                   .slice(0, 6)
                   .map((ref, idx) => {
-                    const thumb = thumbSrcFor(ref.src);
+                    const fullSrc = versionedSrc(ref.src, it);
+                    const thumb = thumbSrcFor(ref.src, it);
                     const anim = isAnimatedRef(ref.src);
                     const prio = idx === 0 ? ' fetchpriority="high"' : "";
-                    const animAttr = anim && thumb !== ref.src ? ` data-anim-src="${esc(ref.src)}"` : "";
-                    const pendingAttr = anim && thumb !== ref.src ? ' data-anim-pending="true"' : "";
+                    const animAttr = anim && thumb !== fullSrc ? ` data-anim-src="${esc(fullSrc)}"` : "";
+                    const pendingAttr = anim && thumb !== fullSrc ? ' data-anim-pending="true"' : "";
                     return `
                   <button
                     type="button"
@@ -845,7 +862,7 @@ function renderInspector() {
                     aria-label="放大查看参考图 ${idx + 1}：${esc(ref.title)}"
                   >
                     <span class="ref-thumb-frame is-loading"${pendingAttr}>
-                      <img src="${esc(thumb)}" data-full-src="${esc(ref.src)}"${animAttr} alt="${esc(ref.title)}" width="360" height="225" decoding="async"${prio}>
+                      <img src="${esc(thumb)}" data-full-src="${esc(fullSrc)}"${animAttr} alt="${esc(ref.title)}" width="360" height="225" decoding="async"${prio}>
                       <span class="ref-thumb-badge" aria-hidden="true">${esc(ref.tag)}</span>
                     </span>
                     <span class="ref-thumb-label">${esc(ref.title)}</span>
@@ -1344,12 +1361,13 @@ function renderLightbox() {
   $("lightbox-title").textContent = `${it ? it.key + " · " : ""}${ref.title}`;
 
   const stage = $("lightbox-stage");
-  const thumb = thumbSrcFor(ref.src);
-  const usePreview = thumb && thumb !== ref.src;
+  const fullSrc = versionedSrc(ref.src, it);
+  const thumb = thumbSrcFor(ref.src, it);
+  const usePreview = thumb && thumb !== fullSrc;
   stage.innerHTML = `
     <div class="lightbox-frame is-loading">
       ${usePreview ? `<img class="lightbox-preview" src="${esc(thumb)}" alt="" aria-hidden="true" decoding="async">` : ""}
-      <img class="lightbox-hd" src="${esc(ref.src)}" alt="${esc(ref.title)}" fetchpriority="high" decoding="async">
+      <img class="lightbox-hd" src="${esc(fullSrc)}" alt="${esc(ref.title)}" fetchpriority="high" decoding="async">
     </div>`;
 
   const frameEl = stage.querySelector(".lightbox-frame");
@@ -1379,7 +1397,8 @@ function renderLightbox() {
       strip.hidden = false;
       strip.innerHTML = refs
         .map((r, i) => {
-          const st = thumbSrcFor(r.src);
+          const rFull = versionedSrc(r.src, it);
+          const st = thumbSrcFor(r.src, it);
           return `
           <button
             type="button"
@@ -1388,7 +1407,7 @@ function renderLightbox() {
             aria-current="${i === lightboxState.index ? "true" : "false"}"
             aria-label="切换到第 ${i + 1} 张：${esc(r.title)}"
           >
-            <img src="${esc(st)}" data-full-src="${esc(r.src)}" alt="" width="96" height="60" fetchpriority="low" decoding="async">
+            <img src="${esc(st)}" data-full-src="${esc(rFull)}" alt="" width="96" height="60" fetchpriority="low" decoding="async">
           </button>`;
         })
         .join("");
@@ -1414,8 +1433,8 @@ function renderLightbox() {
   if (refs.length > 1) {
     const nextRef = refs[(lightboxState.index + 1) % refs.length];
     const prevRef = refs[(lightboxState.index - 1 + refs.length) % refs.length];
-    if (nextRef?.src) prefetchImage(nextRef.src, true);
-    if (prevRef?.src && prevRef.src !== nextRef?.src) prefetchImage(prevRef.src, true);
+    if (nextRef?.src) prefetchImage(versionedSrc(nextRef.src, it), true);
+    if (prevRef?.src && prevRef.src !== nextRef?.src) prefetchImage(versionedSrc(prevRef.src, it), true);
   }
 }
 

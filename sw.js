@@ -1,6 +1,6 @@
 // Service Worker for 东东设计万物 — eliminates repeat GitHub Pages 10-min cache-expiry stalls
-const SHELL_CACHE = "ddv-shell-v20";
-const IMG_CACHE = "ddv-img-v1";
+const SHELL_CACHE = "ddv-shell-v21";
+const IMG_CACHE = "ddv-img-v2";
 const DATA_CACHE = "ddv-data-v2";
 const MAX_IMG_ENTRIES = 500;
 
