@@ -5,8 +5,8 @@
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-12-10T14:19:31+08:00",
-  "lastRunSummary": "2026-12-10 自动新增 15 部（顶尖 AI 13 部：含游戏 7 部 / Claude 8 部 · Claude Opus 5.5 / MiniMax M4 / Gemini 4 Argon / Claude Fable 5.2，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
+  "lastUpdatedAt": "2026-12-10T22:27:09+08:00",
+  "lastRunSummary": "2026-12-10 自动新增 15 部（顶尖 AI 13 部：含游戏 6 部 / Claude 7 部 · MiniMax M4 / Claude Fable 5.2 / Gemini 4 Argon / Grok 4.7，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -25,7 +25,7 @@
         "awards"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "Niche and Notable: Colossal’s Must-Read Books of 2026",
+      "title": "Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg",
       "domain": "每日精选 / 美术 · Colossal Fine Art",
       "status": "backlog",
       "priority": 1,
@@ -35,15 +35,15 @@
         "Colossal",
         "单品精品"
       ],
-      "essence": "Nine titles that have captured and sustained our attention this year. They're new, notable, and undeniably niche. Do stories and artists like this matter to you? Become a Colossal Member today and sup",
+      "essence": "The artist brings a hidden history to light in the courtyard of a 17th-century Luxembourg abbey. Do stories and artists like this matter to you? Become a Colossal Member today and support independent ",
       "dna": [
         [
           "实测视觉色板",
-          "中性光影层次 · 主底 #41311B / 高光/文字 #E7E2B8 / 核心强调 #A5642B / 辅色 #BDB299 / 辅色 #646041"
+          "中性光影层次 · 主底 #9C999A / 深墨 #363443 / 辅色 #7B6561 / 辅色 #C3BEBA / 辅色 #D5CDC9"
         ],
         [
           "艺术构成与空间张力",
-          "手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
+          "建筑材质诚实表达、自然采光路径与体量比例秩序"
         ],
         [
           "表面肌理与光影氛围",
@@ -60,324 +60,140 @@
         "整组画面保持统一的色温基调与展陈秩序，不为追求热闹叠加破坏氛围的多余界面装饰"
       ],
       "notesLabel": "设计精髓 & 避坑",
-      "originalPrompt": "请以「Niche and Notable: Colossal’s Must-Read Books of 2026」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的美术作品（或对应 3D/网页展板）。\n\n【核心参考】Nine titles that have captured and sustained our attention this year. They're new, notable, and undeniably niche. Do stories and artists like this matter to you? Become a Colossal Member today and sup\n【实测色板】中性光影层次 · 主底 #41311B / 高光/文字 #E7E2B8 / 核心强调 #A5642B / 辅色 #BDB299 / 辅色 #646041\n【艺术构成与空间张力】手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n【表面肌理与光影氛围】博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一\n【展陈视角编排】主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度\n【参考原站】https://www.thisiscolossal.com/2026/12/colossals-best-books-of-2026/",
-      "sourceUrl": "https://www.thisiscolossal.com/2026/12/colossals-best-books-of-2026/",
-      "updatedAt": 1796883531090,
+      "originalPrompt": "请以「Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的美术作品（或对应 3D/网页展板）。\n\n【核心参考】The artist brings a hidden history to light in the courtyard of a 17th-century Luxembourg abbey. Do stories and artists like this matter to you? Become a Colossal Member today and support independent \n【实测色板】中性光影层次 · 主底 #9C999A / 深墨 #363443 / 辅色 #7B6561 / 辅色 #C3BEBA / 辅色 #D5CDC9\n【艺术构成与空间张力】建筑材质诚实表达、自然采光路径与体量比例秩序\n【表面肌理与光影氛围】博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一\n【展陈视角编排】主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度\n【参考原站】https://www.thisiscolossal.com/2026/12/sangmin-oh-the-river-remembers-the-hands/",
+      "sourceUrl": "https://www.thisiscolossal.com/2026/12/sangmin-oh-the-river-remembers-the-hands/",
+      "updatedAt": 1796912741779,
       "refs": [
         {
-          "title": "Niche and Notable: Colossal’s Must-Read Books of 2026 · 动态全览展映",
+          "title": "Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg · 动态全览展映",
           "tag": "动态展映",
           "src": "./assets/refs/daily-20261210-201-1.webp",
           "caption": "由同一作品 5 张 Colossal Fine Art 高清作品图合成的平滑推镜动态展映。"
         },
         {
-          "title": "Niche and Notable: Colossal’s Must-Read Books of 2026 · 主视觉英雄视角",
+          "title": "Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg · 主视觉英雄视角",
           "tag": "作品图 1",
           "src": "./assets/refs/daily-20261210-201-2.jpg",
           "caption": "Colossal Fine Art 精选主视觉，呈现作品整体体量、比例与光影氛围。"
         },
         {
-          "title": "Niche and Notable: Colossal’s Must-Read Books of 2026 · 核心形态与立面视角",
+          "title": "Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg · 核心形态与立面视角",
           "tag": "作品图 2",
           "src": "./assets/refs/daily-20261210-201-3.jpg",
           "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
         },
         {
-          "title": "Niche and Notable: Colossal’s Must-Read Books of 2026 · 材质纹理与工艺细部",
+          "title": "Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg · 材质纹理与工艺细部",
           "tag": "作品图 3",
           "src": "./assets/refs/daily-20261210-201-4.jpg",
           "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
         },
         {
-          "title": "Niche and Notable: Colossal’s Must-Read Books of 2026 · 空间纵深与环境关系",
+          "title": "Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg · 空间纵深与环境关系",
           "tag": "作品图 4",
           "src": "./assets/refs/daily-20261210-201-5.jpg",
           "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
         },
         {
-          "title": "Niche and Notable: Colossal’s Must-Read Books of 2026 · 多维视角与创作拆解",
+          "title": "Sangmin Oh’s Monumental Textile Installation Highlights Hidden Labor in Luxembourg · 多维视角与创作拆解",
           "tag": "作品图 5",
           "src": "./assets/refs/daily-20261210-201-6.jpg",
-          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
-        }
-      ],
-      "archetype": "unique:art"
-    },
-    {
-      "id": "dy-20261210-202",
-      "key": "DY-202",
-      "type": "daily",
-      "category": "architecture",
-      "routedViews": [
-        "daily",
-        "awards"
-      ],
-      "discoveredDate": "2026-12-10",
-      "title": "Honeycomb House",
-      "domain": "每日精选 / 建筑 · BlenderArtists Hall of Fame",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "建筑",
-        "Blender 殿堂",
-        "309 Likes"
-      ],
-      "essence": "Hi, it’s a while I didn’t post on this forum, thought I could share this one Here is a project I started some times ago and finally decided to work a bit on. I first went for a warm autumnal",
-      "dna": [
-        [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #EFF0FD / 辅色 #43423B / 辅色 #737374 / 辅色 #2D2C22 / 辅色 #61615C"
-        ],
-        [
-          "建筑体量与空间秩序",
-          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（参考：Honeycomb House）"
-        ],
-        [
-          "材质与自然采光",
-          "诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次"
-        ],
-        [
-          "摄影构图与机位",
-          "建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事"
-        ]
-      ],
-      "notes": [
-        "建筑表现严禁过度广角导致立面竖线严重倾斜，需保持建筑摄影级透视校正与真实尺度参考",
-        "自然光影与室内外材质过渡（木/混凝土/石材/玻璃）必须遵循真实物理反射与漫射逻辑，避免塑料感",
-        "空间叙事需按「环境关系 → 立面体量 → 细部节点 → 室内光影」层层推进，避免孤立贴图堆砌"
-      ],
-      "notesLabel": "设计精髓 & 避坑",
-      "originalPrompt": "请以「Honeycomb House」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的建筑作品（或对应 3D/网页展板）。\n\n【核心参考】Hi, it’s a while I didn’t post on this forum, thought I could share this one Here is a project I started some times ago and finally decided to work a bit on. I first went for a warm autumnal\n【实测色板】中性光影层次 · 主底 #EFF0FD / 辅色 #43423B / 辅色 #737374 / 辅色 #2D2C22 / 辅色 #61615C\n【建筑体量与空间秩序】Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（参考：Honeycomb House）\n【材质与自然采光】诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次\n【摄影构图与机位】建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事\n【参考原站】https://blenderartists.org/t/honeycomb-house/1128002",
-      "sourceUrl": "https://blenderartists.org/t/honeycomb-house/1128002",
-      "updatedAt": 1796883530090,
-      "refs": [
-        {
-          "title": "Honeycomb House · 动态全览展映",
-          "tag": "动态展映",
-          "src": "./assets/refs/daily-20261210-202-1.webp",
-          "caption": "由同一作品 5 张 BlenderArtists Hall of Fame 高清作品图合成的平滑推镜动态展映。"
-        },
-        {
-          "title": "Honeycomb House · 主视觉英雄视角",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-202-2.jpg",
-          "caption": "BlenderArtists Hall of Fame 精选主视觉，呈现作品整体体量、比例与光影氛围。"
-        },
-        {
-          "title": "Honeycomb House · 核心形态与立面视角",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-202-3.jpg",
-          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
-        },
-        {
-          "title": "Honeycomb House · 材质纹理与工艺细部",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-202-4.jpg",
-          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
-        },
-        {
-          "title": "Honeycomb House · 空间纵深与环境关系",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-202-5.jpg",
-          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
-        },
-        {
-          "title": "Honeycomb House · 多维视角与创作拆解",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-202-6.jpg",
           "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
         }
       ],
       "archetype": "arch_house"
     },
     {
-      "id": "dy-20261210-203",
-      "key": "DY-203",
+      "id": "dy-20261210-202",
+      "key": "DY-202",
       "type": "daily",
-      "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
+      "category": "industrial",
       "routedViews": [
         "daily",
-        "games",
-        "fable"
+        "awards"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "I'm having so much fun doing game development with opus 5",
-      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.5",
+      "title": "Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years",
+      "domain": "每日精选 / 工业设计 · Dezeen Design",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
-        "游戏",
-        "Claude Opus 5.5",
-        "Skillry-Claude Opus 5.5"
+        "工业设计",
+        "Dezeen",
+        "单品精品"
       ],
-      "essence": "I'm having so much fun doing game development with opus 5.5. This little bit with trains and barriers is awesome.",
+      "essence": "Responsible for three Olivier Award-winning theatre productions, a couple of Olympic ceremonies and two Beyoncé tours, Es Devlin is probably the world's most important set designer. In this interview,",
       "dna": [
         [
           "实测视觉色板",
-          "暗场高对比 · 主底 #400405 / 高光/文字 #C6663E / 核心强调 #8D020A / 辅色 #020101 / 辅色 #22181B"
+          "中性光影层次 · 主底 #D2C8C4 / 深墨 #0B040E / 核心强调 #D20934 / 辅色 #F2F0EE / 辅色 #283F3C"
         ],
         [
-          "原版 Prompt 精要",
-          "I'm having so much fun doing game development with opus 5.5. This little bit with trains and barriers is awesome."
+          "工业造型与硬表面结构",
+          "遵循真实工业 CAD 比例、精密分缝线与 1–2mm 锐利结构倒角，杜绝圆润低模感"
         ],
         [
-          "渲染与交互架构",
-          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+          "PBR 材质与影棚布光",
+          "区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光"
         ],
         [
-          "画面与节奏规范",
-          "原生 1106×720（横屏影院 16:9 · 演示节奏 49s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "展板四机位规范",
+          "70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底"
         ]
       ],
       "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+        "工业/商品 3D 展板必须使用 70–100mm 等效长焦零畸变机位，严禁广角拍出变形廉价感",
+        "硬表面金属/车漆/塑胶禁止平铺环境光导致发灰，需用窄条高对比影棚反光板拉出锋利高光渐变与倒角高光",
+        "主体底部必须保留细腻接触阴影（Contact Shadow），接缝、铭牌、按键与内部光学结构需建出真实几何细节"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Opus 5.5 · @maxthelion）】\nI'm having so much fun doing game development with opus 5.5. This little bit with trains and barriers is awesome.\n\n【复刻实现蓝图 · I'm having so much fun doing game development with opus 5】\n请使用代码端到端复刻「I'm having so much fun doing game development with opus 5」的核心视觉与交互体验。\n- 实测色板规范：暗场高对比 · 主底 #400405 / 高光/文字 #C6663E / 核心强调 #8D020A / 辅色 #020101 / 辅色 #22181B\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1106×720（横屏影院 16:9 · 演示节奏 49s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/maxthelion-649723",
-      "updatedAt": 1796883531090,
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "请以「Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的工业设计作品（或对应 3D/网页展板）。\n\n【核心参考】Responsible for three Olivier Award-winning theatre productions, a couple of Olympic ceremonies and two Beyoncé tours, Es Devlin is probably the world's most important set designer. In this interview,\n【实测色板】中性光影层次 · 主底 #D2C8C4 / 深墨 #0B040E / 核心强调 #D20934 / 辅色 #F2F0EE / 辅色 #283F3C\n【工业造型与硬表面结构】遵循真实工业 CAD 比例、精密分缝线与 1–2mm 锐利结构倒角，杜绝圆润低模感\n【PBR 材质与影棚布光】区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光\n【展板四机位规范】70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底\n【参考原站】https://www.dezeen.com/2026/12/09/libby-njoya-interview-20x20-es-devlin/",
+      "sourceUrl": "https://www.dezeen.com/2026/12/09/libby-njoya-interview-20x20-es-devlin/",
+      "updatedAt": 1796912740779,
       "refs": [
         {
-          "title": "I'm having so much fun doing game development with opus 5 · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-203-1.webp",
-          "caption": "同作品实机动态演示（原生 640×418 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+          "title": "Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261210-202-1.webp",
+          "caption": "由同一作品 5 张 Dezeen Design 高清作品图合成的平滑推镜动态展映。"
         },
         {
-          "title": "I'm having so much fun doing game development with opus 5 · 首屏与主视觉",
+          "title": "Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years · 主视觉英雄视角",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-203-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+          "src": "./assets/refs/daily-20261210-202-2.jpg",
+          "caption": "Dezeen Design 精选主视觉，呈现作品整体体量、比例与光影氛围。"
         },
         {
-          "title": "I'm having so much fun doing game development with opus 5 · 核心场景与版式",
+          "title": "Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years · 核心形态与立面视角",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-203-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+          "src": "./assets/refs/daily-20261210-202-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
         },
         {
-          "title": "I'm having so much fun doing game development with opus 5 · 实机交互与玩法",
+          "title": "Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years · 材质纹理与工艺细部",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-203-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+          "src": "./assets/refs/daily-20261210-202-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
         },
         {
-          "title": "I'm having so much fun doing game development with opus 5 · 光影动效与高潮",
+          "title": "Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years · 空间纵深与环境关系",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-203-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+          "src": "./assets/refs/daily-20261210-202-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
         },
         {
-          "title": "I'm having so much fun doing game development with opus 5 · 完整闭环与细节",
+          "title": "Who is Ibby Njoya? Introducing Es Devlin’s pick for the most influential designer of the next 20 years · 多维视角与创作拆解",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-203-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+          "src": "./assets/refs/daily-20261210-202-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
         }
       ],
-      "canonicalId": "skillry:maxthelion-649723",
-      "archetype": "unique:game"
+      "archetype": "unique:industrial"
     },
     {
-      "id": "dy-20261210-204",
-      "key": "DY-204",
-      "type": "daily",
-      "category": "web",
-      "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-10",
-      "title": "15-second showreel about my website",
-      "domain": "每日精选 / 网页 · Skillry-Claude Opus 5.5",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "网页",
-        "Claude Opus 5.5",
-        "Skillry-Claude Opus 5.5"
-      ],
-      "essence": "make a 15-second showreel about my website. Go all out.",
-      "dna": [
-        [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #0D161D / 高光/文字 #D8C4C4 / 核心强调 #96613C / 辅色 #34557D / 辅色 #9A958D"
-        ],
-        [
-          "原版 Prompt 精要",
-          "make a 15-second showreel about my website. Go all out."
-        ],
-        [
-          "渲染与交互架构",
-          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1280×720（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
-        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
-        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Opus 5.5 · @andginja）】\nmake a 15-second showreel about my website. Go all out.\n\n【复刻实现蓝图 · 15-second showreel about my website】\n请使用代码端到端复刻「15-second showreel about my website」的核心视觉与交互体验。\n- 实测色板规范：中性光影层次 · 主底 #0D161D / 高光/文字 #D8C4C4 / 核心强调 #96613C / 辅色 #34557D / 辅色 #9A958D\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1280×720（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/andginja-618685",
-      "updatedAt": 1796883530090,
-      "refs": [
-        {
-          "title": "15-second showreel about my website · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-204-1.webp",
-          "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "15-second showreel about my website · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-204-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "15-second showreel about my website · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-204-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "15-second showreel about my website · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-204-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "15-second showreel about my website · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-204-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "15-second showreel about my website · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-204-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "skillry:andginja-618685",
-      "archetype": "unique:web"
-    },
-    {
-      "id": "dy-20261210-205",
-      "key": "DY-205",
+      "id": "dy-20261210-203",
+      "key": "DY-203",
       "type": "daily",
       "category": "game",
       "modelFamily": "other",
@@ -388,7 +204,7 @@
         "othermodel"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "Indie Game Launch Page",
+      "title": "Neon Hovercar City Runner",
       "domain": "每日精选 / 游戏 · VibeFather",
       "status": "backlog",
       "priority": 1,
@@ -398,23 +214,23 @@
         "MiniMax M4",
         "VibeFather"
       ],
-      "essence": "A painterly indie game launch page with parallax scenes, a world map teaser and a wishlist close.",
+      "essence": "Pilot a hovercar up a wet neon canyon, thread surge arches, and reach the berth.",
       "dna": [
         [
           "核心色板",
-          "dusk #141019 / dusk_raised #1E1822 / ash_line #3A2F33 / ember #E86A33 / ember_deep #B34A22 / parchment #F2E6D4"
+          "canyon_night #07060C / asphalt #121018 / shoulder #0C0B10 / tower_body #14121C / fog_violet #1C1428 / amber #F0A202"
         ],
         [
           "字体体系",
-          "Cinzel（600/700） · Alegreya（400/500）"
+          "Rajdhani（500/600/700） · Outfit Variable（400/500/600）"
         ],
         [
           "核心结构与交互",
-          "A single-page launch site for an invented indie game: a full-bleed hand-painted key-art hero with the title set into the painting, three parallax feature beats, an honest trai"
+          "Build [BRAND], a single-page night-canyon arcade game in the invented city [CITY]. The player pilots [VEHICLE], a code-built wedge hovercar locked to one hover height, up a we"
         ],
         [
           "动效与质感护栏",
-          "Hero: the key art settles from scale 1.04→1 over 4s on load, then parallaxes at 0.1 of scroll; the masthead fades up 500ms after; ；Beat scenes: each painting drifts ±2.5% towa"
+          "Simulate at a fixed 1/60 second step, accumulate time, and run at most three steps per frame. Cap the incoming delta at 0.05 secon；The hovercar glides at 26 m/s, rises toward "
         ]
       ],
       "notes": [
@@ -423,82 +239,174 @@
         "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
       "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "# Indie Game Launch Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA single-page launch site for an invented indie game: a full-bleed hand-painted key-art hero with the title set into the painting, three parallax feature beats, an honest trailer placeholder, a painted world-map teaser with glowing location chips, a season-only release window with drawn generic store buttons, and a client-side wishlist/newsletter close.\n\n- Audience: Indie game studios and solo developers launching one atmospheric game, and the agencies building their reveal pages.\n- Goal: Sell the mood in one painting, prove the concept in three beats, ground it in a world, and close on a wishlist — while staying honest that this demo sends nothing and ships no video.\n- Tone: Hushed and literary, like a note pinned inside a lantern: short evocative lines, warm and slightly solemn; the trailer and store rows speak plainly about being placeholders.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/indie-game-launch-page",
-      "updatedAt": 1796883529090,
+      "originalPrompt": "# Neon Hovercar City Runner\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], a single-page night-canyon arcade game in the invented city [CITY]. The player pilots [VEHICLE], a code-built wedge hovercar locked to one hover height, up a wet reflective lane. Pocket [CARGO], pass surge arches, dodge drones, and reach the [DESTINATION] before the frame meter hits zero. [DISPATCHER] is the dispatcher named on the start card. The first screen is the live canyon with the hovercar already in it.\n\n- Audience: Indie hackers and developers who want a finished static Three.js game, with keyboard and touch controls, a readable corner HUD, and words that can change without redrawing the course.\n- Goal: Ship one replayable run of about a minute: launch from the canyon, bend the lane, push pace, spend surge, pocket cargo, survive drones and wall scrapes, then land on a results card for a reached berth or an empty frame. The course, meshes, palette, and hit numbers stay fixed when the variables change.\n- Tone: Night-shift, concrete, and dry. Short US English. The failure is a machine losing its frame, not an injury. No gore, no real brands, and no slogans taken from other games.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/neon-hovercar-city-runner",
+      "updatedAt": 1796912741779,
       "refs": [
         {
-          "title": "Indie Game Launch Page · 动态实机录屏",
+          "title": "Neon Hovercar City Runner · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-205-1.webp",
+          "src": "./assets/refs/daily-20261210-203-1.webp",
           "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Indie Game Launch Page · 首屏与主视觉",
+          "title": "Neon Hovercar City Runner · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-205-2.jpg",
+          "src": "./assets/refs/daily-20261210-203-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Indie Game Launch Page · 核心场景与版式",
+          "title": "Neon Hovercar City Runner · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-205-3.jpg",
+          "src": "./assets/refs/daily-20261210-203-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Indie Game Launch Page · 实机交互与玩法",
+          "title": "Neon Hovercar City Runner · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-205-4.jpg",
+          "src": "./assets/refs/daily-20261210-203-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Indie Game Launch Page · 光影动效与高潮",
+          "title": "Neon Hovercar City Runner · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-205-5.jpg",
+          "src": "./assets/refs/daily-20261210-203-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Indie Game Launch Page · 完整闭环与细节",
+          "title": "Neon Hovercar City Runner · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-205-6.jpg",
+          "src": "./assets/refs/daily-20261210-203-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:indie-game-launch-page",
-      "archetype": "globe_map"
+      "canonicalId": "vf:neon-hovercar-city-runner",
+      "archetype": "racing_driving"
     },
     {
-      "id": "dy-20261210-206",
-      "key": "DY-206",
+      "id": "dy-20261210-204",
+      "key": "DY-204",
       "type": "daily",
-      "category": "game",
+      "category": "app",
       "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
+      "modelName": "Claude Fable 5.2",
       "routedViews": [
         "daily",
-        "games",
+        "products",
         "fable"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "Vibe coding a cozy metal detector game a few prompts in with opus 5",
-      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.5",
+      "title": "3D Topographic Route Planner",
+      "domain": "每日精选 / App · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Fable 5.2",
+        "VibeFather"
+      ],
+      "essence": "Sunlit 3D displaced elevation terrain and trail planner with contour shaders, live elevation profile, sun shadows and PNG export.",
+      "dna": [
+        [
+          "核心色板",
+          "expedition_paper #F4F1E8 / map_card_white #FFFFFF / alpine_pine_ink #132A22 / survey_vermilion #E84A27 / glacial_sky #2563EB / topo_ochre #C89B3C"
+        ],
+        [
+          "字体体系",
+          "Space Grotesk（500/600/700） · Inter（400/500/600） · JetBrains Mono（400/500）"
+        ],
+        [
+          "核心结构与交互",
+          "A precision Swiss-cartography Three.js 3D topographic terrain and route planning workspace for [BRAND], pre-loaded with [ROUTE_NAME] across [REGION_TITLE] starting at [BASE_EL"
+        ],
+        [
+          "动效与质感护栏",
+          "Smooth camera orbit damping and gentle animated morph transition when switching between the 4 procedural mountain massifs.；Instant 1:1 synchronized 3D trail-beacon gliding alo"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# 3D Topographic Route Planner\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA precision Swiss-cartography Three.js 3D topographic terrain and route planning workspace for [BRAND], pre-loaded with [ROUTE_NAME] across [REGION_TITLE] starting at [BASE_ELEVATION_M]. Set in crisp sunlit expedition paper paired with alpine pine, survey vermilion, and glacial blue accents, users orbit a procedural 3D displaced elevation massif rendered with dynamic contour lines, optional slope-steepness overlay, and real-time directional sun-angle shadows (Dawn → Alpine Noon → Golden Hour → Night Contour). Users can switch among 4 procedural mountain massifs, click the 3D terrain to append/undo waypoints draped cleanly onto the mesh, scrub the bottom SVG elevation profile to glide a live 3D beacon along the trail, view live distance/ascent/descent/steepest-grade/estimated-time telemetry, and export a high-DPI 3D route card PNG or valid GPX file offline.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/3d-topographic-route-planner",
+      "updatedAt": 1796912740779,
+      "refs": [
+        {
+          "title": "3D Topographic Route Planner · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261210-204-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "3D Topographic Route Planner · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261210-204-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "3D Topographic Route Planner · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261210-204-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "3D Topographic Route Planner · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261210-204-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "3D Topographic Route Planner · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261210-204-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "3D Topographic Route Planner · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261210-204-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:3d-topographic-route-planner",
+      "archetype": "globe_map"
+    },
+    {
+      "id": "dy-20261210-205",
+      "key": "DY-205",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini 4 Argon",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-10",
+      "title": "Terraria-inspired Flutter game",
+      "domain": "每日精选 / 游戏 · Skillry-Gemini 4 Argon",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
         "游戏",
-        "Claude Opus 5.5",
-        "Skillry-Claude Opus 5.5"
+        "Gemini 4 Argon",
+        "Skillry-Gemini 4 Argon"
       ],
-      "essence": "vibe coding a cozy metal detector game a few prompts in with opus 5.5 loving the sunset 😌",
+      "essence": "Terraria 风格 Flutter 游戏。 作者 @jaichangpark 实录：Single prompt. Gemini 4 Argon. @FlutterDev , @antigravity #FlutterDev #Flutter #Gemini4 #Gemini #FlutterScene",
       "dna": [
         [
           "实测视觉色板",
-          "中性光影层次 · 主底 #6A3632 / 核心强调 #885442 / 辅色 #DEBEB8 / 辅色 #F4E8E0 / 辅色 #A17469"
+          "中性光影层次 · 主底 #3E68B6 / 高光/文字 #657EAE / 核心强调 #31529F / 辅色 #2C2128 / 辅色 #674F5B"
         ],
         [
           "原版 Prompt 精要",
-          "vibe coding a cozy metal detector game a few prompts in with opus 5.5 loving the sunset 😌"
+          "Build a 3D version of Terraria as a Flutter app using flutter_scene package"
         ],
         [
           "渲染与交互架构",
@@ -506,7 +414,7 @@
         ],
         [
           "画面与节奏规范",
-          "原生 1280×710（横屏影院 16:9 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "原生 920×720（方画幅/紧凑视口 · 演示节奏 52s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
         ]
       ],
       "notes": [
@@ -515,182 +423,90 @@
         "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Opus 5.5 · @zacxbt）】\nvibe coding a cozy metal detector game\n\na few prompts in with opus 5.5\n\nloving the sunset 😌\n\n【复刻实现蓝图 · Vibe coding a cozy metal detector game a few prompts in with opus 5】\n请使用代码端到端复刻「Vibe coding a cozy metal detector game a few prompts in with opus 5」的核心视觉与交互体验。\n- 实测色板规范：中性光影层次 · 主底 #6A3632 / 核心强调 #885442 / 辅色 #DEBEB8 / 辅色 #F4E8E0 / 辅色 #A17469\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1280×710（横屏影院 16:9 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/zacxbt-234711",
-      "updatedAt": 1796883528090,
+      "originalPrompt": "【原版实测 Prompt（Gemini 4 Argon · @jaichangpark）】\nBuild a 3D version of Terraria as a Flutter app using flutter_scene package\n\n【复刻实现蓝图 · Terraria 风格 Flutter 游戏】\n请使用代码端到端复刻「Terraria-inspired Flutter game」（Terraria 风格 Flutter 游戏）的核心视觉与交互体验。\n- 原作者技术说明（@jaichangpark）：Single prompt. Gemini 4 Argon. @FlutterDev , @antigravity #FlutterDev #Flutter #Gemini4 #Gemini #FlutterScene\n- 实测色板规范：中性光影层次 · 主底 #3E68B6 / 高光/文字 #657EAE / 核心强调 #31529F / 辅色 #2C2128 / 辅色 #674F5B\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 920×720（方画幅/紧凑视口 · 演示节奏 52s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/gemini-4-argon/jaichangpark-860334",
+      "updatedAt": 1796912739779,
       "refs": [
         {
-          "title": "Vibe coding a cozy metal detector game a few prompts in with opus 5 · 动态实机录屏",
+          "title": "Terraria-inspired Flutter game · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-206-1.webp",
-          "caption": "同作品实机动态演示（原生 640×356 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261210-205-1.webp",
+          "caption": "同作品实机动态演示（原生 920×720 · Skillry-Gemini 4 Argon），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Vibe coding a cozy metal detector game a few prompts in with opus 5 · 首屏与主视觉",
+          "title": "Terraria-inspired Flutter game · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-206-2.jpg",
+          "src": "./assets/refs/daily-20261210-205-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Vibe coding a cozy metal detector game a few prompts in with opus 5 · 核心场景与版式",
+          "title": "Terraria-inspired Flutter game · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-206-3.jpg",
+          "src": "./assets/refs/daily-20261210-205-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Vibe coding a cozy metal detector game a few prompts in with opus 5 · 实机交互与玩法",
+          "title": "Terraria-inspired Flutter game · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-206-4.jpg",
+          "src": "./assets/refs/daily-20261210-205-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Vibe coding a cozy metal detector game a few prompts in with opus 5 · 光影动效与高潮",
+          "title": "Terraria-inspired Flutter game · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-206-5.jpg",
+          "src": "./assets/refs/daily-20261210-205-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Vibe coding a cozy metal detector game a few prompts in with opus 5 · 完整闭环与细节",
+          "title": "Terraria-inspired Flutter game · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-206-6.jpg",
+          "src": "./assets/refs/daily-20261210-205-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:zacxbt-234711",
+      "canonicalId": "skillry:jaichangpark-860334",
       "archetype": "unique:game"
     },
     {
-      "id": "dy-20261210-207",
-      "key": "DY-207",
-      "type": "daily",
-      "category": "web",
-      "modelFamily": "other",
-      "modelName": "Gemini 4 Argon",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-10",
-      "title": "Personal website",
-      "domain": "每日精选 / 网页 · Skillry-Gemini 4 Argon",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "网页",
-        "Gemini 4 Argon",
-        "Skillry-Gemini 4 Argon"
-      ],
-      "essence": "个人网站。 作者 @fanxing321 实录：在 AI Studio 中使用 Default Mode 基于 Gemini 4 Argon 构建，原始提示词为：Create a clean website about yourself, it should be modern, avoid ai slop and use clean anima",
-      "dna": [
-        [
-          "实测视觉色板",
-          "浅色编辑极简 · 主底 #F6F5F1 / 深墨 #101211 / 辅色 #CDCCC8 / 辅色 #3A332F / 辅色 #8D8B84"
-        ],
-        [
-          "原版 Prompt 精要",
-          "Create a clean website about yourself, it should be modern, avoid ai slop and use clean animation"
-        ],
-        [
-          "渲染与交互架构",
-          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 2506×1680（横屏影院 16:9 · 演示节奏 11s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
-        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
-        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Gemini 4 Argon · @fanxing321）】\nCreate a clean website about yourself, it should be modern, avoid ai slop and use clean animation\n\n【复刻实现蓝图 · 个人网站】\n请使用代码端到端复刻「Personal website」（个人网站）的核心视觉与交互体验。\n- 原作者技术说明（@fanxing321）：在 AI Studio 中使用 Default Mode 基于 Gemini 4 Argon 构建，原始提示词为：Create a clean website about yourself, it should be modern, avoid ai slop and use clean animation 点击：https://ai.studio/apps/f6385d9e-8947-4634-b267-e8102d6f5d01\n- 实测色板规范：浅色编辑极简 · 主底 #F6F5F1 / 深墨 #101211 / 辅色 #CDCCC8 / 辅色 #3A332F / 辅色 #8D8B84\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 2506×1680（横屏影院 16:9 · 演示节奏 11s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/gemini-4-argon/fanxing321-864842",
-      "updatedAt": 1796883527090,
-      "refs": [
-        {
-          "title": "Personal website · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-207-1.webp",
-          "caption": "同作品实机动态演示（原生 2506×1680 · Skillry-Gemini 4 Argon），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Personal website · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-207-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Personal website · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-207-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Personal website · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-207-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Personal website · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-207-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Personal website · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-207-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "skillry:fanxing321-864842",
-      "archetype": "unique:web"
-    },
-    {
-      "id": "dy-20261210-208",
-      "key": "DY-208",
+      "id": "dy-20261210-206",
+      "key": "DY-206",
       "type": "daily",
       "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
+      "modelFamily": "other",
+      "modelName": "Grok 4.7",
       "routedViews": [
         "daily",
         "games",
-        "fable"
+        "othermodel"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "Opus 5.5 is the best at animating concept art for a game im making",
-      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.5",
+      "title": "Space Dogfight Arcade Game",
+      "domain": "每日精选 / 游戏 · VibeFather",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
         "游戏",
-        "Claude Opus 5.5",
-        "Skillry-Claude Opus 5.5"
+        "Grok 4.7",
+        "VibeFather"
       ],
-      "essence": "Opus 5.5 is the best at animating concept art for a game im making",
+      "essence": "Steer a low-poly fighter, lock drones, and last as long as the shield holds.",
       "dna": [
         [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #231A14 / 高光/文字 #796F6A / 辅色 #0D0A0A"
+          "核心色板",
+          "void #07080C / paper #E7ECF2 / dim #9AA3AE / amber #E8A23A / ice #8FCBE3 / bolt #E7F1F8"
         ],
         [
-          "原版 Prompt 精要",
-          "Opus 5.5 is the best at animating concept art for a game im making"
+          "字体体系",
+          "Oxanium（500/600） · Source Sans 3（400/600） · IBM Plex Mono（400）"
         ],
         [
-          "渲染与交互架构",
-          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈；手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
+          "核心结构与交互",
+          "Build [BRAND], a single-page third-person arcade patrol through the bounded asteroid volume [SECTOR]. The default call sign is [CALLSIGN], the only enemies are the [FOE], and "
         ],
         [
-          "画面与节奏规范",
-          "原生 1280×720（横屏影院 16:9 · 演示节奏 24s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Variable dt capped at 0.033 seconds. Render once per frame after at most one simulation step.；Chase camera smoothing is 1 - exp(-5.5 * dt). Snap the camera on the title pose, "
         ]
       ],
       "notes": [
@@ -698,71 +514,71 @@
         "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
         "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Opus 5.5 · @KenjiPhang）】\nOpus 5.5 is the best at animating concept art for a game im making\n\n【复刻实现蓝图 · Opus 5.5 is the best at animating concept art for a game im making】\n请使用代码端到端复刻「Opus 5.5 is the best at animating concept art for a game im making」的核心视觉与交互体验。\n- 实测色板规范：暗场高对比 · 主底 #231A14 / 高光/文字 #796F6A / 辅色 #0D0A0A\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈；手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n- 构图与性能要求：原生 1280×720（横屏影院 16:9 · 演示节奏 24s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/kenjiphang-750512",
-      "updatedAt": 1796883526090,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Space Dogfight Arcade Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], a single-page third-person arcade patrol through the bounded asteroid volume [SECTOR]. The default call sign is [CALLSIGN], the only enemies are the [FOE], and the fighter type is [CRAFT]. The first screen is the lit field with the code-built fighter already in a chase view and a dark glass title card beside it, plus a short control legend. The player steers, fires pale ice bolts, holds a lock to send one homing missile, boosts on a cooldown, and rolls for a brief shield shimmer. Numbered waves add a few drones and a little speed, with a short breather between them. The run ends only when the player shield hits zero, on a retry card that names the wave reached. Default audience line: [AUDIENCE].\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/space-dogfight-arcade-game",
+      "updatedAt": 1796912738779,
       "refs": [
         {
-          "title": "Opus 5.5 is the best at animating concept art for a game im making · 动态实机录屏",
+          "title": "Space Dogfight Arcade Game · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-208-1.webp",
-          "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261210-206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Opus 5.5 is the best at animating concept art for a game im making · 首屏与主视觉",
+          "title": "Space Dogfight Arcade Game · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-208-2.jpg",
+          "src": "./assets/refs/daily-20261210-206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Opus 5.5 is the best at animating concept art for a game im making · 核心场景与版式",
+          "title": "Space Dogfight Arcade Game · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-208-3.jpg",
+          "src": "./assets/refs/daily-20261210-206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Opus 5.5 is the best at animating concept art for a game im making · 实机交互与玩法",
+          "title": "Space Dogfight Arcade Game · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-208-4.jpg",
+          "src": "./assets/refs/daily-20261210-206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Opus 5.5 is the best at animating concept art for a game im making · 光影动效与高潮",
+          "title": "Space Dogfight Arcade Game · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-208-5.jpg",
+          "src": "./assets/refs/daily-20261210-206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Opus 5.5 is the best at animating concept art for a game im making · 完整闭环与细节",
+          "title": "Space Dogfight Arcade Game · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-208-6.jpg",
+          "src": "./assets/refs/daily-20261210-206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:kenjiphang-750512",
-      "archetype": "unique:game"
+      "canonicalId": "vf:space-dogfight-arcade-game",
+      "archetype": "space_flight"
     },
     {
-      "id": "dy-20261210-209",
-      "key": "DY-209",
+      "id": "dy-20261210-207",
+      "key": "DY-207",
       "type": "daily",
-      "category": "design",
+      "category": "app",
       "modelFamily": "claude",
       "modelName": "Claude Fable 5.2",
       "routedViews": [
         "daily",
-        "aiweb",
+        "products",
         "fable"
       ],
       "discoveredDate": "2026-12-10",
       "title": "WebGL Shader Art Wallpaper Studio",
-      "domain": "每日精选 / 设计 · VibeFather",
+      "domain": "每日精选 / App · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
-        "设计",
+        "App",
         "Claude Fable 5.2",
         "VibeFather"
       ],
@@ -786,95 +602,95 @@
         ]
       ],
       "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
       ],
       "notesLabel": "复刻红线 DON'T",
       "originalPrompt": "# WebGL Shader Art Wallpaper Studio\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA browser-native Three.js custom GLSL fragment shader art and wallpaper generator studio for [BRAND] ([EDITION_TAG], [STUDIO_HANDLE]). Framed in ultra-clean matte obsidian so the glowing procedural shader artwork commands ~70% of the viewport, users switch live among 6 genuine GPU fragment shader engines (Liquid Chrome Ripples, Chromatic Aurora Silk, Glass Caustics, Kinetic Halftone Matrix, Iridescent Soap Film, Voronoi Crystal Prism), ripple the shader field smoothly with cursor movement, dial Turbulence, Chromatic Dispersion, Film Grain, Speed, Zoom Scale, and 6 curated 4-stop color palettes (plus individual hex stop pickers), toggle output aspect-ratio frames (16:9 4K Desktop, 4:5 Editorial Poster, 1:1 Album Cover, 9:16 Mobile), inspect and copy the active GLSL fragment shader code in a slide-out code drawer, and export true offline high-resolution 2x/4K PNG artwork.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
       "sourceUrl": "https://vibefather.ai/templates/webgl-shader-art-wallpaper-studio",
-      "updatedAt": 1796883525090,
+      "updatedAt": 1796912737779,
       "refs": [
         {
           "title": "WebGL Shader Art Wallpaper Studio · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-209-1.webp",
+          "src": "./assets/refs/daily-20261210-207-1.webp",
           "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
           "title": "WebGL Shader Art Wallpaper Studio · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-209-2.jpg",
+          "src": "./assets/refs/daily-20261210-207-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
           "title": "WebGL Shader Art Wallpaper Studio · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-209-3.jpg",
+          "src": "./assets/refs/daily-20261210-207-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
           "title": "WebGL Shader Art Wallpaper Studio · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-209-4.jpg",
+          "src": "./assets/refs/daily-20261210-207-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
           "title": "WebGL Shader Art Wallpaper Studio · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-209-5.jpg",
+          "src": "./assets/refs/daily-20261210-207-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
           "title": "WebGL Shader Art Wallpaper Studio · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-209-6.jpg",
+          "src": "./assets/refs/daily-20261210-207-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
       "canonicalId": "vf:webgl-shader-art-wallpaper-studio",
-      "archetype": "unique:design"
+      "archetype": "shader_wallpaper"
     },
     {
-      "id": "dy-20261210-210",
-      "key": "DY-210",
+      "id": "dy-20261210-208",
+      "key": "DY-208",
       "type": "daily",
       "category": "game",
       "modelFamily": "other",
-      "modelName": "GPT-6.2 Sol",
+      "modelName": "Kimi K3.1",
       "routedViews": [
         "daily",
         "games",
         "othermodel"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "API Webhook Inspector Replay Console",
-      "domain": "每日精选 / 游戏 · VibeFather",
+      "title": "3D Flappy Bird: Three Models",
+      "domain": "每日精选 / 游戏 · Skillry-Kimi K3.1",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
         "游戏",
-        "GPT-6.2 Sol",
-        "VibeFather"
+        "Kimi K3.1",
+        "Skillry-Kimi K3.1"
       ],
-      "essence": "Developer webhook debugging console with live Web Crypto HMAC SHA-256 verification, JSON payload tree, and event replay simulator.",
+      "essence": "3D Flappy Bird：三模型对比。 作者 @bebuu_ai 实录：Gave Opus 5.5, Argon 4, and Kimi K3.1 Pro the exact sameprompt \"build a 3D Flappy Bird game in any theme you like\" This is what all three came up with",
       "dna": [
         [
-          "核心色板",
-          "devtools_void #0B0D12 / console_surface #131720 / panel_hairline #242B3A / electric_mint #10B981 / retry_amber #F59E0B / error_rose #F43F5E"
+          "实测视觉色板",
+          "高明度明快 · 主底 #FFFFFF / 深墨 #090D18 / 核心强调 #56BDB5 / 辅色 #10232F / 辅色 #E6EBF3"
         ],
         [
-          "字体体系",
-          "Space Grotesk（500/600/700） · Inter（400/500/600） · JetBrains Mono（400/500/600）"
+          "原版 Prompt 精要",
+          "build a 3D Flappy Bird game in any theme you like"
         ],
         [
-          "核心结构与交互",
-          "A dark-mode developer webhook debugger and replay workbench named [BRAND] monitoring `[ENDPOINT_URL]` ([ENV_LABEL]). Features a live filterable delivery stream, genuine client"
+          "渲染与交互架构",
+          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
         ],
         [
-          "动效与质感护栏",
-          "Subtle slide-in highlight when firing a new synthetic webhook event or appending a Replay delivery attempt；Instant live badge transition between 'HMAC VERIFIED' (Mint) and 'SI"
+          "画面与节奏规范",
+          "原生 1620×1080（横屏影院 16:9 · 演示节奏 13s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
         ]
       ],
       "notes": [
@@ -882,175 +698,83 @@
         "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
         "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "# API Webhook Inspector Replay Console\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA dark-mode developer webhook debugger and replay workbench named [BRAND] monitoring `[ENDPOINT_URL]` ([ENV_LABEL]). Features a live filterable delivery stream, genuine client-side Web Crypto API HMAC SHA-256 verification against `[HEADER_SIG]` and `[SECRET_DEFAULT]`, syntax-colored JSON payload and HTTP header inspection, synthetic 'Fire Test Event' emitter, and a deterministic Replay Simulator persisted in localStorage.\n\n- Audience: Backend engineers, API integrators, and developer-experience teams debugging asynchronous webhook deliveries and signature mismatches.\n- Goal: Provide immediate hands-on clarity for webhook payloads, HMAC verification math, and retry resilience without spinning up tunnels or backends.\n- Tone: Razor-sharp DevTools utility — dark matte obsidian surfaces, crisp monospace logs, unambiguous HTTP status color semantics.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/api-webhook-inspector-replay-console",
-      "updatedAt": 1796883524090,
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【原版实测 Prompt（Kimi K3.1 · @bebuu_ai）】\nbuild a 3D Flappy Bird game in any theme you like\n\n【复刻实现蓝图 · 3D Flappy Bird：三模型对比】\n请使用代码端到端复刻「3D Flappy Bird: Three Models」（3D Flappy Bird：三模型对比）的核心视觉与交互体验。\n- 原作者技术说明（@bebuu_ai）：Gave Opus 5.5, Argon 4, and Kimi K3.1 Pro the exact sameprompt \"build a 3D Flappy Bird game in any theme you like\" This is what all three came up with.\n- 实测色板规范：高明度明快 · 主底 #FFFFFF / 深墨 #090D18 / 核心强调 #56BDB5 / 辅色 #10232F / 辅色 #E6EBF3\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1620×1080（横屏影院 16:9 · 演示节奏 13s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/kimi-k3-1/bebuu-ai-966839",
+      "updatedAt": 1796912736779,
       "refs": [
         {
-          "title": "API Webhook Inspector Replay Console · 动态实机录屏",
+          "title": "3D Flappy Bird: Three Models · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-210-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261210-208-1.webp",
+          "caption": "同作品实机动态演示（原生 1620×1080 · Skillry-Kimi K3.1），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "API Webhook Inspector Replay Console · 首屏与主视觉",
+          "title": "3D Flappy Bird: Three Models · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-210-2.jpg",
+          "src": "./assets/refs/daily-20261210-208-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "API Webhook Inspector Replay Console · 核心场景与版式",
+          "title": "3D Flappy Bird: Three Models · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-210-3.jpg",
+          "src": "./assets/refs/daily-20261210-208-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "API Webhook Inspector Replay Console · 实机交互与玩法",
+          "title": "3D Flappy Bird: Three Models · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-210-4.jpg",
+          "src": "./assets/refs/daily-20261210-208-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "API Webhook Inspector Replay Console · 光影动效与高潮",
+          "title": "3D Flappy Bird: Three Models · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-210-5.jpg",
+          "src": "./assets/refs/daily-20261210-208-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "API Webhook Inspector Replay Console · 完整闭环与细节",
+          "title": "3D Flappy Bird: Three Models · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-210-6.jpg",
+          "src": "./assets/refs/daily-20261210-208-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:api-webhook-inspector-replay-console",
-      "archetype": "unique:game"
+      "canonicalId": "skillry:bebuu-ai-966839",
+      "archetype": "platformer_runner"
     },
     {
-      "id": "dy-20261210-211",
-      "key": "DY-211",
+      "id": "dy-20261210-209",
+      "key": "DY-209",
       "type": "daily",
       "category": "app",
       "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
+      "modelName": "Claude Fable 5.2",
       "routedViews": [
         "daily",
         "products",
         "fable"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "Carbon Cycle Scroll Explainer",
-      "domain": "每日精选 / App · VibeFather",
+      "title": "Claymation rendered entirely in 3D",
+      "domain": "每日精选 / App · Fable5.2-Showcase",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
         "App",
-        "Claude Opus 5.5",
-        "VibeFather"
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
       ],
-      "essence": "Illustrated scroll story of the carbon cycle with live particle flows and an emissions scenario slider.",
-      "dna": [
-        [
-          "核心色板",
-          "night_indigo #160F3D / dusk_violet #3B1F7A / horizon_ember #FF8A3D / deep_teal #06535F / abyss #03252C / molten_orange #FF6A1A"
-        ],
-        [
-          "字体体系",
-          "Bricolage Grotesque (variable)（700/800） · Atkinson Hyperlegible（400/700） · JetBrains Mono（500）"
-        ],
-        [
-          "核心结构与交互",
-          "A single-page illustrated scroll story by [BRAND], a small independent science explainer studio, about [TOPIC]. One large code-drawn SVG cross-section (sky, land with forest a"
-        ],
-        [
-          "动效与质感护栏",
-          "Load: the scene fades in from Night Indigo over 600ms, then the hero headline lines rise 24px and fade in with a 90ms stagger (pow；Particle clock: one requestAnimationFrame lo"
-        ]
-      ],
-      "notes": [
-        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
-        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
-        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "# Carbon Cycle Scroll Explainer\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA single-page illustrated scroll story by [BRAND], a small independent science explainer studio, about [TOPIC]. One large code-drawn SVG cross-section (sky, land with forest and mountains, open ocean, rock strata with fossil seams) is moving from the first frame: glowing particles stream between the four reservoirs ([RESERVOIRS]) along curved paths, with speed and density showing the size of each flow ([FLOWS]). The scene stays pinned while text steps scroll past and the camera pans and zooms from reservoir to reservoir. The fourth, human-driven flow starts as a thin thread and thickens through the industrial era. A yearly ledger follows, then a scenario lab: a slider with three stops ([SCENARIOS]) that smoothly redraws a curve of [OUTCOME], updates a big readout and shifts the sky tint. Every figure is tagged Illustrative and a closing sources note explains the rounding.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/carbon-cycle-scroll-explainer",
-      "updatedAt": 1796883523090,
-      "refs": [
-        {
-          "title": "Carbon Cycle Scroll Explainer · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-211-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Carbon Cycle Scroll Explainer · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-211-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Carbon Cycle Scroll Explainer · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-211-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Carbon Cycle Scroll Explainer · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-211-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Carbon Cycle Scroll Explainer · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-211-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Carbon Cycle Scroll Explainer · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-211-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:carbon-cycle-scroll-explainer",
-      "archetype": "unique:app"
-    },
-    {
-      "id": "dy-20261210-212",
-      "key": "DY-212",
-      "type": "daily",
-      "category": "web",
-      "modelFamily": "other",
-      "modelName": "Gemini 4 Argon",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-10",
-      "title": "Animated Personal Website",
-      "domain": "每日精选 / 网页 · Skillry-Gemini 4 Argon",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "网页",
-        "Gemini 4 Argon",
-        "Skillry-Gemini 4 Argon"
-      ],
-      "essence": "带动画的个人网站。 作者 @LexnLin 实录：3/ frontend test \"Create a clean website about yourself, it should be modern, avoid ai slop and use clean animation\" Argon is not good at frontend imo",
+      "essence": "完全用 3D 渲染的黏土动画。 作者 @dfeinition 实录：I challenged Fable 5.2 to do claymation and was pleasantly surprised.",
       "dna": [
         [
           "实测视觉色板",
-          "浅色编辑极简 · 主底 #F2F3ED / 深墨 #111310 / 辅色 #CDCCC9 / 辅色 #E1E2DE / 辅色 #6B736A"
+          "中性光影层次 · 主底 #494D51 / 高光/文字 #DED8C5 / 核心强调 #C8BDA2 / 辅色 #34383C / 辅色 #867C72"
         ],
         [
-          "原版 Prompt 精要",
-          "Create a clean website about yourself, it should be modern, avoid ai slop and use clean animation"
+          "原创作思路（作者实录）",
+          "@dfeinition：I challenged Fable 5.2 to do claymation and was pleasantly surprised."
         ],
         [
           "渲染与交互架构",
@@ -1058,191 +782,375 @@
         ],
         [
           "画面与节奏规范",
-          "原生 1680×1028（横屏影院 16:9 · 演示节奏 10s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "原生 1920×1920（方画幅/紧凑视口 · 演示节奏 20s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
         ]
       ],
       "notes": [
-        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
-        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
-        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Gemini 4 Argon · @LexnLin）】\nCreate a clean website about yourself, it should be modern, avoid ai slop and use clean animation\n\n【复刻实现蓝图 · 带动画的个人网站】\n请使用代码端到端复刻「Animated Personal Website」（带动画的个人网站）的核心视觉与交互体验。\n- 原作者技术说明（@LexnLin）：3/ frontend test \"Create a clean website about yourself, it should be modern, avoid ai slop and use clean animation\" Argon is not good at frontend imo. more on that in another post\n- 实测色板规范：浅色编辑极简 · 主底 #F2F3ED / 深墨 #111310 / 辅色 #CDCCC9 / 辅色 #E1E2DE / 辅色 #6B736A\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1680×1028（横屏影院 16:9 · 演示节奏 10s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/gemini-4-argon/lexnlin-159072",
-      "updatedAt": 1796883522090,
+      "originalPrompt": "【复刻实现蓝图 · 完全用 3D 渲染的黏土动画】\n请使用代码端到端复刻「Claymation rendered entirely in 3D」（完全用 3D 渲染的黏土动画）的核心视觉与交互体验。\n- 原作者技术说明（@dfeinition）：I challenged Fable 5.2 to do claymation and was pleasantly surprised.\n- 实测色板规范：中性光影层次 · 主底 #494D51 / 高光/文字 #DED8C5 / 核心强调 #C8BDA2 / 辅色 #34383C / 辅色 #867C72\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1920（方画幅/紧凑视口 · 演示节奏 20s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/dfeinition-517201",
+      "updatedAt": 1796912735779,
       "refs": [
         {
-          "title": "Animated Personal Website · 动态实机录屏",
+          "title": "Claymation rendered entirely in 3D · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-212-1.webp",
-          "caption": "同作品实机动态演示（原生 1680×1028 · Skillry-Gemini 4 Argon），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261210-209-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1920 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Animated Personal Website · 首屏与主视觉",
+          "title": "Claymation rendered entirely in 3D · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261210-209-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Claymation rendered entirely in 3D · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261210-209-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Claymation rendered entirely in 3D · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261210-209-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Claymation rendered entirely in 3D · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261210-209-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Claymation rendered entirely in 3D · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261210-209-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:dfeinition-517201",
+      "archetype": "unique:app"
+    },
+    {
+      "id": "dy-20261210-210",
+      "key": "DY-210",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-10",
+      "title": "How a folding phone hinge works",
+      "domain": "每日精选 / App · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "折叠屏手机铰链的工作原理。 作者 @Avenoxai 实录：Fable 5.2'den Iphone Duo'yu anlatmasını istedim. 1 DK'lık simulasyon yaptı.",
+      "dna": [
+        [
+          "实测视觉色板",
+          "暗场高对比 · 主底 #413022 / 高光/文字 #B1A88C / 辅色 #201B12 / 辅色 #8D7E6B / 辅色 #6A5C4B"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@Avenoxai：Fable 5.2'den Iphone Duo'yu anlatmasını istedim. 1 DK'lık simulasyon yaptı."
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 60s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 折叠屏手机铰链的工作原理】\n请使用代码端到端复刻「How a folding phone hinge works」（折叠屏手机铰链的工作原理）的核心视觉与交互体验。\n- 原作者技术说明（@Avenoxai）：Fable 5.2'den Iphone Duo'yu anlatmasını istedim. 1 DK'lık simulasyon yaptı.\n- 实测色板规范：暗场高对比 · 主底 #413022 / 高光/文字 #B1A88C / 辅色 #201B12 / 辅色 #8D7E6B / 辅色 #6A5C4B\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 60s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/avenoxai-058821",
+      "updatedAt": 1796912734779,
+      "refs": [
+        {
+          "title": "How a folding phone hinge works · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261210-210-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "How a folding phone hinge works · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261210-210-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "How a folding phone hinge works · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261210-210-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "How a folding phone hinge works · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261210-210-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "How a folding phone hinge works · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261210-210-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "How a folding phone hinge works · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261210-210-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:avenoxai-058821",
+      "archetype": "unique:app"
+    },
+    {
+      "id": "dy-20261210-211",
+      "key": "DY-211",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-10",
+      "title": "What people feel in the age of AI",
+      "domain": "每日精选 / App · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "AI 时代里人的感受。 作者 @nottherajyk 实录：i asked Fable 5.2 what people feel in the age of AI? here is result...",
+      "dna": [
+        [
+          "实测视觉色板",
+          "深色沉浸影棚 · 主底 #20322E / 高光/文字 #748072 / 核心强调 #5E4931"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@nottherajyk：i asked Fable 5.2 what people feel in the age of AI? here is result..."
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 44s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · AI 时代里人的感受】\n请使用代码端到端复刻「What people feel in the age of AI」（AI 时代里人的感受）的核心视觉与交互体验。\n- 原作者技术说明（@nottherajyk）：i asked Fable 5.2 what people feel in the age of AI? here is result...\n- 实测色板规范：深色沉浸影棚 · 主底 #20322E / 高光/文字 #748072 / 核心强调 #5E4931\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 44s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/nottherajyk-985571",
+      "updatedAt": 1796912733779,
+      "refs": [
+        {
+          "title": "What people feel in the age of AI · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261210-211-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "What people feel in the age of AI · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261210-211-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "What people feel in the age of AI · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261210-211-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "What people feel in the age of AI · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261210-211-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "What people feel in the age of AI · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261210-211-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "What people feel in the age of AI · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261210-211-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:nottherajyk-985571",
+      "archetype": "unique:app"
+    },
+    {
+      "id": "dy-20261210-212",
+      "key": "DY-212",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-10",
+      "title": "How a film smashed a real 747",
+      "domain": "每日精选 / App · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "一部电影是怎么撞毁一架真 747 的。 作者 @charan_kilari 实录：This was a one-shot with Claude Fable 5.2. Wow, this takes 3D Blender workflows to the next level. Fable 5.2 + VideoDraft+ ElevenLabs v4 The workflow",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #E12409 / 深墨 #1A100B / 核心强调 #7B4520 / 辅色 #34221C / 辅色 #D0BFB6"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@charan_kilari：This was a one-shot with Claude Fable 5.2. Wow, this takes 3D Blender workflows to the next level. Fable 5.2 + VideoDraft+ ElevenLabs v4 The workflow is crazy p"
+        ],
+        [
+          "渲染与交互架构",
+          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1080×1920（竖屏全画幅 9:16 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 一部电影是怎么撞毁一架真 747 的】\n请使用代码端到端复刻「How a film smashed a real 747」（一部电影是怎么撞毁一架真 747 的）的核心视觉与交互体验。\n- 原作者技术说明（@charan_kilari）：This was a one-shot with Claude Fable 5.2. Wow, this takes 3D Blender workflows to the next level. Fable 5.2 + VideoDraft+ ElevenLabs v4 The workflow is crazy powerful.\n- 实测色板规范：高饱和撞色 · 主底 #E12409 / 深墨 #1A100B / 核心强调 #7B4520 / 辅色 #34221C / 辅色 #D0BFB6\n- 推荐技术架构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染\n- 构图与性能要求：原生 1080×1920（竖屏全画幅 9:16 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/charan-kilari-538680",
+      "updatedAt": 1796912732779,
+      "refs": [
+        {
+          "title": "How a film smashed a real 747 · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261210-212-1.webp",
+          "caption": "同作品实机动态演示（原生 1080×1920 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "How a film smashed a real 747 · 首屏与主视觉",
           "tag": "作品图 1",
           "src": "./assets/refs/daily-20261210-212-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Animated Personal Website · 核心场景与版式",
+          "title": "How a film smashed a real 747 · 核心场景与版式",
           "tag": "作品图 2",
           "src": "./assets/refs/daily-20261210-212-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Animated Personal Website · 实机交互与玩法",
+          "title": "How a film smashed a real 747 · 实机交互与玩法",
           "tag": "作品图 3",
           "src": "./assets/refs/daily-20261210-212-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Animated Personal Website · 光影动效与高潮",
+          "title": "How a film smashed a real 747 · 光影动效与高潮",
           "tag": "作品图 4",
           "src": "./assets/refs/daily-20261210-212-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Animated Personal Website · 完整闭环与细节",
+          "title": "How a film smashed a real 747 · 完整闭环与细节",
           "tag": "作品图 5",
           "src": "./assets/refs/daily-20261210-212-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:lexnlin-159072",
-      "archetype": "unique:web"
+      "canonicalId": "f52:charan-kilari-538680",
+      "archetype": "unique:app"
     },
     {
       "id": "dy-20261210-213",
       "key": "DY-213",
       "type": "daily",
-      "category": "product",
-      "modelFamily": "other",
-      "modelName": "MiniMax M4",
-      "routedViews": [
-        "daily",
-        "products",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-10",
-      "title": "Video Thumbnail Banner Studio",
-      "domain": "每日精选 / 产品 · VibeFather",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "产品",
-        "MiniMax M4",
-        "VibeFather"
-      ],
-      "essence": "Creator studio for 16:9 thumbnails, 1:1 podcast covers, and OG banners with 6 high-CTR styles and offline PNG export.",
-      "dna": [
-        [
-          "核心色板",
-          "darkroom_slate #0F1117 / control_panel_charcoal #171A23 / signal_electric_lime #A3E635 / studio_vermilion_red #F43F5E / crisp_studio_white #F8FAFC / subtle_grid_divider #272B38"
-        ],
-        [
-          "字体体系",
-          "Bricolage Grotesque（600/700/800） · Inter（400/500/600） · JetBrains Mono（500/700）"
-        ],
-        [
-          "核心结构与交互",
-          "A high-velocity visual asset studio for [BRAND], helping creators and indie founders craft crisp 16:9 video thumbnails (1280x720), 1:1 podcast covers (1200x1200), and Open Gra"
-        ],
-        [
-          "动效与质感护栏",
-          "Instant style preset swaps, smooth safe-zone overlay toggle, export success toast, respecting prefers-reduced-motion."
-        ]
-      ],
-      "notes": [
-        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
-        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
-        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "# Video Thumbnail Banner Studio\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA high-velocity visual asset studio for [BRAND], helping creators and indie founders craft crisp 16:9 video thumbnails (1280x720), 1:1 podcast covers (1200x1200), and Open Graph share banners (1200x630) completely offline in the browser. Opens immediately above the fold at 1440x900 into a sharp split-screen studio: (1) Sticky 56px Top Creator Bar with play-frame geometric emblem + [BRAND], Format Switcher pills (16:9 Thumbnail / 1:1 Podcast Cover / 1200x630 OG Banner), Safe-Zone Grid toggle (shows bottom-right duration pill zone and title crop guides on preview without baking into export), 'Export Crisp PNG' CTA (renders the exact high-DPI artwork via non-tainting HTML5 Canvas 2D with bundled fonts & downloads immediately), and 'Presets (N)' localStorage drawer toggle; (2) Left Live Art-Direction Rail (410px desktop, Edit/Preview tabs on 390px mobile) offering 6 High-CTR Visual Style Presets (Split Metric Versus / Editorial Bold Type / Terminal Code Reveal / Neon Gradient / Documentary Band / Studio Minimal), 6 curated color themes, editable Eyebrow Badge ([DEFAULT_BADGE]), Main Punchline Headline ([DEFAULT_HEADLINE]), Highlight Accent Word, Comparison Metric Pills (e.g. '4\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/video-thumbnail-banner-studio",
-      "updatedAt": 1796883521090,
-      "refs": [
-        {
-          "title": "Video Thumbnail Banner Studio · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-213-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Video Thumbnail Banner Studio · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261210-213-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Video Thumbnail Banner Studio · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261210-213-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Video Thumbnail Banner Studio · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261210-213-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Video Thumbnail Banner Studio · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261210-213-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Video Thumbnail Banner Studio · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261210-213-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:video-thumbnail-banner-studio",
-      "archetype": "unique:product"
-    },
-    {
-      "id": "dy-20261210-214",
-      "key": "DY-214",
-      "type": "daily",
       "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
+      "modelFamily": "other",
+      "modelName": "Gemini 4 Argon",
       "routedViews": [
         "daily",
         "games",
-        "fable"
+        "othermodel"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak",
-      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.5",
+      "title": "Imminence game",
+      "domain": "每日精选 / 游戏 · Skillry-Gemini 4 Argon",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
         "游戏",
-        "Claude Opus 5.5",
-        "Skillry-Claude Opus 5.5"
+        "Gemini 4 Argon",
+        "Skillry-Gemini 4 Argon"
       ],
-      "essence": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak. Dropping 10 browser games I built with it. One a day. Same characters. Same world. Different gameplay each",
+      "essence": "Imminence 游戏。",
       "dna": [
         [
           "实测视觉色板",
-          "高饱和撞色 · 主底 #BCBD52 / 深墨 #5B5F2D / 核心强调 #A6AD46 / 辅色 #C2A37D / 辅色 #F8F0D9"
+          "暗场高对比 · 主底 #140F12 / 高光/文字 #D5D2C3 / 辅色 #60454C / 辅色 #3E2E37 / 辅色 #7B6761"
         ],
         [
           "原版 Prompt 精要",
-          "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak. Dropping 10 browser games I built with it. One a day. Same characters. Same world. Different gameplay"
+          "A game about Imminence. Something very big, very strange is happening. A suburb & the arrival of a vast & unknowable presence. Not horror, invoke the feeling of the end of all"
         ],
         [
           "渲染与交互架构",
-          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+          "3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
         ],
         [
           "画面与节奏规范",
-          "原生 1280×720（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "原生 1856×1076（横屏影院 16:9 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
         ]
       ],
       "notes": [
@@ -1251,82 +1159,174 @@
         "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Opus 5.5 · @anduraio）】\nClaude Opus 5.5 is stupidly good at games, so I’m putting it on a streak.\nDropping 10 browser games I built with it. One a day.\n\nSame characters. Same world. Different gameplay each day.\nAdventure games. Painterly stylised 3D. Soft cel shading, wind in the grass, hazy blue distance, hand-painted skies. The Legend of Zelda: BotW / TotK energy.\n\nTrailer + play link + what the model actually did.\nPlayable. Built with Opus. That’s the series.\n\n【复刻实现蓝图 · Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak】\n请使用代码端到端复刻「Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak」的核心视觉与交互体验。\n- 实测色板规范：高饱和撞色 · 主底 #BCBD52 / 深墨 #5B5F2D / 核心强调 #A6AD46 / 辅色 #C2A37D / 辅色 #F8F0D9\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1280×720（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/anduraio-570761",
-      "updatedAt": 1796883520090,
+      "originalPrompt": "【原版实测 Prompt（Gemini 4 Argon · @emollick）】\nA game about Imminence. Something very big, very strange is happening. A suburb & the arrival of a vast & unknowable presence. Not horror, invoke the feeling of the end of all things coming, inevitably, but also not sad or scary\n\n【复刻实现蓝图 · Imminence 游戏】\n请使用代码端到端复刻「Imminence game」（Imminence 游戏）的核心视觉与交互体验。\n- 实测色板规范：暗场高对比 · 主底 #140F12 / 高光/文字 #D5D2C3 / 辅色 #60454C / 辅色 #3E2E37 / 辅色 #7B6761\n- 推荐技术架构：3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1856×1076（横屏影院 16:9 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/gemini-4-argon/emollick-534366",
+      "updatedAt": 1796912731779,
       "refs": [
         {
-          "title": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak · 动态实机录屏",
+          "title": "Imminence game · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261210-214-1.webp",
-          "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261210-213-1.webp",
+          "caption": "同作品实机动态演示（原生 1856×1076 · Skillry-Gemini 4 Argon），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak · 首屏与主视觉",
+          "title": "Imminence game · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261210-213-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Imminence game · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261210-213-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Imminence game · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261210-213-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Imminence game · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261210-213-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Imminence game · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261210-213-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:emollick-534366",
+      "archetype": "unique:game"
+    },
+    {
+      "id": "dy-20261210-214",
+      "key": "DY-214",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-10",
+      "title": "A zombie eagle sculpted through Blender MCP",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "用 Blender MCP 雕出的僵尸鹰。 作者 @maxt3chno 实录：Fable 5.2 Medium is 5x better than GPT-6 Astra in 3D \"zombie eagle\" from scratch via Blender MCP Fable cooked this in 40 minutes the wildest part? it'",
+      "dna": [
+        [
+          "实测视觉色板",
+          "深色沉浸影棚 · 主底 #1E1C1D / 高光/文字 #777576 / 辅色 #504D4C / 辅色 #3B3939 / 辅色 #63605E"
+        ],
+        [
+          "原版 Prompt 精要",
+          "You are building a game-ready 3D creature in Blender through Blender MCP (execute_blender_code for actions, renders and viewport screenshots to check your work). The attached "
+        ],
+        [
+          "渲染与交互架构",
+          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1228（横屏影院 16:9 · 演示节奏 21s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【原版实测 Prompt（Claude Fable 5.2 · @maxt3chno）】\nYou are building a game-ready 3D creature in Blender through Blender MCP (execute_blender_code for actions, renders and viewport screenshots to check your work). The attached image is the reference. Goal: an outstanding, realistic, production-quality model that matches the reference as closely as possible. Work like a senior creature artist: plan, build, look at your renders critically, fix, and only move on when a stage really looks right. Never ask me questions; if something is unclear, choose the option closest to the reference and continue.\n\nWORK_DIR = C:\\Users\\Max\\Documents\\Claude\\Fablr (create subfolders textures, renders, export). Save after every stage as WORK_DIR\\eagle_stage#.blend. Work only inside WORK_DIR. If Blender is not running, start \"C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe\" --online-mode yourself; the MCP add-on starts on port 9876.\n\n========================================\nWHAT IT IS\nA zombie war eagle from a dark, gritty survival island game: a huge, ragged, half-dead bird of prey standing on the ground, hunched forward, wings half-open and drooping, screaming, ready to attack. Realistic, heavy, dirty, dangerous. Never cartoon, never toy-like.\nSize: about 1.6 m tall hunched (top of the head about 1.45 m), wingspan about 4.2 m in this pose.\nMetres. Faces -Y, Z up, feet on the ground at Z = 0, origin between the feet.\nStatic model in the pose of the reference. No rig, no animation.\n========================================\nTHE REFERENCE, PART BY PART\nHEAD AND SKULLReal eagle/vulture skull shape: flat top, heavy bony brow ridge, long face running into the beak, cheek and jaw lines readable under the feathers. Pushed forward and slightly down, angry.\nHead and neck feathers: pale grey-beige, shaggy, messy, spiky on top and at the back of the head, darker and dirtier toward the neck.\n\nBEAK AND MOUTHBig rapt\n\n【复刻实现蓝图 · 用 Blender MCP 雕出的僵尸鹰】\n请使用代码端到端复刻「A zombie eagle sculpted through Blender MCP」（用 Blender MCP 雕出的僵尸鹰）的核心视觉与交互体验。\n- 原作者技术说明（@maxt3chno）：Fable 5.2 Medium is 5x better than GPT-6 Astra in 3D \"zombie eagle\" from scratch via Blender MCP Fable cooked this in 40 minutes the wildest part? it's not even finished yet\n- 实测色板规范：深色沉浸影棚 · 主底 #1E1C1D / 高光/文字 #777576 / 辅色 #504D4C / 辅色 #3B3939 / 辅色 #63605E\n- 推荐技术架构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n- 构图与性能要求：原生 1920×1228（横屏影院 16:9 · 演示节奏 21s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/maxt3chno-467952",
+      "updatedAt": 1796912730779,
+      "refs": [
+        {
+          "title": "A zombie eagle sculpted through Blender MCP · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261210-214-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1228 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A zombie eagle sculpted through Blender MCP · 首屏与主视觉",
           "tag": "作品图 1",
           "src": "./assets/refs/daily-20261210-214-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak · 核心场景与版式",
+          "title": "A zombie eagle sculpted through Blender MCP · 核心场景与版式",
           "tag": "作品图 2",
           "src": "./assets/refs/daily-20261210-214-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak · 实机交互与玩法",
+          "title": "A zombie eagle sculpted through Blender MCP · 实机交互与玩法",
           "tag": "作品图 3",
           "src": "./assets/refs/daily-20261210-214-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak · 光影动效与高潮",
+          "title": "A zombie eagle sculpted through Blender MCP · 光影动效与高潮",
           "tag": "作品图 4",
           "src": "./assets/refs/daily-20261210-214-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Claude Opus 5.5 is stupidly good at games, so I’m putting it on a streak · 完整闭环与细节",
+          "title": "A zombie eagle sculpted through Blender MCP · 完整闭环与细节",
           "tag": "作品图 5",
           "src": "./assets/refs/daily-20261210-214-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:anduraio-570761",
-      "archetype": "unique:game"
+      "canonicalId": "f52:maxt3chno-467952",
+      "archetype": "unique:design"
     },
     {
       "id": "dy-20261210-215",
       "key": "DY-215",
       "type": "daily",
       "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Opus 5.5",
+      "modelFamily": "other",
+      "modelName": "Kimi K3.1",
       "routedViews": [
         "daily",
         "games",
-        "fable"
+        "othermodel"
       ],
       "discoveredDate": "2026-12-10",
-      "title": "What if learning Python felt more like playing a game than studying",
-      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.5",
+      "title": "Pokémon Island Battle: Kimi vs Opus",
+      "domain": "每日精选 / 游戏 · Skillry-Kimi K3.1",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
         "游戏",
-        "Claude Opus 5.5",
-        "Skillry-Claude Opus 5.5"
+        "Kimi K3.1",
+        "Skillry-Kimi K3.1"
       ],
-      "essence": "What if learning Python felt more like playing a game than studying? 🎮🐍 So I asked Claude Opus 5.5 to build me a Python-learning surfing game. And the result is pretty wild. 🌊",
+      "essence": "宝可梦海岛战斗：Kimi 与 Opus 对比。 作者 @anxuanng 实录：Same prompt, same 3D files, one shot each, no hand fixes. Nobody paid for this one Claude Opus 5.5 on top, Kimi K3.1 Pro below",
       "dna": [
         [
           "实测视觉色板",
-          "高饱和撞色 · 主底 #21323D / 核心强调 #3192A9 / 辅色 #98D6EA / 辅色 #63C0D2 / 辅色 #E2F4FC"
+          "高饱和撞色 · 主底 #007071 / 高光/文字 #C3AA87 / 核心强调 #185775 / 辅色 #0B1F20 / 辅色 #887D5E"
         ],
         [
-          "原版 Prompt 精要",
-          "What if learning Python felt more like playing a game than studying? 🎮🐍 So I asked Claude Opus 5.5 to build me a Python-learning surfing game. And the result is pretty wild. 🌊"
+          "原创作思路（作者实录）",
+          "@anxuanng：Same prompt, same 3D files, one shot each, no hand fixes. Nobody paid for this one Claude Opus 5.5 on top, Kimi K3.1 Pro below"
         ],
         [
           "渲染与交互架构",
@@ -1334,7 +1334,7 @@
         ],
         [
           "画面与节奏规范",
-          "原生 1280×608（横屏影院 16:9 · 演示节奏 52s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "原生 1280×1440（方画幅/紧凑视口 · 演示节奏 16s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
         ]
       ],
       "notes": [
@@ -1343,48 +1343,48 @@
         "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Opus 5.5 · @deeprajO1）】\nWhat if learning Python felt more like playing a game than studying? 🎮🐍\n\nSo I asked Claude Opus 5.5 to build me a Python-learning surfing game.\n\nAnd the result is pretty wild. 🌊\n\n【复刻实现蓝图 · What if learning Python felt more like playing a game than studying】\n请使用代码端到端复刻「What if learning Python felt more like playing a game than studying」的核心视觉与交互体验。\n- 实测色板规范：高饱和撞色 · 主底 #21323D / 核心强调 #3192A9 / 辅色 #98D6EA / 辅色 #63C0D2 / 辅色 #E2F4FC\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1280×608（横屏影院 16:9 · 演示节奏 52s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/deeprajo1-834106",
-      "updatedAt": 1796883519090,
+      "originalPrompt": "【复刻实现蓝图 · 宝可梦海岛战斗：Kimi 与 Opus 对比】\n请使用代码端到端复刻「Pokémon Island Battle: Kimi vs Opus」（宝可梦海岛战斗：Kimi 与 Opus 对比）的核心视觉与交互体验。\n- 原作者技术说明（@anxuanng）：Same prompt, same 3D files, one shot each, no hand fixes. Nobody paid for this one Claude Opus 5.5 on top, Kimi K3.1 Pro below\n- 实测色板规范：高饱和撞色 · 主底 #007071 / 高光/文字 #C3AA87 / 核心强调 #185775 / 辅色 #0B1F20 / 辅色 #887D5E\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1280×1440（方画幅/紧凑视口 · 演示节奏 16s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/kimi-k3-1/anxuanng-096407",
+      "updatedAt": 1796912729779,
       "refs": [
         {
-          "title": "What if learning Python felt more like playing a game than studying · 动态实机录屏",
+          "title": "Pokémon Island Battle: Kimi vs Opus · 动态实机录屏",
           "tag": "动态录屏",
           "src": "./assets/refs/daily-20261210-215-1.webp",
-          "caption": "同作品实机动态演示（原生 640×304 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+          "caption": "同作品实机动态演示（原生 1280×1440 · Skillry-Kimi K3.1），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "What if learning Python felt more like playing a game than studying · 首屏与主视觉",
+          "title": "Pokémon Island Battle: Kimi vs Opus · 首屏与主视觉",
           "tag": "作品图 1",
           "src": "./assets/refs/daily-20261210-215-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "What if learning Python felt more like playing a game than studying · 核心场景与版式",
+          "title": "Pokémon Island Battle: Kimi vs Opus · 核心场景与版式",
           "tag": "作品图 2",
           "src": "./assets/refs/daily-20261210-215-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "What if learning Python felt more like playing a game than studying · 实机交互与玩法",
+          "title": "Pokémon Island Battle: Kimi vs Opus · 实机交互与玩法",
           "tag": "作品图 3",
           "src": "./assets/refs/daily-20261210-215-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "What if learning Python felt more like playing a game than studying · 光影动效与高潮",
+          "title": "Pokémon Island Battle: Kimi vs Opus · 光影动效与高潮",
           "tag": "作品图 4",
           "src": "./assets/refs/daily-20261210-215-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "What if learning Python felt more like playing a game than studying · 完整闭环与细节",
+          "title": "Pokémon Island Battle: Kimi vs Opus · 完整闭环与细节",
           "tag": "作品图 5",
           "src": "./assets/refs/daily-20261210-215-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:deeprajo1-834106",
+      "canonicalId": "skillry:anxuanng-096407",
       "archetype": "unique:game"
     },
     {
