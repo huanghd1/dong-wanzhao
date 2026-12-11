@@ -71,9 +71,9 @@ jobs:
           if [ "$REPLACE_TODAY_INPUT" = "true" ]; then
             EXTRA_ARGS="--replace-today"
           elif [ "$EVENT_NAME" = "push" ]; then
-            NEEDS_REFRESH=$(python -c "import json, datetime; tz=datetime.timezone(datetime.timedelta(hours=8)); today=datetime.datetime.now(tz).strftime('%Y-%m-%d'); items=[it for it in json.load(open('data/daily-feed.json', encoding='utf-8')).get('items', []) if it.get('discoveredDate')==today]; bad=any('opus-5-5' in (it.get('sourceUrl') or '').lower() or 'personal website' in (it.get('title') or '').lower() for it in items); print('yes' if bad else 'no')")
+            NEEDS_REFRESH=$(python -c "import json, datetime; tz=datetime.timezone(datetime.timedelta(hours=8)); today=datetime.datetime.now(tz).strftime('%Y-%m-%d'); items=[it for it in json.load(open('data/daily-feed.json', encoding='utf-8')).get('items', []) if it.get('discoveredDate')==today]; games=sum(1 for it in items if it.get('category')=='game'); old_clips=sum(1 for it in items if it.get('category')=='design' and 'fable5-2' in (it.get('sourceUrl') or '').lower()); bad=(len(items)>0 and (games<3 or old_clips>=4 or any('opus-5-5' in (it.get('sourceUrl') or '').lower() or 'personal website' in (it.get('title') or '').lower() for it in items))); print('yes' if bad else 'no')")
             if [ "$NEEDS_REFRESH" = "yes" ]; then
-              echo "[AUTO-HEAL] Today's batch contains deprecated raw-tweet or duplicate personal-site entries -> running --replace-today once."
+              echo "[AUTO-HEAL] Today's batch has low game count or legacy/duplicate entries -> running --replace-today once."
               EXTRA_ARGS="--replace-today"
             else
               EXTRA_ARGS="--skip-if-today"
@@ -90,7 +90,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/daily-feed.json assets/refs/
+          git add -A data/daily-feed.json data/seen-history.json assets/refs/
           if git diff --cached --quiet; then
             echo "No new data changes to commit."
             exit 0

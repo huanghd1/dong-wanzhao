@@ -56,6 +56,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 REFS_DIR = ROOT / "assets" / "refs"
 FEED_PATH = DATA_DIR / "daily-feed.json"
+SEEN_HISTORY_PATH = DATA_DIR / "seen-history.json"
 SEED_DATA_JS = ROOT / "src" / "linear" / "data.js"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -108,12 +109,14 @@ GENERIC_AI_BAN_RE = re.compile(
     r"bakery|barber|salon|cleaning\s+service|moving\s+company|pet\s+shop|veterinary|kindergarten|"
     r"school\s+website|tourism\s+guide|travel\s+agency|gym\s+website|fitness\s+club|youth\s+sports|"
     r"sports\s+club|brand\s+guidelines|church|charity|auto\s+repair|roofing|landscaping|catering|"
-    r"wedding|daycare|tutoring|pelican\s+(?:on\s+a\s+bicycle|riding)|bicycle\s+svg|"
+    r"wedding|daycare|tutoring|pelican|bicycle\s+svg|"
     r"explained\s+in\s+(?:japanese|chinese|spanish|french|german|korean)|"
     r"dashboard\s+starter|starter\s+template|boilerplate|pitch\s+deck|business\s+deck|slide\s+deck|"
     r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
     r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
     r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|"
+    r"logo\s+reveal|lip[- ]?synced|music\s+video|software\s+engineering\s+takeover|"
+    r"anime\s+short|lands\s+at\s+area\s+51|sticker\s+sign|tools\s+directory|ai\s+directory|"
     r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait)(?:\b|$)",
     re.I,
 )
@@ -289,8 +292,73 @@ def canonical_url_keys(url):
     return keys
 
 
+def norm_title(title):
+    s = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", (title or "").lower()).strip()
+    return re.sub(r"\s+", " ", s)
+
+
+def load_seen_history():
+    """Load permanent append-only deduplication ledger (never pruned when daily-feed.json trims at 180 items)."""
+    if SEEN_HISTORY_PATH.exists():
+        try:
+            data = json.loads(SEEN_HISTORY_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {"schemaVersion": 1, "urls": [], "titles": [], "normTitles": []}
+
+
+def append_seen_history(items):
+    """Permanently record newly ingested works into data/seen-history.json so pruned items can NEVER reappear."""
+    if not items:
+        return
+    ledger = load_seen_history()
+    urls_set = set(ledger.get("urls") or [])
+    titles_set = set(ledger.get("titles") or [])
+    norm_set = set(ledger.get("normTitles") or [])
+    for it in items:
+        for k in canonical_url_keys(it.get("sourceUrl")):
+            urls_set.add(k)
+        if it.get("canonicalId"):
+            urls_set.add(str(it["canonicalId"]).strip().lower())
+        t = (it.get("title") or "").strip().lower()
+        if t:
+            titles_set.add(t)
+            nt = norm_title(t)
+            if len(nt) >= 4:
+                norm_set.add(nt)
+    ledger["schemaVersion"] = 1
+    ledger["description"] = "Permanent append-only deduplication ledger for 东东设计万物 (never pruned when daily-feed.json trims at 180 items)"
+    ledger["updatedAt"] = now_iso()
+    ledger["urls"] = sorted(urls_set)
+    ledger["titles"] = sorted(titles_set)
+    ledger["normTitles"] = sorted(norm_set)
+    tmp = SEEN_HISTORY_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(SEEN_HISTORY_PATH)
+
+
 def existing_urls_and_titles(exclude_date=None):
     seen_urls, seen_titles = set(), set()
+
+    # 1. Permanent append-only history ledger (survives 180-item sliding-window pruning!)
+    ledger = load_seen_history()
+    for u in ledger.get("urls") or []:
+        if u:
+            seen_urls.add(str(u).lower())
+    for t in ledger.get("titles") or []:
+        if t:
+            tl = str(t).strip().lower()
+            seen_titles.add(tl)
+            nt = norm_title(tl)
+            if len(nt) >= 4:
+                seen_titles.add(nt)
+    for nt in ledger.get("normTitles") or []:
+        if nt and len(str(nt)) >= 4:
+            seen_titles.add(str(nt))
+
+    # 2. Current daily-feed.json
     feed = load_feed()
     for it in feed.get("items", []):
         if exclude_date and it.get("discoveredDate") == exclude_date:
@@ -300,12 +368,24 @@ def existing_urls_and_titles(exclude_date=None):
         if it.get("canonicalId"):
             seen_urls.add(it["canonicalId"].lower())
         if it.get("title"):
-            seen_titles.add(it["title"].strip().lower())
+            tl = it["title"].strip().lower()
+            seen_titles.add(tl)
+            nt = norm_title(tl)
+            if len(nt) >= 4:
+                seen_titles.add(nt)
+
+    # 3. Seed data.js (both URLs AND titles so seed works never get re-ingested as "daily new")
     if SEED_DATA_JS.exists():
         txt = SEED_DATA_JS.read_text(encoding="utf-8", errors="ignore")
         for u in re.findall(r'sourceUrl:\s*"([^"]+)"', txt):
             for k in canonical_url_keys(u):
                 seen_urls.add(k)
+        for t in re.findall(r'title:\s*"([^"]+)"', txt):
+            tl = t.strip().lower()
+            seen_titles.add(tl)
+            nt = norm_title(tl)
+            if len(nt) >= 4:
+                seen_titles.add(nt)
     return seen_urls, seen_titles
 
 
@@ -1653,16 +1733,18 @@ def fetch_vibefather_live_models():
 
 
 def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="", default_model_family=""):
-    """Extract VibeFather template cards with REAL nested model.name, facet=type tags, and popular signal."""
+    """Extract VibeFather template cards with strict per-card slicing (zero cross-card bleed of tags/models)."""
     cards = []
     if not raw_html:
         return cards
     unesc = raw_html.replace('\\"', '"').replace('\\\\', '\\')
-    for m in re.finditer(r'"slug":"([a-z0-9-]{4,80})","name":"([^"]+)","title":"([^"]+)","tagline":"([^"]*)"', unesc):
+    matches = list(re.finditer(r'"slug":"([a-z0-9-]{4,80})","name":"([^"]+)","title":"([^"]+)","tagline":"([^"]*)"', unesc))
+    for idx, m in enumerate(matches):
         slug = m.group(1)
         if slug in seen_slugs:
             continue
-        chunk = unesc[max(0, m.start() - 250):min(len(unesc), m.end() + 1400)]
+        next_start = matches[idx + 1].start() if idx + 1 < len(matches) else len(unesc)
+        chunk = unesc[m.start():min(next_start, m.end() + 2000)]
         m_mp4 = re.search(r'"mp4":"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?\.mp4)"', chunk)
         m_webp = re.search(r'"webp":"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?\.webp)"', chunk)
         if not m_webp:
@@ -1675,24 +1757,26 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
         m_stack = re.search(r'"stack":"([^"]*)"', chunk)
         stack = m_stack.group(1) if m_stack else ""
 
-        # Parse real nested "model":{"slug":"...","name":"..."}
+        # Parse real nested "model":{"slug":"...","name":"..."} strictly inside THIS card's slice
         m_mod_obj = re.search(r'"model":\{[^}]*"name":"([^"]{2,48})"', chunk)
         model_raw = decode_json_escapes(m_mod_obj.group(1).strip()) if m_mod_obj else default_model_name
         if not model_raw:
             m_mod_str = re.search(r'"modelName":"([^"]{2,48})"', chunk)
             model_raw = decode_json_escapes(m_mod_str.group(1).strip()) if m_mod_str else ""
 
-        # Parse real type & style tags
-        type_tags = re.findall(r'"name":"([^"]{2,32})","facet":"type"', chunk)
-        effect_tags = re.findall(r'"name":"([^"]{2,32})","facet":"effect"', chunk)
+        # Parse real type & style tags strictly inside THIS card's slice
+        type_tags = [decode_json_escapes(x) for x in re.findall(r'"name":"([^"]{2,32})","facet":"type"', chunk)]
+        effect_tags = [decode_json_escapes(x) for x in re.findall(r'"name":"([^"]{2,32})","facet":"effect"', chunk)]
         is_popular = '"popular":true' in chunk
+        m_dt = re.search(r'"(?:createdAt|publishedAt|updatedAt)":"(20\d\d-\d\d-\d\d)', chunk)
+        posted_at = m_dt.group(1) if m_dt else today_dash()
 
         blob = f"{title} {slug} {tagline} {stack} {' '.join(type_tags)} {' '.join(effect_tags)}"
         if GENERIC_AI_BAN_RE.search(blob):
             continue
-        # Also reject pure Slide Deck / Resume / Generic Portfolio types via VibeFather facet=type
+        # Reject pure Slide Deck / Resume / Generic Portfolio / Personal Site types via THIS card's own facet=type
         tl_set = {x.lower() for x in type_tags}
-        if tl_set & {"slides", "resume", "portfolio"}:
+        if tl_set & {"slides", "slide deck", "ppt", "resume", "resume & cv", "portfolio", "personal site"}:
             continue
 
         seen_slugs.add(slug)
@@ -1710,7 +1794,7 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
             "modelName": mname,
             "category": cat,
             "popular": is_popular,
-            "postedAt": today_dash(),
+            "postedAt": posted_at,
             "hasVerbatimPrompt": True,
             "typeTags": type_tags,
             "priorityRank": 0 if (cat == "game" or is_popular) else (1 if m_mp4 else 2),
@@ -1729,7 +1813,7 @@ RAW_TWEET_TITLE_RE = re.compile(
 
 
 def parse_vibefather_live_pages(max_pages=10):
-    """Scan vibefather.ai/templates pages 1..N PLUS dynamic newest & ALL Claude-family /models/<slug> pages."""
+    """Scan vibefather.ai latest pages + dedicated game/app/interactive facets + ALL Claude & newest frontier model pages."""
     results = []
     seen_slugs = set()
     live_models, _ = fetch_vibefather_live_models()
@@ -1738,20 +1822,33 @@ def parse_vibefather_live_pages(max_pages=10):
     for page_num in range(1, max_pages + 1):
         url = "https://vibefather.ai/templates" if page_num == 1 else f"https://vibefather.ai/templates?page={page_num}"
         raw = fetch_text(url, timeout=16)
+        got = _parse_vibefather_cards_from_html(raw, seen_slugs)
+        results.extend(got)
+        if not raw:
+            break
+
+    # 2. Scan dedicated high-craft interactive facets (games, web-apps, mobile-apps, tactile-ui, toys, products)
+    facet_urls = [
+        "https://vibefather.ai/templates?type=game",
+        "https://vibefather.ai/templates?type=game&page=2",
+        "https://vibefather.ai/templates?type=web-app",
+        "https://vibefather.ai/templates?type=mobile-app",
+        "https://vibefather.ai/templates?type=interactive",
+        "https://vibefather.ai/templates?type=tactile-ui",
+        "https://vibefather.ai/templates?type=toy",
+        "https://vibefather.ai/templates?type=product",
+    ]
+    for furl in facet_urls:
+        raw = fetch_text(furl, timeout=16)
         results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
 
-    # 2. Scan ALL Claude-family model pages with pagination (pages 1..4 so all 75 Opus 5.5 + 36 Sonnet 5.5 + Fable 5.2 + future Claude are discovered!)
-    #    + top 6 newest non-Claude frontier models (MiniMax M4, GLM-5.4, GPT-6.2 Sol, Gemini 4 Carbon/Neon, Kimi K3.1...)
+    # 3. Scan ALL Claude-family model pages (Fable 5.2, Opus 5.5, Sonnet 5.5, future Claude 6...)
+    #    + top 8 newest non-Claude frontier models (MiniMax M4, GLM-5.4, GPT-6.2 Sol/Astra, Gemini 4 Carbon/Neon, Kimi K3.1...)
     claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c][:6]
-    other_newest = [(sl, nm) for sl, nm, is_c in live_models if not is_c][:6]
+    other_newest = [(sl, nm) for sl, nm, is_c in live_models if not is_c][:8]
     for sl, nm in claude_models:
-        for mp in range(1, 5):
-            m_url = f"https://vibefather.ai/models/{sl}" if mp == 1 else f"https://vibefather.ai/models/{sl}?page={mp}"
-            raw = fetch_text(m_url, timeout=16)
-            got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude")
-            results.extend(got)
-            if not got:
-                break
+        raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude"))
     for sl, nm in other_newest:
         raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
         results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
@@ -1762,6 +1859,7 @@ def parse_vibefather_live_pages(max_pages=10):
 def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
     candidates = []
     added = set()
+    added_norm_titles = set()
     if live_model_ranks is None:
         _, live_model_ranks = fetch_vibefather_live_models()
 
@@ -1771,11 +1869,14 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             ukeys.append(c["canonicalId"].lower())
         raw_title = (c.get("title") or "").strip()
         t = raw_title.lower()
+        nt = norm_title(raw_title)
         if not ukeys or not raw_title or not (c.get("mp4Url") or c.get("animatedWebp")):
             return
         if len(raw_title) > 84 or RAW_TWEET_TITLE_RE.search(raw_title):
             return
-        if any(k in seen_urls or k in added for k in ukeys) or t in seen_titles:
+        if any(k in seen_urls or k in added for k in ukeys):
+            return
+        if t in seen_titles or (len(nt) >= 4 and (nt in seen_titles or nt in added_norm_titles)):
             return
         if GENERIC_AI_BAN_RE.search(f"{raw_title} {c.get('description','')}"):
             return
@@ -1786,16 +1887,26 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         c["titleTokens"] = title_tokens(raw_title)
         c["conceptTokens"] = concept_tokens(raw_title, c.get("description", ""))
         fresh = model_freshness_score(c.get("modelName", ""), live_model_ranks, c.get("postedAt", ""))
+        is_vf = c.get("source") == "VibeFather"
+        is_legacy_clip = (not is_vf) and c.get("category") == "design"
+        posted_s = str(c.get("postedAt") or "")[:10]
+        is_old_oct = (not is_vf) and bool(re.match(r"20\d\d-\d\d-\d\d$", posted_s)) and posted_s < "2026-11-01"
+        c["isLegacyClip"] = is_legacy_clip
         quality_bonus = (
-            (8.0 if c.get("category") == "game" else 0.0)
+            (10.0 if c.get("category") == "game" else 0.0)
+            + (10.0 if is_vf else 0.0)
             + (6.0 if c.get("popular") else 0.0)
             + (5.0 if c.get("hasVerbatimPrompt") else 0.0)
             + (4.0 if c.get("mp4Url") else 0.0)
             + (4.0 if c.get("demoUrl") else 0.0)
+            - (18.0 if is_legacy_clip else 0.0)
+            - (12.0 if is_old_oct else 0.0)
         )
         c["rankScore"] = fresh + quality_bonus
         for k in ukeys:
             added.add(k)
+        if len(nt) >= 4:
+            added_norm_titles.add(nt)
         candidates.append(c)
 
     # 1. Dynamic Multi-Model Curated Skillry.dev Discovery (Claude Fable 5.2, Gemini 4 Argon, Kimi K3.1, AND future curated models!)
@@ -1845,7 +1956,7 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             sk_pushed += 1
     print(f"    [scan] skillry.dev dynamic multi-model pool -> {sk_pushed} unseen curated candidates", flush=True)
 
-    # 2. VibeFather Live Catalog (pages 1-10 + ALL Claude /models/* + top 6 newest other /models/*)
+    # 2. VibeFather Live Catalog (pages 1-10 + game/app/interactive facets + ALL Claude /models/* + top 8 other /models/*)
     vf_live = parse_vibefather_live_pages(max_pages=10)
     vf_pushed = 0
     for c in vf_live:
@@ -1860,9 +1971,9 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
 
 def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens=None):
     """
-    Game-heavy (~6/13 games, +web/app/design/product) & Claude-leaning (~70% Claude + ~30% other cutting-edge models),
+    Game-heavy (~5-6/13 genuine games + web/app/product/design) & Claude-leaning (~7-9 Claude + ~4-6 other frontier models),
     STRICTLY enforcing anti-reskin archetype uniqueness, pure-title & concept similarity gates,
-    7-day cooldown, and per-model diversity (max 2 per single non-Claude model/day).
+    7-day cooldown, max-1 legacy non-interactive video clip/day, and per-model diversity.
     """
     recent_7d_arch = dict(recent_7d_arch or {})
     recent_150_tokens = list(recent_150_tokens or [])
@@ -1882,9 +1993,13 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
     today_title_tokens = []
     today_concept_tokens = []
     other_model_counts = {}
+    legacy_clip_count = [0]
 
     def pop_diverse(pool, want_fam, strict=True):
         for idx, c in enumerate(pool):
+            # Cap non-interactive legacy Skillry clips to max 1 per day so fresh games/web/apps always lead
+            if c.get("isLegacyClip") and legacy_clip_count[0] >= (1 if strict else 2):
+                continue
             arch = c.get("archetype") or classify_archetype(c.get("title", ""), c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
             t_toks = c.get("titleTokens") or title_tokens(c.get("title", ""))
             c_toks = c.get("conceptTokens") or concept_tokens(c.get("title", ""), c.get("description", ""))
@@ -1914,21 +2029,36 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
             today_concept_tokens.append(c_toks)
             if want_fam == "other":
                 other_model_counts[mname] = other_model_counts.get(mname, 0) + 1
+            if picked.get("isLegacyClip"):
+                legacy_clip_count[0] += 1
             return picked
         return None
 
     def pop_best(want_cat, want_fam):
         alt_fam = "other" if want_fam == "claude" else "claude"
-        # Preserve the planned Claude vs. other-model ratio FIRST (never let other models cannibalize Claude slots),
-        # while always keeping same-day uniqueness & pure-title anti-reskin gates 100% locked!
-        phases = [
-            ([(want_cat, want_fam)], True),
-            ([(want_cat, want_fam)], False),
-            ([(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat], True),
-            ([(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat], False),
-            ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat]], True),
-            ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat]], False),
-        ]
+        # For GAME slots, preserve genuine playable games FIRST (claude -> other) so games never collapse into legacy video clips!
+        # For non-game slots (web/app/product/design), preserve the planned Claude-leaning family ratio FIRST!
+        if want_cat == "game":
+            phases = [
+                ([("game", want_fam)], True),
+                ([("game", want_fam)], False),
+                ([("game", alt_fam)], True),
+                ([("game", alt_fam)], False),
+                ([(fc, want_fam) for fc in ("web", "app", "product", "design")], True),
+                ([(fc, alt_fam) for fc in ("web", "app", "product", "design")], True),
+                ([(fc, want_fam) for fc in ("web", "app", "product", "design")], False),
+                ([(fc, alt_fam) for fc in ("web", "app", "product", "design")], False),
+            ]
+        else:
+            other_cats = [fc for fc in ("web", "app", "product", "game", "design") if fc != want_cat]
+            phases = [
+                ([(want_cat, want_fam)], True),
+                ([(want_cat, want_fam)], False),
+                ([(fc, want_fam) for fc in other_cats], True),
+                ([(fc, want_fam) for fc in other_cats], False),
+                ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in other_cats]], True),
+                ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in other_cats]], False),
+            ]
         for pairs, strict in phases:
             for c_cat, c_fam in pairs:
                 hit = pop_diverse(buckets[(c_cat, c_fam)], c_fam, strict=strict)
@@ -2007,9 +2137,10 @@ def discover_design_3d_candidates(seen_urls, seen_titles):
     def push(cat, c):
         ukeys = canonical_url_keys(c.get("url"))
         t = (c.get("title") or "").strip().lower()
+        nt = norm_title(t)
         if not ukeys or len(c.get("galleryImgs") or []) < 5:
             return
-        if any(k in seen_urls or k in added for k in ukeys) or t in seen_titles:
+        if any(k in seen_urls or k in added for k in ukeys) or t in seen_titles or (len(nt) >= 4 and nt in seen_titles):
             return
         for k in ukeys:
             added.add(k)
@@ -2853,7 +2984,8 @@ def main():
         for i, c in enumerate(ai_ranked[:ai_quota], 1):
             print(
                 f"  A{i:02d}. [{c['category']:7s}/{c['modelFamily']:6s}] model={c['modelName']:20s} "
-                f"arch={c.get('archetype',''):16s} score={c.get('rankScore',0):5.1f} | {c['title'][:58]}"
+                f"dt={str(c.get('postedAt',''))[:10]:10s} src={c.get('source','')[:12]:12s} "
+                f"arch={c.get('archetype',''):16s} score={c.get('rankScore',0):5.1f} | {c['title'][:52]}"
             )
         return
 
@@ -2898,7 +3030,8 @@ def main():
                 if cand.get("canonicalId"):
                     ukeys.append(cand["canonicalId"].lower())
                 t = (cand.get("title") or "").strip().lower()
-                if not ukeys or any(k in seen_urls for k in ukeys) or t in seen_titles:
+                nt = norm_title(t)
+                if not ukeys or any(k in seen_urls for k in ukeys) or t in seen_titles or (len(nt) >= 4 and nt in seen_titles):
                     continue
                 cand_arch = cand.get("archetype") or classify_archetype(
                     cand.get("title", ""), cand.get("description", ""), cand.get("typeTags") or cand.get("tags") or [], cand.get("category", "")
@@ -2940,10 +3073,15 @@ def main():
                     continue
                 item = build_item(cand, key, item_id, date_str, now_ms, len(added) + 1, refs)
                 item["archetype"] = cand_arch
+                posted_dt = str(cand.get("postedAt") or "")[:10]
+                if re.match(r"20\d\d-\d\d-\d\d$", posted_dt):
+                    item["publishedDate"] = posted_dt
                 added.append(item)
                 for k in ukeys:
                     seen_urls.add(k)
                 seen_titles.add(t)
+                if len(nt) >= 4:
+                    seen_titles.add(nt)
                 used_cats.add(cand["category"])
                 if not cand_arch.startswith("unique:"):
                     today_archs.add(cand_arch)
@@ -3009,6 +3147,7 @@ def main():
         f" · {' / '.join(model_names)}，设计/3D 精品 {len(design_ingested)} 部），每部 1 动图 + 5 作品图（共 {total_imgs} 张）"
     )
     save_feed(feed)
+    append_seen_history(ingested)
     print(f"DONE: Added {len(ingested)} works ({len(ai_ingested)} AI [games={game_cnt}, claude={claude_cnt}] + {len(design_ingested)} Design/3D, {total_imgs} imgs). Total daily items: {len(feed['items'])}.")
 
 
