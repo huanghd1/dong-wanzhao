@@ -5,8 +5,8 @@
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-12-11T01:17:01+08:00",
-  "lastRunSummary": "2026-12-11 自动新增 15 部（顶尖 AI 13 部：含游戏 1 部 / Claude 10 部 · Kimi K3.1 / Claude Fable 5.2 / GLM-5.4 / Gemini 4 Neon，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
+  "lastUpdatedAt": "2026-12-11T22:08:10+08:00",
+  "lastRunSummary": "2026-12-11 自动新增 15 部（顶尖 AI 13 部：含游戏 3 部 / Claude 5 部 · Gemini 4 Neon / Claude Fable 5.2 / GLM-5.4 / GPT-6.2 Astra，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -19,101 +19,13 @@
       "id": "dy-20261211-216",
       "key": "DY-216",
       "type": "daily",
-      "category": "art",
-      "routedViews": [
-        "daily",
-        "awards"
-      ],
-      "discoveredDate": "2026-12-11",
-      "title": "Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge",
-      "domain": "每日精选 / 美术 · Colossal Fine Art",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "美术",
-        "Colossal",
-        "单品精品"
-      ],
-      "essence": "To María Sosa and Noé Martínez of RojoNegro, knowledge is a living thing. Do stories and artists like this matter to you? Become a Colossal Member today and support independent arts publishing for as ",
-      "dna": [
-        [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #AF7047 / 深墨 #191310 / 核心强调 #CA9066 / 辅色 #D4C5B2 / 辅色 #975F3C"
-        ],
-        [
-          "艺术构成与空间张力",
-          "手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
-        ],
-        [
-          "表面肌理与光影氛围",
-          "博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一"
-        ],
-        [
-          "展陈视角编排",
-          "主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度"
-        ]
-      ],
-      "notes": [
-        "艺术与空间呈现必须保留充分的负空间（Negative Space）让材质肌理与造型剪影成为绝对主角",
-        "定向光与微距景深需突出表面工艺质感（纤维/雕塑/陶瓷/光影折射），避免过度锐化与过饱和失真",
-        "整组画面保持统一的色温基调与展陈秩序，不为追求热闹叠加破坏氛围的多余界面装饰"
-      ],
-      "notesLabel": "设计精髓 & 避坑",
-      "originalPrompt": "请以「Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的美术作品（或对应 3D/网页展板）。\n\n【核心参考】To María Sosa and Noé Martínez of RojoNegro, knowledge is a living thing. Do stories and artists like this matter to you? Become a Colossal Member today and support independent arts publishing for as \n【实测色板】中性光影层次 · 主底 #AF7047 / 深墨 #191310 / 核心强调 #CA9066 / 辅色 #D4C5B2 / 辅色 #975F3C\n【艺术构成与空间张力】手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n【表面肌理与光影氛围】博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一\n【展陈视角编排】主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度\n【参考原站】https://www.thisiscolossal.com/2026/12/rojonegro-la-asamblea-del-barro-public-sculpture/",
-      "sourceUrl": "https://www.thisiscolossal.com/2026/12/rojonegro-la-asamblea-del-barro-public-sculpture/",
-      "updatedAt": 1796922941013,
-      "refs": [
-        {
-          "title": "Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge · 动态全览展映",
-          "tag": "动态展映",
-          "src": "./assets/refs/daily-20261211-216-1.webp",
-          "caption": "由同一作品 5 张 Colossal Fine Art 高清作品图合成的平滑推镜动态展映。"
-        },
-        {
-          "title": "Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge · 主视觉英雄视角",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-216-2.jpg",
-          "caption": "Colossal Fine Art 精选主视觉，呈现作品整体体量、比例与光影氛围。"
-        },
-        {
-          "title": "Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge · 核心形态与立面视角",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-216-3.jpg",
-          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
-        },
-        {
-          "title": "Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge · 材质纹理与工艺细部",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-216-4.jpg",
-          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
-        },
-        {
-          "title": "Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge · 空间纵深与环境关系",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-216-5.jpg",
-          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
-        },
-        {
-          "title": "Sacred Trees Yield Hundreds of Clay Tiles in RojoNegro’s Tribute to Indigenous Knowledge · 多维视角与创作拆解",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-216-6.jpg",
-          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
-        }
-      ],
-      "archetype": "unique:art"
-    },
-    {
-      "id": "dy-20261211-217",
-      "key": "DY-217",
-      "type": "daily",
       "category": "industrial",
       "routedViews": [
         "daily",
         "awards"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "Brutalism and the Walkman inform design of Nothing's first AI product",
+      "title": "Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi",
       "domain": "每日精选 / 工业设计 · Dezeen Design",
       "status": "backlog",
       "priority": 1,
@@ -123,11 +35,11 @@
         "Dezeen",
         "单品精品"
       ],
-      "essence": "British tech company Nothing has launched its first AI-led product: an upgraded version of its Ear headphones and microphone-equipped case. The post Brutalism and the Walkman inform design of Nothing'",
+      "essence": "Dutch designer Hella Jongerius has wrapped golf carts in colourful textiles fitted with solar cells for the Frank Gehry-designed Guggenheim Abu Dhabi, which opens today. The post Solar textiles charge",
       "dna": [
         [
           "实测视觉色板",
-          "暗场高对比 · 主底 #010101 / 高光/文字 #BBC7CB / 辅色 #999FAC / 辅色 #302F35 / 辅色 #605E68"
+          "中性光影层次 · 主底 #E3E3E3 / 深墨 #1C1B1E / 辅色 #D5D2CC / 辅色 #36404C / 辅色 #C5BFB5"
         ],
         [
           "工业造型与硬表面结构",
@@ -148,48 +60,136 @@
         "主体底部必须保留细腻接触阴影（Contact Shadow），接缝、铭牌、按键与内部光学结构需建出真实几何细节"
       ],
       "notesLabel": "设计精髓 & 避坑",
-      "originalPrompt": "请以「Brutalism and the Walkman inform design of Nothing's first AI product」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的工业设计作品（或对应 3D/网页展板）。\n\n【核心参考】British tech company Nothing has launched its first AI-led product: an upgraded version of its Ear headphones and microphone-equipped case. The post Brutalism and the Walkman inform design of Nothing'\n【实测色板】暗场高对比 · 主底 #010101 / 高光/文字 #BBC7CB / 辅色 #999FAC / 辅色 #302F35 / 辅色 #605E68\n【工业造型与硬表面结构】3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n【PBR 材质与影棚布光】区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光\n【展板四机位规范】70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底\n【参考原站】https://www.dezeen.com/2026/12/09/nothing-ai-ear-note-earbuds-brutalism-walkman/",
-      "sourceUrl": "https://www.dezeen.com/2026/12/09/nothing-ai-ear-note-earbuds-brutalism-walkman/",
-      "updatedAt": 1796922940013,
+      "originalPrompt": "请以「Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的工业设计作品（或对应 3D/网页展板）。\n\n【核心参考】Dutch designer Hella Jongerius has wrapped golf carts in colourful textiles fitted with solar cells for the Frank Gehry-designed Guggenheim Abu Dhabi, which opens today. The post Solar textiles charge\n【实测色板】中性光影层次 · 主底 #E3E3E3 / 深墨 #1C1B1E / 辅色 #D5D2CC / 辅色 #36404C / 辅色 #C5BFB5\n【工业造型与硬表面结构】3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n【PBR 材质与影棚布光】区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光\n【展板四机位规范】70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底\n【参考原站】https://www.dezeen.com/2026/12/11/hella-jongerius-golf-buggies-guggenheim-abu-dhabi/",
+      "sourceUrl": "https://www.dezeen.com/2026/12/11/hella-jongerius-golf-buggies-guggenheim-abu-dhabi/",
+      "updatedAt": 1796998016693,
       "refs": [
         {
-          "title": "Brutalism and the Walkman inform design of Nothing's first AI product · 动态全览展映",
+          "title": "Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi · 动态全览展映",
           "tag": "动态展映",
-          "src": "./assets/refs/daily-20261211-217-1.webp",
+          "src": "./assets/refs/daily-20261211-216-r2206-1.webp",
           "caption": "由同一作品 5 张 Dezeen Design 高清作品图合成的平滑推镜动态展映。"
         },
         {
-          "title": "Brutalism and the Walkman inform design of Nothing's first AI product · 主视觉英雄视角",
+          "title": "Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi · 主视觉英雄视角",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-217-2.jpg",
+          "src": "./assets/refs/daily-20261211-216-r2206-2.jpg",
           "caption": "Dezeen Design 精选主视觉，呈现作品整体体量、比例与光影氛围。"
         },
         {
-          "title": "Brutalism and the Walkman inform design of Nothing's first AI product · 核心形态与立面视角",
+          "title": "Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi · 核心形态与立面视角",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-217-3.jpg",
+          "src": "./assets/refs/daily-20261211-216-r2206-3.jpg",
           "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
         },
         {
-          "title": "Brutalism and the Walkman inform design of Nothing's first AI product · 材质纹理与工艺细部",
+          "title": "Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi · 材质纹理与工艺细部",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-217-4.jpg",
+          "src": "./assets/refs/daily-20261211-216-r2206-4.jpg",
           "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
         },
         {
-          "title": "Brutalism and the Walkman inform design of Nothing's first AI product · 空间纵深与环境关系",
+          "title": "Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi · 空间纵深与环境关系",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-217-5.jpg",
+          "src": "./assets/refs/daily-20261211-216-r2206-5.jpg",
           "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
         },
         {
-          "title": "Brutalism and the Walkman inform design of Nothing's first AI product · 多维视角与创作拆解",
+          "title": "Solar textiles charge up visitor buggies at Guggenheim Abu Dhabi · 多维视角与创作拆解",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-217-6.jpg",
+          "src": "./assets/refs/daily-20261211-216-r2206-6.jpg",
           "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
         }
       ],
-      "archetype": "morse_hardware"
+      "archetype": "unique:industrial"
+    },
+    {
+      "id": "dy-20261211-217",
+      "key": "DY-217",
+      "type": "daily",
+      "category": "art",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-11",
+      "title": "Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama",
+      "domain": "每日精选 / 美术 · Colossal Fine Art",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "美术",
+        "Colossal",
+        "单品精品"
+      ],
+      "essence": "Playful and wildly expressive, Chris Wolston's designs channel a full range of emotion. Do stories and artists like this matter to you? Become a Colossal Member today and support independent arts publ",
+      "dna": [
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #E9E9EC / 深墨 #323320 / 核心强调 #9B8268 / 辅色 #CACACE / 辅色 #46482E"
+        ],
+        [
+          "艺术构成与空间张力",
+          "硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝"
+        ],
+        [
+          "表面肌理与光影氛围",
+          "博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一"
+        ],
+        [
+          "展陈视角编排",
+          "主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度"
+        ]
+      ],
+      "notes": [
+        "艺术与空间呈现必须保留充分的负空间（Negative Space）让材质肌理与造型剪影成为绝对主角",
+        "定向光与微距景深需突出表面工艺质感（纤维/雕塑/陶瓷/光影折射），避免过度锐化与过饱和失真",
+        "整组画面保持统一的色温基调与展陈秩序，不为追求热闹叠加破坏氛围的多余界面装饰"
+      ],
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "请以「Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的美术作品（或对应 3D/网页展板）。\n\n【核心参考】Playful and wildly expressive, Chris Wolston's designs channel a full range of emotion. Do stories and artists like this matter to you? Become a Colossal Member today and support independent arts publ\n【实测色板】中性光影层次 · 主底 #E9E9EC / 深墨 #323320 / 核心强调 #9B8268 / 辅色 #CACACE / 辅色 #46482E\n【艺术构成与空间张力】硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝\n【表面肌理与光影氛围】博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一\n【展陈视角编排】主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度\n【参考原站】https://www.thisiscolossal.com/2026/12/chris-wolston-wicker-chairs/",
+      "sourceUrl": "https://www.thisiscolossal.com/2026/12/chris-wolston-wicker-chairs/",
+      "updatedAt": 1796998015693,
+      "refs": [
+        {
+          "title": "Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261211-217-r2206-1.webp",
+          "caption": "由同一作品 5 张 Colossal Fine Art 高清作品图合成的平滑推镜动态展映。"
+        },
+        {
+          "title": "Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261211-217-r2206-2.jpg",
+          "caption": "Colossal Fine Art 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261211-217-r2206-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261211-217-r2206-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261211-217-r2206-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Chris Wolston’s Cheeky Wicker Chairs Have a Flair for Drama · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261211-217-r2206-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ],
+      "archetype": "unique:art"
     },
     {
       "id": "dy-20261211-218",
@@ -197,40 +197,40 @@
       "type": "daily",
       "category": "game",
       "modelFamily": "other",
-      "modelName": "Kimi K3.1",
+      "modelName": "Gemini 4 Neon",
       "routedViews": [
         "daily",
         "games",
         "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "Snowball Fight Game: Kimi vs Opus",
-      "domain": "每日精选 / 游戏 · Skillry-Kimi K3.1",
+      "title": "Island Postal Route Game",
+      "domain": "每日精选 / 游戏 · VibeFather",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
         "游戏",
-        "Kimi K3.1",
-        "Skillry-Kimi K3.1"
+        "Gemini 4 Neon",
+        "VibeFather"
       ],
-      "essence": "雪球大战游戏：Kimi 与 Opus 对比。 作者 @OxEnsooo 实录：Same prompt, two models. One followed it, one improvised 👀 Kimi K3.1 Pro vs Claude Opus 5.5, snowball fight game Which one would you pick?",
+      "essence": "Walk a tiny autumn island, earn three elemental stamps, and open the hilltop temple gate.",
       "dna": [
         [
-          "实测视觉色板",
-          "浅色编辑极简 · 主底 #F9F9F9 / 深墨 #56463D / 辅色 #E6E6E6 / 辅色 #6D6C6F / 辅色 #C3CCD7"
+          "核心色板",
+          "forest_ink #24332D / letter_paper #FFF7E8 / aged_parchment #F1E2C2 / trail_ochre #D7BC8F / moss #6F8154 / pine #355849"
         ],
         [
-          "原创作思路（作者实录）",
-          "@OxEnsooo：Same prompt, two models. One followed it, one improvised 👀 Kimi K3.1 Pro vs Claude Opus 5.5, snowball fight game Which one would you pick?"
+          "字体体系",
+          "Fraunces Variable（600/700） · DM Sans Variable（400/500/600/700）"
         ],
         [
-          "渲染与交互架构",
-          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+          "核心结构与交互",
+          "Build [BRAND], an original English-language third-person 3D exploration game on [ISLAND_NAME], an invented [SETTING], for [AUDIENCE]. The default tagline is 'Three stamps. One"
         ],
         [
-          "画面与节奏规范",
-          "原生 1452×2976（竖屏全画幅 9:16 · 演示节奏 45s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Run gameplay with a fixed 1/60-second simulation step and capped frame delta. Use a simple articulated walk cycle driven by actual；Damp the follow camera and courier heading w"
         ]
       ],
       "notes": [
@@ -238,50 +238,51 @@
         "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
         "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【复刻实现蓝图 · 雪球大战游戏：Kimi 与 Opus 对比】\n请使用代码端到端复刻「Snowball Fight Game: Kimi vs Opus」（雪球大战游戏：Kimi 与 Opus 对比）的核心视觉与交互体验。\n- 原作者技术说明（@OxEnsooo）：Same prompt, two models. One followed it, one improvised 👀 Kimi K3.1 Pro vs Claude Opus 5.5, snowball fight game Which one would you pick?\n- 实测色板规范：浅色编辑极简 · 主底 #F9F9F9 / 深墨 #56463D / 辅色 #E6E6E6 / 辅色 #6D6C6F / 辅色 #C3CCD7\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1452×2976（竖屏全画幅 9:16 · 演示节奏 45s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/kimi-k3-1/oxensooo-427638",
-      "updatedAt": 1796922941013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Island Postal Route Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], an original English-language third-person 3D exploration game on [ISLAND_NAME], an invented [SETTING], for [AUDIENCE]. The default tagline is 'Three stamps. One open gate.' The player guides an original postal courier on foot, discovers wind, river, and mountain shrines in any order, collects one stamp at each, and opens a northbound temple gate for the final delivery. The entire product is one playable static page at index.html, with a live island as the first-screen visual anchor and no marketing landing page.\n\n- Audience: Indie hackers, front-end developers, designers, creative-coding learners, and casual players who enjoy gentle exploration. The interface must welcome first-time 3D players with short instructions, forgiving collisions, clear signs, and no timers or combat while keeping the world data and game logic straightforward to adapt.\n- Goal: Deliver a complete low-pressure game loop: walk from the post house, follow paths, discover and activate three shrines in any order, see each stamp enter the quest log, open the temple gate after the third stamp, cross the threshold, and reach a completion panel with replay and reset controls. Preserve collected sta\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/island-postal-route-game",
+      "updatedAt": 1796998016693,
       "refs": [
         {
-          "title": "Snowball Fight Game: Kimi vs Opus · 动态实机录屏",
+          "title": "Island Postal Route Game · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-218-1.webp",
-          "caption": "同作品实机动态演示（原生 1452×2976 · Skillry-Kimi K3.1），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-218-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Snowball Fight Game: Kimi vs Opus · 首屏与主视觉",
+          "title": "Island Postal Route Game · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-218-2.jpg",
+          "src": "./assets/refs/daily-20261211-218-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Snowball Fight Game: Kimi vs Opus · 核心场景与版式",
+          "title": "Island Postal Route Game · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-218-3.jpg",
+          "src": "./assets/refs/daily-20261211-218-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Snowball Fight Game: Kimi vs Opus · 实机交互与玩法",
+          "title": "Island Postal Route Game · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-218-4.jpg",
+          "src": "./assets/refs/daily-20261211-218-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Snowball Fight Game: Kimi vs Opus · 光影动效与高潮",
+          "title": "Island Postal Route Game · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-218-5.jpg",
+          "src": "./assets/refs/daily-20261211-218-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Snowball Fight Game: Kimi vs Opus · 完整闭环与细节",
+          "title": "Island Postal Route Game · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-218-6.jpg",
+          "src": "./assets/refs/daily-20261211-218-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:oxensooo-427638",
-      "archetype": "unique:game"
+      "canonicalId": "vf:island-postal-route-game",
+      "archetype": "unique:game",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-219",
@@ -296,7 +297,7 @@
         "fable"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "3D Exhibition Booth Configurator",
+      "title": "3D Modular Shelving Configurator",
       "domain": "每日精选 / 产品 · VibeFather",
       "status": "backlog",
       "priority": 2,
@@ -306,23 +307,23 @@
         "Claude Fable 5.2",
         "VibeFather"
       ],
-      "essence": "Parametric 3D trade-show booth designer with modular backlit walls, kiosks, sightlines, power/BOM quote and floor spec PNG.",
+      "essence": "Parametric 3D shelving configurator with live dimension sliders, clickable cabinet doors and drawers, PBR finishes and spec export.",
       "dna": [
         [
           "核心色板",
-          "exhibition_concrete #F4F2EE / spec_sheet_white #FFFFFF / anodized_slate_ink #14171F / international_cobalt #1A4BFF / signal_coral #FF4F38 / natural_oak #C79C69"
+          "architectural_plaster #F6F3EC / linen_surface #FFFFFF / forest_slate_ink #1A2624 / terracotta_clay #C8553D / sage_accent #3D6B59 / brushed_brass #C6973F"
         ],
         [
           "字体体系",
-          "Space Grotesk（500/600/700） · Inter（400/500/600） · JetBrains Mono（400/500）"
+          "Fraunces（500/600） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（400/500）"
         ],
         [
           "核心结构与交互",
-          "A parametric Three.js 3D exhibition booth and trade-show stand designer for [BRAND] showcasing a modular booth for [EXHIBITOR_NAME] ('[WALL_TAGLINE]') in [CITY]. Set inside an"
+          "A parametric Three.js 3D modular shelving and furniture configurator for [BRAND] featuring [SYSTEM_NAME] crafted in [CITY] ([LEAD_TIME]). Staged inside a sunlit warm Nordic ar"
         ],
         [
           "动效与质感护栏",
-          "Smooth animated camera glides across preset views ('Aisle Hero', 'Top Floorplan', 'Reception Front', 'Lounge Angle') and gentle da；Instant parametric 3D booth rebuild with smo"
+          "Instant parametric 3D geometry rebuild as sliders drag, paired with smooth spring-eased cabinet door swing and drawer slide animat；Raycasting hover highlight tinting individua"
         ]
       ],
       "notes": [
@@ -331,49 +332,50 @@
         "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案"
       ],
       "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "# 3D Exhibition Booth Configurator\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA parametric Three.js 3D exhibition booth and trade-show stand designer for [BRAND] showcasing a modular booth for [EXHIBITOR_NAME] ('[WALL_TAGLINE]') in [CITY]. Set inside an architectural daylight exhibition hall accented with international cobalt, signal coral, and warm natural oak louvers, users switch booth footprints (3x3m Inline, 6x3m Linear, 6x6m Island, 4x4m Corner), toggle 7 modular 3D booth components (Backlit Brand Wall, Reception Demo Counter, Hanging Overhead Rig, Twin 4K Demo Kiosks, Lounge Seating Pod, Illuminated Product Plinth, Architectural Timber Louver Wall), edit the exhibitor headline & tagline live directly onto the glowing 3D tension fabric wall, swap floor finishes and brand accent colors, toggle Hall Ambient vs Dramatic Spotlight lighting + meter dimensions & visitor sightlines, review live itemized build/rental budget + electrical kW load, and export a 2400x1350 3D + 2D top-down floorplan & BOM PNG offline.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/3d-exhibition-booth-configurator",
-      "updatedAt": 1796922940013,
+      "originalPrompt": "# 3D Modular Shelving Configurator\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA parametric Three.js 3D modular shelving and furniture configurator for [BRAND] featuring [SYSTEM_NAME] crafted in [CITY] ([LEAD_TIME]). Staged inside a sunlit warm Nordic architectural plaster room accented with terracotta clay, deep forest slate, and brushed brass hardware, users adjust exact Width (120–360 cm), Height (90–240 cm), Depth (30–48 cm), Column Count (3–6), and Shelf Rhythm presets (Architectural Grid, Vinyl Archive, Asymmetric Gallery, Low Credenza) while the 3D shelving system rebuilds smoothly in real time. Users can click any shelf bay in 3D to cycle Open Bay → Cabinet Door → Twin Drawers (with an 'Animate Doors/Drawers' preview toggle), switch 5 procedural PBR wood and matte powder-coat finishes, toggle millimeter dimension overlays and styled room props (art books, stoneware vases, vinyl LPs), review live load rating + itemized quote, and export a 3D studio PNG snapshot or printable 2D millimeter fabrication spec sheet offline.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/3d-modular-shelving-configurator",
+      "updatedAt": 1796998015693,
       "refs": [
         {
-          "title": "3D Exhibition Booth Configurator · 动态实机录屏",
+          "title": "3D Modular Shelving Configurator · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-219-1.webp",
+          "src": "./assets/refs/daily-20261211-219-r2206-1.webp",
           "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "3D Exhibition Booth Configurator · 首屏与主视觉",
+          "title": "3D Modular Shelving Configurator · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-219-2.jpg",
+          "src": "./assets/refs/daily-20261211-219-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "3D Exhibition Booth Configurator · 核心场景与版式",
+          "title": "3D Modular Shelving Configurator · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-219-3.jpg",
+          "src": "./assets/refs/daily-20261211-219-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "3D Exhibition Booth Configurator · 实机交互与玩法",
+          "title": "3D Modular Shelving Configurator · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-219-4.jpg",
+          "src": "./assets/refs/daily-20261211-219-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "3D Exhibition Booth Configurator · 光影动效与高潮",
+          "title": "3D Modular Shelving Configurator · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-219-5.jpg",
+          "src": "./assets/refs/daily-20261211-219-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "3D Exhibition Booth Configurator · 完整闭环与细节",
+          "title": "3D Modular Shelving Configurator · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-219-6.jpg",
+          "src": "./assets/refs/daily-20261211-219-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:3d-exhibition-booth-configurator",
-      "archetype": "configurator_3d"
+      "canonicalId": "vf:3d-modular-shelving-configurator",
+      "archetype": "configurator_3d",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-220",
@@ -388,7 +390,7 @@
         "fable"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "A rigged zombie hand that crawls and backflips",
+      "title": "A ramen stall on a rainy Tokyo night",
       "domain": "每日精选 / 设计 · Fable5.2-Showcase",
       "status": "backlog",
       "priority": 2,
@@ -398,23 +400,23 @@
         "Claude Fable 5.2",
         "Fable5.2-Showcase"
       ],
-      "essence": "会爬会后空翻的绑定僵尸手。 作者 @higgsfield_ai 实录：Claude Fable 5.2 built this zombie hand in Blender, gave it a working rig, and animated it crawling, backflipping, and making gestures. Here’s how we",
+      "essence": "东京雨夜里的拉面摊。 作者 @sprinntt 实录：Night Tokyo 04: Ramen Stall 🍜 Claude Fable 5.2 came out today, so it gets the new prompt first. - Claude Fable 5.2 (Claude Code, medium effort): $7.11",
       "dna": [
         [
           "实测视觉色板",
-          "暗场高对比 · 主底 #000000 / 高光/文字 #6C9664 / 辅色 #131720 / 辅色 #507468 / 辅色 #3A5F5D"
+          "暗场高对比 · 主底 #0B1223 / 高光/文字 #EEEBE2 / 核心强调 #8B5956 / 辅色 #331F26 / 辅色 #010207"
         ],
         [
-          "原版 Prompt 精要",
-          "Using Blender's Python API (bpy, bmesh, mathutils), build a complete animation pipeline from scratch and get it right on the first pass: 1. Model an original stylized cartoon "
+          "原创作思路（作者实录）",
+          "@sprinntt：Night Tokyo 04: Ramen Stall 🍜 Claude Fable 5.2 came out today, so it gets the new prompt first. - Claude Fable 5.2 (Claude Code, medium effort): $7.11 - 20 min "
         ],
         [
           "渲染与交互架构",
-          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动"
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
         ],
         [
           "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "原生 1920×1078（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
         ]
       ],
       "notes": [
@@ -423,141 +425,143 @@
         "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Fable 5.2 · @higgsfield_ai）】\nUsing Blender's Python API (bpy, bmesh, mathutils), build a complete animation pipeline from scratch and get it right on the first pass:\n\n1. Model an original stylized cartoon zombie hand with stylized wounds, stitches and a severed stump at the wrist.\n2. Build a production-style rig with custom controllers (IK/FK, gizmo rings, curl sliders).\n3. Animate it pose to pose first, then polish the curves (overlapping action, weight, floor contact).\n4. Set up rich, tactile cartoon shading, texturing and lighting.\n5. Render the final video on a cloud GPU with Higgsfield GPU (the /gpu command).\n\n## 1. Design and modeling\n\nDesign an appealing, characterful stylized cartoon zombie hand with a cartoon game look.\n\n1. Silhouette and proportions\n   - Expressive cartoon anatomy: a broad, sculpted back of the hand, plump palm pads, slightly oversized knuckles, three clear segments on each finger and a two-segment thumb with a heavy base.\n   - Faceted, stylized geometry with clearly readable finger segments and knuckles.\n   - Chunky cartoon fingernails, slightly curved, with a triangular chip on one or two of them.\n2. Zombie details on the back of the hand and the stump\n   - Back of the hand and wrist: clean cartoon zombie details, not gory realism. Add a stylized torn wound on the back of the hand and a cut near the wrist, held shut with 2–3 large metal staples or thick cross-stitches.\n   - Severed stump: a stepped cut of purple-magenta flesh with a smooth, cream-white cartoon bone sticking out of the center, ending in a rounded knob.\n   - Optionally add one or two small craters or scars, or a loose bandage around the wrist, so the silhouette reads clearly from every angle.\n3. Animation-ready topology\n   - Put three parallel edge loops on every finger joint and across the knuckles, so the mesh doesn't collapse or break when a finger\n\n【复刻实现蓝图 · 会爬会后空翻的绑定僵尸手】\n请使用代码端到端复刻「A rigged zombie hand that crawls and backflips」（会爬会后空翻的绑定僵尸手）的核心视觉与交互体验。\n- 原作者技术说明（@higgsfield_ai）：Claude Fable 5.2 built this zombie hand in Blender, gave it a working rig, and animated it crawling, backflipping, and making gestures. Here’s how we built it with Claude and Higgsfield.\n- 实测色板规范：暗场高对比 · 主底 #000000 / 高光/文字 #6C9664 / 辅色 #131720 / 辅色 #507468 / 辅色 #3A5F5D\n- 推荐技术架构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/higgsfield-ai-490135",
-      "updatedAt": 1796922939013,
+      "originalPrompt": "【复刻实现蓝图 · 东京雨夜里的拉面摊】\n请使用代码端到端复刻「A ramen stall on a rainy Tokyo night」（东京雨夜里的拉面摊）的核心视觉与交互体验。\n- 原作者技术说明（@sprinntt）：Night Tokyo 04: Ramen Stall 🍜 Claude Fable 5.2 came out today, so it gets the new prompt first. - Claude Fable 5.2 (Claude Code, medium effort): $7.11 - 20 min One shot, on its own. Press T and the rain slowly turns to snow.\n- 实测色板规范：暗场高对比 · 主底 #0B1223 / 高光/文字 #EEEBE2 / 核心强调 #8B5956 / 辅色 #331F26 / 辅色 #010207\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1078（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/sprinntt-988961",
+      "updatedAt": 1796998014693,
       "refs": [
         {
-          "title": "A rigged zombie hand that crawls and backflips · 动态实机录屏",
+          "title": "A ramen stall on a rainy Tokyo night · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-220-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-220-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1078 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "A rigged zombie hand that crawls and backflips · 首屏与主视觉",
+          "title": "A ramen stall on a rainy Tokyo night · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-220-2.jpg",
+          "src": "./assets/refs/daily-20261211-220-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "A rigged zombie hand that crawls and backflips · 核心场景与版式",
+          "title": "A ramen stall on a rainy Tokyo night · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-220-3.jpg",
+          "src": "./assets/refs/daily-20261211-220-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "A rigged zombie hand that crawls and backflips · 实机交互与玩法",
+          "title": "A ramen stall on a rainy Tokyo night · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-220-4.jpg",
+          "src": "./assets/refs/daily-20261211-220-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "A rigged zombie hand that crawls and backflips · 光影动效与高潮",
+          "title": "A ramen stall on a rainy Tokyo night · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-220-5.jpg",
+          "src": "./assets/refs/daily-20261211-220-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "A rigged zombie hand that crawls and backflips · 完整闭环与细节",
+          "title": "A ramen stall on a rainy Tokyo night · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-220-6.jpg",
+          "src": "./assets/refs/daily-20261211-220-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "f52:higgsfield-ai-490135",
-      "archetype": "unique:design"
+      "canonicalId": "f52:sprinntt-988961",
+      "archetype": "unique:design",
+      "publishedDate": "2026-11-09"
     },
     {
       "id": "dy-20261211-221",
       "key": "DY-221",
       "type": "daily",
-      "category": "design",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini 4 Neon",
       "routedViews": [
         "daily",
-        "aiweb",
-        "fable"
+        "games",
+        "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "A UFO lands at Area 51",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "title": "Parametric Audio EQ & FFT Spectrum",
+      "domain": "每日精选 / 游戏 · VibeFather",
       "status": "backlog",
-      "priority": 2,
+      "priority": 1,
       "starred": false,
       "labels": [
-        "设计",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
+        "游戏",
+        "Gemini 4 Neon",
+        "VibeFather"
       ],
-      "essence": "UFO 降落 51 区。 作者 @danteeonsol 实录：Benchmarked Claude Fable 5.2 with one sentence: \"make me a 30 second video of a UFO visiting Area 51 and greeting humans, ultra detailed, cinematic li",
+      "essence": "Interactive Web Audio 5-band parametric BiquadFilter EQ with draggable bell/shelf nodes, live 60fps FFT spectrum, and synthesized stems.",
       "dna": [
         [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #000000 / 高光/文字 #DEE5E9 / 核心强调 #2C4B6A / 辅色 #0C172B / 辅色 #1A273D"
+          "核心色板",
+          "anodized_studio_graphite #0F1216 / rack_module_charcoal #171C23 / spectrum_phosphor_teal #2DD4BF / bell_curve_amber #F59E0B / peak_clip_vermilion #F43F5E / console_silk_screen #2A323D"
         ],
         [
-          "原版 Prompt 精要",
-          "make me a 30 second video of a UFO visiting Area 51 and greeting humans, ultra detailed, cinematic lighting"
+          "字体体系",
+          "Inter（400/500/600/700） · JetBrains Mono（400/500/600）"
         ],
         [
-          "渲染与交互架构",
-          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；WebAudio 实时声音合成 + 触感按键光影与声画帧级同步"
+          "核心结构与交互",
+          "A tactile Web Audio 5-band parametric EQ & real-time 60fps FFT frequency spectrum analyzer ([BRAND], default stem '[DEFAULT_STEM]', preset '[CURVE_PRESET]', '[AUDIO_BADGE]'). "
         ],
         [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Silky 60fps Canvas FFT spectrum analyzer + peak-hold trace + stereo L/R VU output meter bars reacting live to audio output；Direct drag-and-drop node movement with immediate vi"
         ]
       ],
       "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Fable 5.2 · @danteeonsol）】\nmake me a 30 second video of a UFO visiting Area 51 and greeting humans, ultra detailed, cinematic lighting\n\n【复刻实现蓝图 · UFO 降落 51 区】\n请使用代码端到端复刻「A UFO lands at Area 51」（UFO 降落 51 区）的核心视觉与交互体验。\n- 原作者技术说明（@danteeonsol）：Benchmarked Claude Fable 5.2 with one sentence: \"make me a 30 second video of a UFO visiting Area 51 and greeting humans, ultra detailed, cinematic lighting\" It wrote the whole thing in three.js + Remotion. No imported models, no textures, no stock audio. Ever\n- 实测色板规范：暗场高对比 · 主底 #000000 / 高光/文字 #DEE5E9 / 核心强调 #2C4B6A / 辅色 #0C172B / 辅色 #1A273D\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；WebAudio 实时声音合成 + 触感按键光影与声画帧级同步\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/danteeonsol-077213",
-      "updatedAt": 1796922938013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Parametric Audio EQ & FFT Spectrum\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA tactile Web Audio 5-band parametric EQ & real-time 60fps FFT frequency spectrum analyzer ([BRAND], default stem '[DEFAULT_STEM]', preset '[CURVE_PRESET]', '[AUDIO_BADGE]'). Lets visitors click Play to hear real synthesized music stems, drag 5 glowing filter nodes across a logarithmic 20Hz–20kHz Canvas analyzer, toggle A/B Bypass or Solo Band, and save custom mastering presets in localStorage.\n\n- Audience: Audio engineers, podcast producers, indie musicians, sound designers, and Web Audio developers.\n- Goal: Deliver the immediate tactile satisfaction of dragging a studio mastering EQ node and watching + hearing both the composite transfer curve and live FFT spectrum reshape in real time.\n- Tone: Precision studio hardware console — brushed dark anodized graphite, phosphor-crisp frequency readouts, subtle glowing transfer curves, and zero visual clutter.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/parametric-audio-eq-fft-spectrum",
+      "updatedAt": 1796998013693,
       "refs": [
         {
-          "title": "A UFO lands at Area 51 · 动态实机录屏",
+          "title": "Parametric Audio EQ & FFT Spectrum · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-221-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-221-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "A UFO lands at Area 51 · 首屏与主视觉",
+          "title": "Parametric Audio EQ & FFT Spectrum · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-221-2.jpg",
+          "src": "./assets/refs/daily-20261211-221-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "A UFO lands at Area 51 · 核心场景与版式",
+          "title": "Parametric Audio EQ & FFT Spectrum · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-221-3.jpg",
+          "src": "./assets/refs/daily-20261211-221-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "A UFO lands at Area 51 · 实机交互与玩法",
+          "title": "Parametric Audio EQ & FFT Spectrum · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-221-4.jpg",
+          "src": "./assets/refs/daily-20261211-221-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "A UFO lands at Area 51 · 光影动效与高潮",
+          "title": "Parametric Audio EQ & FFT Spectrum · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-221-5.jpg",
+          "src": "./assets/refs/daily-20261211-221-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "A UFO lands at Area 51 · 完整闭环与细节",
+          "title": "Parametric Audio EQ & FFT Spectrum · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-221-6.jpg",
+          "src": "./assets/refs/daily-20261211-221-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "f52:danteeonsol-077213",
-      "archetype": "unique:design"
+      "canonicalId": "vf:parametric-audio-eq-fft-spectrum",
+      "archetype": "unique:game",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-222",
@@ -572,7 +576,7 @@
         "fable"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "A chrome logo reveal in 3D",
+      "title": "A motion reel from one shared prompt",
       "domain": "每日精选 / 设计 · Fable5.2-Showcase",
       "status": "backlog",
       "priority": 2,
@@ -582,15 +586,15 @@
         "Claude Fable 5.2",
         "Fable5.2-Showcase"
       ],
-      "essence": "3D 镀铬标志的揭幕动画。 作者 @hello_amani 实录：omg, claude fable 5.2 is seriously good at animation and 3D this is the kind of output that keeps me experimenting",
+      "essence": "同一条提示词做出的动效样片。 作者 @heypearlai 实录：I ran this exact prompt through Fable 5.2 to see the difference. The motion, the lighting, the fluidity, it's a massive leap from Opus 5.5. [prompt] \"",
       "dna": [
         [
           "实测视觉色板",
-          "暗场高对比 · 主底 #0C0C0C / 高光/文字 #E4E4E4 / 辅色 #333233"
+          "高饱和撞色 · 主底 #FC4A1A / 深墨 #0F0B0F / 核心强调 #EC5F39 / 辅色 #F2EFE4 / 辅色 #A9351A"
         ],
         [
-          "原版 Prompt 精要",
-          "the prompt was: make my logo reveal in 3D with chromatic metal and grids and bunch of iteration"
+          "原创作思路（作者实录）",
+          "@heypearlai：I ran this exact prompt through Fable 5.2 to see the difference. The motion, the lighting, the fluidity, it's a massive leap from Opus 5.5. [prompt] \"make a dyn"
         ],
         [
           "渲染与交互架构",
@@ -598,7 +602,7 @@
         ],
         [
           "画面与节奏规范",
-          "原生 1080×1080（方画幅/紧凑视口 · 演示节奏 36s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
         ]
       ],
       "notes": [
@@ -607,235 +611,236 @@
         "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【原版实测 Prompt（Claude Fable 5.2 · @hello_amani）】\nthe prompt was: make my logo reveal in 3D with chromatic metal and grids\nand bunch of iteration\n\n【复刻实现蓝图 · 3D 镀铬标志的揭幕动画】\n请使用代码端到端复刻「A chrome logo reveal in 3D」（3D 镀铬标志的揭幕动画）的核心视觉与交互体验。\n- 原作者技术说明（@hello_amani）：omg, claude fable 5.2 is seriously good at animation and 3D this is the kind of output that keeps me experimenting\n- 实测色板规范：暗场高对比 · 主底 #0C0C0C / 高光/文字 #E4E4E4 / 辅色 #333233\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1080×1080（方画幅/紧凑视口 · 演示节奏 36s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/hello-amani-237842",
-      "updatedAt": 1796922937013,
+      "originalPrompt": "【复刻实现蓝图 · 同一条提示词做出的动效样片】\n请使用代码端到端复刻「A motion reel from one shared prompt」（同一条提示词做出的动效样片）的核心视觉与交互体验。\n- 原作者技术说明（@heypearlai）：I ran this exact prompt through Fable 5.2 to see the difference. The motion, the lighting, the fluidity, it's a massive leap from Opus 5.5. [prompt] \"make a dynamic 15 second motion graphics video that shows what an incredible motion designer you are, like it'\n- 实测色板规范：高饱和撞色 · 主底 #FC4A1A / 深墨 #0F0B0F / 核心强调 #EC5F39 / 辅色 #F2EFE4 / 辅色 #A9351A\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/heypearlai-113116",
+      "updatedAt": 1796998012693,
       "refs": [
         {
-          "title": "A chrome logo reveal in 3D · 动态实机录屏",
+          "title": "A motion reel from one shared prompt · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-222-1.webp",
-          "caption": "同作品实机动态演示（原生 1080×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-222-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "A chrome logo reveal in 3D · 首屏与主视觉",
+          "title": "A motion reel from one shared prompt · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-222-2.jpg",
+          "src": "./assets/refs/daily-20261211-222-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "A chrome logo reveal in 3D · 核心场景与版式",
+          "title": "A motion reel from one shared prompt · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-222-3.jpg",
+          "src": "./assets/refs/daily-20261211-222-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "A chrome logo reveal in 3D · 实机交互与玩法",
+          "title": "A motion reel from one shared prompt · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-222-4.jpg",
+          "src": "./assets/refs/daily-20261211-222-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "A chrome logo reveal in 3D · 光影动效与高潮",
+          "title": "A motion reel from one shared prompt · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-222-5.jpg",
+          "src": "./assets/refs/daily-20261211-222-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "A chrome logo reveal in 3D · 完整闭环与细节",
+          "title": "A motion reel from one shared prompt · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-222-6.jpg",
+          "src": "./assets/refs/daily-20261211-222-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "f52:hello-amani-237842",
-      "archetype": "unique:design"
+      "canonicalId": "f52:heypearlai-113116",
+      "archetype": "unique:design",
+      "publishedDate": "2026-11-09"
     },
     {
       "id": "dy-20261211-223",
       "key": "DY-223",
       "type": "daily",
-      "category": "design",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "GLM-5.4",
       "routedViews": [
         "daily",
-        "aiweb",
-        "fable"
+        "products",
+        "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "A pirate ship sailing across the ocean",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "title": "Focus Timer & Habit Companion App",
+      "domain": "每日精选 / App · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
-        "设计",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
+        "App",
+        "GLM-5.4",
+        "VibeFather"
       ],
-      "essence": "横渡大洋的海盗船。 作者 @notjazii 实录：fable 5.2: 3d pirate ship sailing across ocean this has to be the craziest output i’ve seen for this prompt. this was one shot and model cooked harder",
+      "essence": "Serene Pomodoro focus timer PWA with Web Audio ambient mixer, micro-habits, and reflection log.",
       "dna": [
         [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #14202B / 高光/文字 #D4B6A2 / 核心强调 #B47D6D / 辅色 #2A2B3D / 辅色 #4B384A"
+          "核心色板",
+          "warm_stone #F5F3EF / paper_white #FFFFFF / deep_charcoal #1C1917 / terracotta #D95D39 / calm_sage #4D7C6F / muted_pebble #78716C"
         ],
         [
-          "原创作思路（作者实录）",
-          "@notjazii：fable 5.2: 3d pirate ship sailing across ocean this has to be the craziest output i’ve seen for this prompt. this was one shot and model cooked harder > took ab"
+          "字体体系",
+          "Fraunces（600/700） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（400/500/600）"
         ],
         [
-          "渲染与交互架构",
-          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+          "核心结构与交互",
+          "A serene warm-stone responsive mobile-first Pomodoro focus timer & daily micro-habit tracker PWA ([BRAND]) for [USER_NAME] with a [DAILY_FOCUS_GOAL] daily focus target. Mobile"
         ],
         [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 50s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Smooth SVG circular countdown arc sweeping counterclockwise as seconds tick.；Tactile sage check-off transition on daily micro-habits."
         ]
       ],
       "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【复刻实现蓝图 · 横渡大洋的海盗船】\n请使用代码端到端复刻「A pirate ship sailing across the ocean」（横渡大洋的海盗船）的核心视觉与交互体验。\n- 原作者技术说明（@notjazii）：fable 5.2: 3d pirate ship sailing across ocean this has to be the craziest output i’ve seen for this prompt. this was one shot and model cooked harder > took about 1 hour 30 mins > used about 35M tokens worth ~$34.4 you can test it here: i am really loving mod\n- 实测色板规范：中性光影层次 · 主底 #14202B / 高光/文字 #D4B6A2 / 核心强调 #B47D6D / 辅色 #2A2B3D / 辅色 #4B384A\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 50s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 可对照原版实机 Demo：https://tests.jazii.dev/\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/notjazii-122575",
-      "updatedAt": 1796922936013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Focus Timer & Habit Companion App\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA serene warm-stone responsive mobile-first Pomodoro focus timer & daily micro-habit tracker PWA ([BRAND]) for [USER_NAME] with a [DAILY_FOCUS_GOAL] daily focus target. Mobile (<768px) uses a bottom 4-tab bar (Focus, Habits, Journal, Stats); desktop renders a side rail + dual-panel focus desk with dark mode toggle. No fake phone bezel.\n\n- Audience: Knowledge workers, students, writers, and makers building calm daily focus and habit routines.\n- Goal: Pair tactile distraction-free Pomodoro sprints with procedural ambient soundscapes and lightweight daily habit streaks.\n- Tone: Serene, grounded, organic warm minimalism, zero hustle-culture noise.\n\n## Stack\n- Framework: Vite 5 + React 18 + TypeScript\n- Styling: Tailwind CSS 3.4\n- Libraries: lucide-react (ISC), @fontsource/fraunces (OFL), @fontsource/plus-jakarta-sans (OFL), @fontsource/jetbrains-mono (OFL)\n- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.\n- Setup:\n  - Set base: './' and build: { sourcemap: false } in vite.config.ts.\n  - Import @fontsource/fraunces (600, 700), @fontsource/plus-jakarta-sans (400, 500, 600, 700), and @fontsource/jetbrains-mono (400, 500, 600) loc\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/focus-timer-habit-companion-app",
+      "updatedAt": 1796998011693,
       "refs": [
         {
-          "title": "A pirate ship sailing across the ocean · 动态实机录屏",
+          "title": "Focus Timer & Habit Companion App · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-223-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-223-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "A pirate ship sailing across the ocean · 首屏与主视觉",
+          "title": "Focus Timer & Habit Companion App · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-223-2.jpg",
+          "src": "./assets/refs/daily-20261211-223-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "A pirate ship sailing across the ocean · 核心场景与版式",
+          "title": "Focus Timer & Habit Companion App · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-223-3.jpg",
+          "src": "./assets/refs/daily-20261211-223-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "A pirate ship sailing across the ocean · 实机交互与玩法",
+          "title": "Focus Timer & Habit Companion App · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-223-4.jpg",
+          "src": "./assets/refs/daily-20261211-223-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "A pirate ship sailing across the ocean · 光影动效与高潮",
+          "title": "Focus Timer & Habit Companion App · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-223-5.jpg",
+          "src": "./assets/refs/daily-20261211-223-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "A pirate ship sailing across the ocean · 完整闭环与细节",
+          "title": "Focus Timer & Habit Companion App · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-223-6.jpg",
+          "src": "./assets/refs/daily-20261211-223-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "demoUrl": "https://tests.jazii.dev/",
-      "canonicalId": "f52:notjazii-122575",
-      "archetype": "render_vehicle"
+      "canonicalId": "vf:focus-timer-habit-companion-app",
+      "archetype": "weather_clock",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-224",
       "key": "DY-224",
       "type": "daily",
-      "category": "design",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
+      "category": "product",
+      "modelFamily": "other",
+      "modelName": "GPT-6.2 Astra",
       "routedViews": [
         "daily",
-        "aiweb",
-        "fable"
+        "products",
+        "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "A pocket black hole",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "title": "Theater Show Ticketing Website",
+      "domain": "每日精选 / 产品 · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
-        "设计",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
+        "产品",
+        "GPT-6.2 Astra",
+        "VibeFather"
       ],
-      "essence": "一个口袋黑洞。 作者 @paulgrowthlab 实录：I asked Fable 5.2 to make me something that will go viral. Wow.",
+      "essence": "Take a seat at an original musical, from the first glimpse of the stage to a scannable ticket.",
       "dna": [
         [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #3D3435 / 高光/文字 #D2C2AE / 辅色 #1E1C20 / 辅色 #050406 / 辅色 #6C5949"
+          "核心色板",
+          "velvet_red #8C1C2C / gilt_gold #D4A64A / deep_plum_black #1A0F14 / program_paper #F7EDDB / warm_gray #CCBFB8"
         ],
         [
-          "原创作思路（作者实录）",
-          "@paulgrowthlab：I asked Fable 5.2 to make me something that will go viral. Wow."
+          "字体体系",
+          "Cormorant Garamond（500/600） · DM Sans（400/500/700）"
         ],
         [
-          "渲染与交互架构",
-          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+          "核心结构与交互",
+          "Build an English box office for [SHOW], an original musical at [BRAND], a fictional 1,100-seat house in [CITY]. Open straight into the lit production and its first three avail"
         ],
         [
-          "画面与节奏规范",
-          "原生 1888×788（横屏影院 16:9 · 演示节奏 17s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Subtle 180ms color and underline changes on focus/hover. Show seat preview immediately on focus, touch inspection or hover.；Use a simple 180ms transition opening drawers and w"
         ]
       ],
       "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【复刻实现蓝图 · 一个口袋黑洞】\n请使用代码端到端复刻「A pocket black hole」（一个口袋黑洞）的核心视觉与交互体验。\n- 原作者技术说明（@paulgrowthlab）：I asked Fable 5.2 to make me something that will go viral. Wow.\n- 实测色板规范：暗场高对比 · 主底 #3D3435 / 高光/文字 #D2C2AE / 辅色 #1E1C20 / 辅色 #050406 / 辅色 #6C5949\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1888×788（横屏影院 16:9 · 演示节奏 17s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 可对照原版实机 Demo：https://paulgegenyi.com/blackhole\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/paulgrowthlab-499382",
-      "updatedAt": 1796922935013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Theater Show Ticketing Website\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild an English box office for [SHOW], an original musical at [BRAND], a fictional 1,100-seat house in [CITY]. Open straight into the lit production and its first three available performances. The interface should feel like opening a beautifully printed theater program after dark.\n\n- Audience: Patrons comparing seats, access arrangements and performance times, plus organizers bringing a group.\n- Goal: Turn a particular performance and set of seats into a timed hold, itemized mock order and verifiable local e-ticket. Every visible action works.\n- Tone: Literate and welcoming in program copy. Direct and specific about inventory, access and prices.\n\n## Stack\n- Framework: Vite + React\n- Styling: Vanilla CSS\n- Libraries: qrcode (MIT), lucide-react (ISC)\n- Build: `npm run build` → static files in `dist/`. No backend, no server code, no external APIs.\n- Setup:\n  - Set Vite base to './'; bundle local fonts, photographs and JavaScript without source maps.\n  - Keep variable-aware English copy and cast, reviews and access details in one content file. Use these defaults verbatim in A.\n  - Put deterministic schedule, seat inventory, holds with absolute expiry timestamps, basket, check\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/theater-show-ticketing-website",
+      "updatedAt": 1796998010693,
       "refs": [
         {
-          "title": "A pocket black hole · 动态实机录屏",
+          "title": "Theater Show Ticketing Website · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-224-1.webp",
-          "caption": "同作品实机动态演示（原生 1888×788 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-224-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "A pocket black hole · 首屏与主视觉",
+          "title": "Theater Show Ticketing Website · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-224-2.jpg",
+          "src": "./assets/refs/daily-20261211-224-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "A pocket black hole · 核心场景与版式",
+          "title": "Theater Show Ticketing Website · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-224-3.jpg",
+          "src": "./assets/refs/daily-20261211-224-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "A pocket black hole · 实机交互与玩法",
+          "title": "Theater Show Ticketing Website · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-224-4.jpg",
+          "src": "./assets/refs/daily-20261211-224-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "A pocket black hole · 光影动效与高潮",
+          "title": "Theater Show Ticketing Website · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-224-5.jpg",
+          "src": "./assets/refs/daily-20261211-224-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "A pocket black hole · 完整闭环与细节",
+          "title": "Theater Show Ticketing Website · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-224-6.jpg",
+          "src": "./assets/refs/daily-20261211-224-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "demoUrl": "https://paulgegenyi.com/blackhole",
-      "canonicalId": "f52:paulgrowthlab-499382",
-      "archetype": "unique:design"
+      "canonicalId": "vf:theater-show-ticketing-website",
+      "archetype": "arch_public",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-225",
@@ -843,40 +848,40 @@
       "type": "daily",
       "category": "web",
       "modelFamily": "other",
-      "modelName": "GLM-5.4",
+      "modelName": "DeepSeek V4.1 Flash",
       "routedViews": [
         "daily",
         "aiweb",
         "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "Custom Wooden Surfboard Shaper Studio",
+      "title": "Job Board Website",
       "domain": "每日精选 / 网页 · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
         "网页",
-        "GLM-5.4",
+        "DeepSeek V4.1 Flash",
         "VibeFather"
       ],
-      "essence": "Sun-drenched coastal craft website for a hollow cedar surfboard shaper with 4 real photos, SVG board outline & volume calculator.",
+      "essence": "Broadsheet job board with live salary and remote filters, job detail pages, company pages, saved jobs and a post-a-job form.",
       "dna": [
         [
           "核心色板",
-          "salt_chalk #F6F5F0 / driftwood_cream #FFFFFF / deep_pacific_teal #0F4C5C / western_red_cedar #B35C2E / sunlit_kelp_gold #C9922E / wet_reef_slate #162229"
+          "warm_white #FBFAF6 / panel #FFFFFF / line #E6E2D8 / ink #20211C / soft_ink #63645C / fern #3E7A52"
         ],
         [
           "字体体系",
-          "Fraunces（400/500/600/700） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（400/500）"
+          "Fraunces（400/600） · Inter（400/500/600）"
         ],
         [
           "核心结构与交互",
-          "A sunlit coastal craft website for [BRAND] ([COAST_LOCATION]), led by shapers [HEAD_SHAPER] building zero-foam hollow surfboards from [TIMBER_SOURCE] ([BUILD_LEAD]). Anchored "
+          "A job board for [BOARD], listing [FOCUS]: search and filters over twelve jobs, job detail pages, four company pages, a post-a-job form with live preview, and a saved-jobs stri"
         ],
         [
           "动效与质感护栏",
-          "Smooth SVG surfboard outline & timber strip inlay morphing when switching between Twin-Keel Fish, Mid-Length Egg, Single-Fin Log, ；Crisp hover focus on hollow-chamber anatomy "
+          "Easing: --ease-out cubic-bezier(0.22, 0.61, 0.36, 1). Broadsheet rhythm: quiet moves, nothing bounces.；Reveal: sections and cards rise 10px over 500ms as they enter (Motion wh"
         ]
       ],
       "notes": [
@@ -885,90 +890,91 @@
         "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
       ],
       "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "# Custom Wooden Surfboard Shaper Studio\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA sunlit coastal craft website for [BRAND] ([COAST_LOCATION]), led by shapers [HEAD_SHAPER] building zero-foam hollow surfboards from [TIMBER_SOURCE] ([BUILD_LEAD]). Anchored by 4 real natural-light coastal studio photographs alongside an interactive Board Outline & Volume (Liters) Calculator, Hollow-Chamber Rib Anatomy interactive diagram, and Custom Shape Commission builder.\n\n- Audience: Dedicated surfers, coastal architecture collectors, and eco-conscious watermen commissioning heirloom zero-foam wooden surfboards.\n- Goal: Capture coastal timber warmth and shaper authenticity immediately above the fold while letting surfers calculate exact board length, liter volume, and timber inlay specs.\n- Tone: Sun-bleached coastal craft — salty air, warm red cedar grain, deep Pacific teal, relaxed mastery.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/custom-wooden-surfboard-shaper-studio",
-      "updatedAt": 1796922934013,
+      "originalPrompt": "# Job Board Website\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA job board for [BOARD], listing [FOCUS]: search and filters over twelve jobs, job detail pages, four company pages, a post-a-job form with live preview, and a saved-jobs strip. Pages: index.html, job.html?j=<slug> (first job without one), company.html?c=<slug> (first company without one), post.html. Everything runs in the browser; nothing is submitted anywhere.\n\n- Audience: A skimmer on a phone hunting during a commute: they filter in two taps, scan salary bands, save three roles and come back later.\n- Goal: Applications started and jobs posted. Within ten seconds a visitor can filter to remote roles over $100k; within two minutes they've opened a job, saved it and peeked at the company.\n- Tone: Broadsheet-plain: short lines, real salary bands, no 'rockstar ninja' anything. One dry joke in the empty state.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/job-board-website",
+      "updatedAt": 1796998009693,
       "refs": [
         {
-          "title": "Custom Wooden Surfboard Shaper Studio · 动态实机录屏",
+          "title": "Job Board Website · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-225-1.webp",
+          "src": "./assets/refs/daily-20261211-225-r2206-1.webp",
           "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Custom Wooden Surfboard Shaper Studio · 首屏与主视觉",
+          "title": "Job Board Website · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-225-2.jpg",
+          "src": "./assets/refs/daily-20261211-225-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Custom Wooden Surfboard Shaper Studio · 核心场景与版式",
+          "title": "Job Board Website · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-225-3.jpg",
+          "src": "./assets/refs/daily-20261211-225-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Custom Wooden Surfboard Shaper Studio · 实机交互与玩法",
+          "title": "Job Board Website · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-225-4.jpg",
+          "src": "./assets/refs/daily-20261211-225-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Custom Wooden Surfboard Shaper Studio · 光影动效与高潮",
+          "title": "Job Board Website · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-225-5.jpg",
+          "src": "./assets/refs/daily-20261211-225-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Custom Wooden Surfboard Shaper Studio · 完整闭环与细节",
+          "title": "Job Board Website · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-225-6.jpg",
+          "src": "./assets/refs/daily-20261211-225-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:custom-wooden-surfboard-shaper-studio",
-      "archetype": "unique:web"
+      "canonicalId": "vf:job-board-website",
+      "archetype": "unique:web",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-226",
       "key": "DY-226",
       "type": "daily",
       "category": "design",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
+      "modelFamily": "other",
+      "modelName": "GPT-6.2 Sol",
       "routedViews": [
         "daily",
         "aiweb",
-        "fable"
+        "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "A sticker sign made of tiny prisms",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "title": "Tactile Film Color Grading LUT Lab",
+      "domain": "每日精选 / 设计 · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
         "设计",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
+        "GPT-6.2 Sol",
+        "VibeFather"
       ],
-      "essence": "由细小棱镜组成的贴纸招牌。 作者 @Maaaaaaadiii 实录：I asked Claude Fable 5.2 to choose its own tools and build something for me. Canvas 2D drew the art, a shader turned every sticker into tiny prisms; T",
+      "essence": "Darkroom cinema color-grading desk with live Canvas RGB scopes, 3-way color wheels, Before/After wipe, and .cube 3D LUT export.",
       "dna": [
         [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #FDFDFD / 深墨 #020202 / 核心强调 #65482B / 辅色 #171E24 / 辅色 #230A0B"
+          "核心色板",
+          "anodized_darkroom_charcoal #111214 / brushed_tungsten_panel #1B1D21 / machined_bezel_rule #2E323A / film_amber #F59E0B / phosphor_scope_green #34D399 / neutral_tungsten_white #ECEFF4"
         ],
         [
-          "原创作思路（作者实录）",
-          "@Maaaaaaadiii：I asked Claude Fable 5.2 to choose its own tools and build something for me. Canvas 2D drew the art, a shader turned every sticker into tiny prisms; Three.js hu"
+          "字体体系",
+          "Space Grotesk（500/600/700） · IBM Plex Sans（400/500/600） · IBM Plex Mono（400/500/600）"
         ],
         [
-          "渲染与交互架构",
-          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；WebAudio 实时声音合成 + 触感按键光影与声画帧级同步"
+          "核心结构与交互",
+          "An authentic darkroom cinema color-grading and 3D LUT studio desk for [BRAND] ([CONSOLE_MODEL], '[PIPELINE_BADGE]', default stock '[DEFAULT_STOCK]'). Performs genuine real-tim"
         ],
         [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 13s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Smooth pointer-tracked 60fps trackball color wheels and draggable Before/After wipe bar；Subtle backlit LED state snap (140ms) on film emulsion switches (respects prefers-reduc"
         ]
       ],
       "notes": [
@@ -976,51 +982,51 @@
         "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
         "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【复刻实现蓝图 · 由细小棱镜组成的贴纸招牌】\n请使用代码端到端复刻「A sticker sign made of tiny prisms」（由细小棱镜组成的贴纸招牌）的核心视觉与交互体验。\n- 原作者技术说明（@Maaaaaaadiii）：I asked Claude Fable 5.2 to choose its own tools and build something for me. Canvas 2D drew the art, a shader turned every sticker into tiny prisms; Three.js hung the chains; Web Audio rang the bells. No images, no audio files.\n- 实测色板规范：中性光影层次 · 主底 #FDFDFD / 深墨 #020202 / 核心强调 #65482B / 辅色 #171E24 / 辅色 #230A0B\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；WebAudio 实时声音合成 + 触感按键光影与声画帧级同步\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 13s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 可对照原版实机 Demo：https://claude.ai/artifact/1R9JNYTAdJQJDCkXRURqUM\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/maaaaaaadiii-714946",
-      "updatedAt": 1796922933013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Tactile Film Color Grading LUT Lab\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nAn authentic darkroom cinema color-grading and 3D LUT studio desk for [BRAND] ([CONSOLE_MODEL], '[PIPELINE_BADGE]', default stock '[DEFAULT_STOCK]'). Performs genuine real-time HTML5 Canvas pixel grading, live RGB parade/histogram scopes, draggable Before/After split comparison, and authentic .cube 3D LUT + 2x graded PNG export.\n\n- Audience: Colorists, indie filmmakers, photographers, creative technologists, and UI craft enthusiasts.\n- Goal: Deliver an unmistakably tactile, zero-latency hardware grading surface where every color wheel, film-stock toggle, and fader visibly transforms real Canvas pixels and live technical scopes.\n- Tone: Broadcast DI grading suite — precision anodized aluminum hardware, phosphor scopes, quiet mastery.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/tactile-film-color-grading-lut-lab",
+      "updatedAt": 1796998008693,
       "refs": [
         {
-          "title": "A sticker sign made of tiny prisms · 动态实机录屏",
+          "title": "Tactile Film Color Grading LUT Lab · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-226-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-226-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "A sticker sign made of tiny prisms · 首屏与主视觉",
+          "title": "Tactile Film Color Grading LUT Lab · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-226-2.jpg",
+          "src": "./assets/refs/daily-20261211-226-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "A sticker sign made of tiny prisms · 核心场景与版式",
+          "title": "Tactile Film Color Grading LUT Lab · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-226-3.jpg",
+          "src": "./assets/refs/daily-20261211-226-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "A sticker sign made of tiny prisms · 实机交互与玩法",
+          "title": "Tactile Film Color Grading LUT Lab · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-226-4.jpg",
+          "src": "./assets/refs/daily-20261211-226-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "A sticker sign made of tiny prisms · 光影动效与高潮",
+          "title": "Tactile Film Color Grading LUT Lab · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-226-5.jpg",
+          "src": "./assets/refs/daily-20261211-226-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "A sticker sign made of tiny prisms · 完整闭环与细节",
+          "title": "Tactile Film Color Grading LUT Lab · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-226-6.jpg",
+          "src": "./assets/refs/daily-20261211-226-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "demoUrl": "https://claude.ai/artifact/1R9JNYTAdJQJDCkXRURqUM",
-      "canonicalId": "f52:maaaaaaadiii-714946",
-      "archetype": "unique:design"
+      "canonicalId": "vf:tactile-film-color-grading-lut-lab",
+      "archetype": "unique:design",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-227",
@@ -1028,40 +1034,40 @@
       "type": "daily",
       "category": "web",
       "modelFamily": "other",
-      "modelName": "Gemini 4 Neon",
+      "modelName": "DeepSeek V4.1 Flash",
       "routedViews": [
         "daily",
         "aiweb",
         "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "AI Tools Directory Website",
+      "title": "Recipe Blog Website",
       "domain": "每日精选 / 网页 · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
         "网页",
-        "Gemini 4 Neon",
+        "DeepSeek V4.1 Flash",
         "VibeFather"
       ],
-      "essence": "A lime-and-lilac directory with 64 fictional tools, live filters, saved picks and useful comparisons.",
+      "essence": "Kitchen-editorial recipe blog with course and diet filters, a live servings scaler, ingredient checklist, step timers and a print view.",
       "dna": [
         [
           "核心色板",
-          "canvas #111214 / surface #1B1D20 / raised #25282D / lime #C8F560 / lilac #B9A6FF / main_text #F5F6F2"
+          "cream #FBF6EC / panel #FFFFFF / line #E7DECB / ink #26221A / soft_ink #6E6656 / tomato #C8442E"
         ],
         [
           "字体体系",
-          "Space Grotesk（500/600/700） · DM Sans（400/500/600/700）"
+          "Fraunces（400/600） · Inter（400/500/600）"
         ],
         [
           "核心结构与交互",
-          "Build [BRAND], a complete directory of 64 invented tools for [DIRECTORY_FOCUS], with a polished lime-and-lilac catalog, rich original product previews and useful browser-persi"
+          "A two-page recipe blog by [COOK], a home cook writing about [ANGLE]: a filterable home grid and recipe pages (?r=<slug>) with a live servings scaler, ingredient checklist, per"
         ],
         [
           "动效与质感护栏",
-          "Use only CSS transitions of 140–180ms for control color, shadow and modest 2–3px movement.；Show content by default: no initial opacity-zero sections, clip-path reveals, perpet"
+          "Easing: --ease-out cubic-bezier(0.22, 0.61, 0.36, 1). Kitchen-calm: quick, small moves.；Reveal: cards and blocks rise 10px over 500ms as they enter (Motion whileInView, once);"
         ]
       ],
       "notes": [
@@ -1070,55 +1076,56 @@
         "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
       ],
       "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "# AI Tools Directory Website\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], a complete directory of 64 invented tools for [DIRECTORY_FOCUS], with a polished lime-and-lilac catalog, rich original product previews and useful browser-persisted interactions. The directory itself is the homepage, populated on first load.\n\n- Audience: [AUDIENCE] discovering and comparing practical tools; independent directory publishers adapting the site.\n- Goal: Make search, filters, detailed evaluation, saving, comparing and local submissions work as one coherent flow. Provide honest local newsletter and featured-placement requests through a single replaceable adapter.\n- Tone: Curious, concise and editorial. Describe what each tool does in ordinary English, with balanced limitations and specific sample use cases.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/ai-tools-directory-website",
-      "updatedAt": 1796922932013,
+      "originalPrompt": "# Recipe Blog Website\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA two-page recipe blog by [COOK], a home cook writing about [ANGLE]: a filterable home grid and recipe pages (?r=<slug>) with a live servings scaler, ingredient checklist, per-step timers, a print view, the cook's about block and an honest subscribe line. Pages: index.html, recipe.html?r=<slug> (first recipe without one). Everything runs in the browser; nothing is submitted anywhere.\n\n- Audience: People cooking tonight with a phone propped against the flour tin: they scale servings with two taps, tick ingredients off while shopping, and set a timer without leaving the page.\n- Goal: Cook the recipe. Within ten seconds a visitor sees a dish they'd eat; within two minutes they've scaled the recipe to four and started a timer.\n- Tone: Kitchen-table warm: one small story per recipe, exact grams, no fuss. One joke about doing the dishes.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/recipe-blog-website",
+      "updatedAt": 1796998007693,
       "refs": [
         {
-          "title": "AI Tools Directory Website · 动态实机录屏",
+          "title": "Recipe Blog Website · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-227-1.webp",
+          "src": "./assets/refs/daily-20261211-227-r2206-1.webp",
           "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "AI Tools Directory Website · 首屏与主视觉",
+          "title": "Recipe Blog Website · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-227-2.jpg",
+          "src": "./assets/refs/daily-20261211-227-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "AI Tools Directory Website · 核心场景与版式",
+          "title": "Recipe Blog Website · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-227-3.jpg",
+          "src": "./assets/refs/daily-20261211-227-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "AI Tools Directory Website · 实机交互与玩法",
+          "title": "Recipe Blog Website · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-227-4.jpg",
+          "src": "./assets/refs/daily-20261211-227-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "AI Tools Directory Website · 光影动效与高潮",
+          "title": "Recipe Blog Website · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-227-5.jpg",
+          "src": "./assets/refs/daily-20261211-227-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "AI Tools Directory Website · 完整闭环与细节",
+          "title": "Recipe Blog Website · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-227-6.jpg",
+          "src": "./assets/refs/daily-20261211-227-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:ai-tools-directory-website",
-      "archetype": "unique:web"
+      "canonicalId": "vf:recipe-blog-website",
+      "archetype": "unique:web",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-228",
       "key": "DY-228",
       "type": "daily",
-      "category": "design",
+      "category": "web",
       "modelFamily": "claude",
       "modelName": "Claude Fable 5.2",
       "routedViews": [
@@ -1127,90 +1134,91 @@
         "fable"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "An AI announces its software engineering takeover",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "title": "Papercraft 3D Landing Page",
+      "domain": "每日精选 / 网页 · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
-        "设计",
+        "网页",
         "Claude Fable 5.2",
-        "Fable5.2-Showcase"
+        "VibeFather"
       ],
-      "essence": "AI 宣布接管软件工程的动效短片。 作者 @iamwesleysmits 实录：AI is coming for software engineers. So I let it announce it itself. Built entirely in code with Fable 5.2 in T3 Code. No video tools. (software engin",
+      "essence": "A folded-paper 3D world where a paper plane carries a letter through five scroll stops.",
       "dna": [
         [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #040404 / 高光/文字 #C9F94A / 辅色 #191513 / 辅色 #63723C"
+          "核心色板",
+          "paper_white #F6F1E7 / terracotta #D9653B / sage #8FA98A / ink_navy #1F2A44 / sunshine #F2C14E / terracotta_deep #B24E2A"
         ],
         [
-          "原创作思路（作者实录）",
-          "@iamwesleysmits：AI is coming for software engineers. So I let it announce it itself. Built entirely in code with Fable 5.2 in T3 Code. No video tools. (software engineer versio"
+          "字体体系",
+          "Fraunces Variable（500/650/700） · Figtree Variable（400/500/650/700） · Caveat Variable（500/700）"
         ],
         [
-          "渲染与交互架构",
-          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+          "核心结构与交互",
+          "A one-page landing site for [BRAND], [PRODUCT]. The whole page is a folded-paper world rendered in WebGL behind the HTML: a full-viewport canvas shows a cut-paper diorama, and"
         ],
         [
-          "画面与节奏规范",
-          "原生 1080×1920（竖屏全画幅 9:16 · 演示节奏 48s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "First paint: the hero poster is part of the HTML, so the town is on screen with the first paint. The WebGL canvas cross-fades in o；The fold starts 400ms after the first WebGL "
         ]
       ],
       "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+        "3D 选配切换材质/配色/细节必须零延迟实时反映在主舞台与价格上，绝不整页刷新或卡顿掉帧",
+        "文案与操控面板必须与 3D 主视觉错位排布，禁止文字直接叠压在模型高光焦点区域",
+        "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【复刻实现蓝图 · AI 宣布接管软件工程的动效短片】\n请使用代码端到端复刻「An AI announces its software engineering takeover」（AI 宣布接管软件工程的动效短片）的核心视觉与交互体验。\n- 原作者技术说明（@iamwesleysmits）：AI is coming for software engineers. So I let it announce it itself. Built entirely in code with Fable 5.2 in T3 Code. No video tools. (software engineer version of @ChrisGPT's idea)\n- 实测色板规范：暗场高对比 · 主底 #040404 / 高光/文字 #C9F94A / 辅色 #191513 / 辅色 #63723C\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1080×1920（竖屏全画幅 9:16 · 演示节奏 48s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/iamwesleysmits-599912",
-      "updatedAt": 1796922931013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Papercraft 3D Landing Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA one-page landing site for [BRAND], [PRODUCT]. The whole page is a folded-paper world rendered in WebGL behind the HTML: a full-viewport canvas shows a cut-paper diorama, and the page sections scroll over it as paper objects. The first screen is [TOWN], a paper hillside town at golden hour, already colourful in the very first frame. On load a flat sheet of stationery folds itself into a paper plane and takes [CARGO] on board; scrolling then flies the plane along one continuous path through five stops (layered hills, a river, a market square, a coast, a lighthouse), and each stop is one section: how it works, stamps and stationery, pricing, letters from members, sign-up. The scroll journey is also one full day: the sky runs from golden hour through night and sunrise back to golden hour, so the visitor watches a letter take exactly a day to arrive. Build it so that any single frame, paused anywhere, looks like a finished poster.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/papercraft-3d-landing-page",
+      "updatedAt": 1796998006693,
       "refs": [
         {
-          "title": "An AI announces its software engineering takeover · 动态实机录屏",
+          "title": "Papercraft 3D Landing Page · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-228-1.webp",
-          "caption": "同作品实机动态演示（原生 1080×1920 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-228-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "An AI announces its software engineering takeover · 首屏与主视觉",
+          "title": "Papercraft 3D Landing Page · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-228-2.jpg",
+          "src": "./assets/refs/daily-20261211-228-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "An AI announces its software engineering takeover · 核心场景与版式",
+          "title": "Papercraft 3D Landing Page · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-228-3.jpg",
+          "src": "./assets/refs/daily-20261211-228-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "An AI announces its software engineering takeover · 实机交互与玩法",
+          "title": "Papercraft 3D Landing Page · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-228-4.jpg",
+          "src": "./assets/refs/daily-20261211-228-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "An AI announces its software engineering takeover · 光影动效与高潮",
+          "title": "Papercraft 3D Landing Page · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-228-5.jpg",
+          "src": "./assets/refs/daily-20261211-228-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "An AI announces its software engineering takeover · 完整闭环与细节",
+          "title": "Papercraft 3D Landing Page · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-228-6.jpg",
+          "src": "./assets/refs/daily-20261211-228-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "f52:iamwesleysmits-599912",
-      "archetype": "unique:design"
+      "canonicalId": "vf:papercraft-3d-landing-page",
+      "archetype": "agency_landing",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-229",
       "key": "DY-229",
       "type": "daily",
-      "category": "design",
+      "category": "web",
       "modelFamily": "claude",
       "modelName": "Claude Fable 5.2",
       "routedViews": [
@@ -1219,176 +1227,178 @@
         "fable"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "An anime music video with timed lyrics",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "title": "Motion Graphics Explainer Landing Page",
+      "domain": "每日精选 / 网页 · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
-        "设计",
+        "网页",
         "Claude Fable 5.2",
-        "Fable5.2-Showcase"
+        "VibeFather"
       ],
-      "essence": "歌词卡点的动漫风音乐视频。 作者 @WesRoth 实录：Fable 5.2 is AMAZING at music video creation!! I'm not sure if I should be concerned about these lyrics or what?",
+      "essence": "An app landing page whose hero is a 60-second explainer film drawn live in code, with a real player.",
       "dna": [
         [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #BD9079 / 高光/文字 #DEB9A8 / 辅色 #5D412F / 辅色 #020503 / 辅色 #0A271E"
+          "核心色板",
+          "tomato #FF5A36 / cobalt #2341FF / cream #FFF4E0 / ink #14110F"
         ],
         [
-          "原创作思路（作者实录）",
-          "@WesRoth：Fable 5.2 is AMAZING at music video creation!! I'm not sure if I should be concerned about these lyrics or what?"
+          "字体体系",
+          "Bricolage Grotesque Variable（800） · Instrument Sans Variable（400/500/600） · DM Mono（400/500）"
         ],
         [
-          "渲染与交互架构",
-          "WebAudio 实时声音合成 + 触感按键光影与声画帧级同步"
+          "核心结构与交互",
+          "A single-page landing page for [BRAND], [PRODUCT]. The hero is a player frame holding a 60-second motion-graphics explainer film that is drawn live in the browser from inline "
         ],
         [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 37s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Tempo: the whole film sits on a 120 BPM grid (beat 0.5 s, bar 2 s, 30 bars). Every move starts on a multiple of 0.25 s, chapter ch；Easing vocabulary, used by role and nowhere "
         ]
       ],
       "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【复刻实现蓝图 · 歌词卡点的动漫风音乐视频】\n请使用代码端到端复刻「An anime music video with timed lyrics」（歌词卡点的动漫风音乐视频）的核心视觉与交互体验。\n- 原作者技术说明（@WesRoth）：Fable 5.2 is AMAZING at music video creation!! I'm not sure if I should be concerned about these lyrics or what?\n- 实测色板规范：中性光影层次 · 主底 #BD9079 / 高光/文字 #DEB9A8 / 辅色 #5D412F / 辅色 #020503 / 辅色 #0A271E\n- 推荐技术架构：WebAudio 实时声音合成 + 触感按键光影与声画帧级同步\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 37s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/wesroth-934330",
-      "updatedAt": 1796922930013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Motion Graphics Explainer Landing Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA single-page landing page for [BRAND], [PRODUCT]. The hero is a player frame holding a 60-second motion-graphics explainer film that is drawn live in the browser from inline SVG plus one small canvas: no video file, no image files, no audio files. The film is storyboarded in five chapters ([CHAPTERS]) on one master timeline with a real player around it: play / pause, a scrubbable timeline with five chapter segments, captions, a synthesized soundtrack with mute, replay and keyboard control. The paused first frame is a finished poster (headline, shapes, product name), so the first screen looks complete as a still screenshot before anything plays. Below the hero, four feature sections each reuse one scene from the film as a looping illustration that runs only while it is on screen, then beta numbers, pricing, an FAQ accordion and an early-access sign-up, all in the same flat four-color poster language: tomato, cobalt, cream and ink black. Write all copy for the default variable values below; if the values are changed, rewrite every piece of copy (including the words inside the film, the captions and the task cards) to fit them, keeping the same lengths, counts and ti\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/motion-graphics-explainer-landing-page",
+      "updatedAt": 1796998005693,
       "refs": [
         {
-          "title": "An anime music video with timed lyrics · 动态实机录屏",
+          "title": "Motion Graphics Explainer Landing Page · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-229-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-229-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "An anime music video with timed lyrics · 首屏与主视觉",
+          "title": "Motion Graphics Explainer Landing Page · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-229-2.jpg",
+          "src": "./assets/refs/daily-20261211-229-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "An anime music video with timed lyrics · 核心场景与版式",
+          "title": "Motion Graphics Explainer Landing Page · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-229-3.jpg",
+          "src": "./assets/refs/daily-20261211-229-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "An anime music video with timed lyrics · 实机交互与玩法",
+          "title": "Motion Graphics Explainer Landing Page · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-229-4.jpg",
+          "src": "./assets/refs/daily-20261211-229-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "An anime music video with timed lyrics · 光影动效与高潮",
+          "title": "Motion Graphics Explainer Landing Page · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-229-5.jpg",
+          "src": "./assets/refs/daily-20261211-229-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "An anime music video with timed lyrics · 完整闭环与细节",
+          "title": "Motion Graphics Explainer Landing Page · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-229-6.jpg",
+          "src": "./assets/refs/daily-20261211-229-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "f52:wesroth-934330",
-      "archetype": "unique:design"
+      "canonicalId": "vf:motion-graphics-explainer-landing-page",
+      "archetype": "science_explainer",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261211-230",
       "key": "DY-230",
       "type": "daily",
-      "category": "design",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "MiniMax M4",
       "routedViews": [
         "daily",
-        "aiweb",
-        "fable"
+        "games",
+        "othermodel"
       ],
       "discoveredDate": "2026-12-11",
-      "title": "Lip-synced speech timed frame by frame",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "title": "Open World City Driving Game",
+      "domain": "每日精选 / 游戏 · VibeFather",
       "status": "backlog",
-      "priority": 2,
+      "priority": 1,
       "starred": false,
       "labels": [
-        "设计",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
+        "游戏",
+        "MiniMax M4",
+        "VibeFather"
       ],
-      "essence": "逐帧对上口型的语音。 作者 @higgsfield_ai 实录：We asked Fable 5.2 to put words in her mouth. Precisely. It tracked the lips frame by frame and timed each sound to match. Made with Higgsfield.",
+      "essence": "Walk a dusk grid, take a pool car, and finish a porch run or a lap as night falls.",
       "dna": [
         [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #422F25 / 高光/文字 #DEC494 / 核心强调 #670E0E / 辅色 #141113 / 辅色 #734C36"
+          "核心色板",
+          "night_ink #141821 / paper #F4EFE4 / lilac #6E5B8A / zenith #1B2440 / fog_plum #4C4568 / mint #3DDCB5"
         ],
         [
-          "原创作思路（作者实录）",
-          "@higgsfield_ai：We asked Fable 5.2 to put words in her mouth. Precisely. It tracked the lips frame by frame and timed each sound to match. Made with Higgsfield."
+          "字体体系",
+          "Fraunces Variable（600/700） · Outfit Variable（400/500/600） · IBM Plex Mono（500）"
         ],
         [
-          "渲染与交互架构",
-          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+          "核心结构与交互",
+          "Build [BRAND], a complete single-page 3D browser game in the invented district of [DISTRICT]. The player walks a small low-poly city at dusk, borrows any mint-striped pool car"
         ],
         [
-          "画面与节奏规范",
-          "原生 1440×1080（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+          "动效与质感护栏",
+          "Fixed simulation step of 1/60 second, accumulator capped at 0.05 seconds. Render with the latest state. Decorative motion uses the；Title camera drifts by a sine of 0.09 radian"
         ]
       ],
       "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
       ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【复刻实现蓝图 · 逐帧对上口型的语音】\n请使用代码端到端复刻「Lip-synced speech timed frame by frame」（逐帧对上口型的语音）的核心视觉与交互体验。\n- 原作者技术说明（@higgsfield_ai）：We asked Fable 5.2 to put words in her mouth. Precisely. It tracked the lips frame by frame and timed each sound to match. Made with Higgsfield.\n- 实测色板规范：暗场高对比 · 主底 #422F25 / 高光/文字 #DEC494 / 核心强调 #670E0E / 辅色 #141113 / 辅色 #734C36\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1440×1080（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/higgsfield-ai-580024",
-      "updatedAt": 1796922929013,
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Open World City Driving Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], a complete single-page 3D browser game in the invented district of [DISTRICT]. The player walks a small low-poly city at dusk, borrows any mint-striped pool car, and either carries [ERRAND] to three doors or drives [RACE_NAME], a six-gate lap. The whole district is loaded at once and is the first thing on screen. Lighting eases from lilac dusk to night over two and a half minutes of play. Default tagline: [TAGLINE].\n\n- Audience: Indie hackers, front-end developers, and designers who want a polished static Three.js driving toy with keyboard and on-screen gamepad controls, readable at neighborhood speed on both a desk and a phone.\n- Goal: Ship one replayable evening: a title card over a living street grid, free walking, entering and leaving pool cars, arcade driving, eight ambient traffic cars, a north-up minimap, a porch-run errand, a lap time trial, dusk-to-night light, pause and help, and local bests. Two different name sets must keep the same roads, handling, and mission geometry.\n- Tone: Warm, local, and playful. Short US English, concrete place names, and the manners of a neighborhood car club. The player is a welcome member borrowing club cars and droppin\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/open-world-city-driving-game",
+      "updatedAt": 1796998004693,
       "refs": [
         {
-          "title": "Lip-synced speech timed frame by frame · 动态实机录屏",
+          "title": "Open World City Driving Game · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261211-230-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261211-230-r2206-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Lip-synced speech timed frame by frame · 首屏与主视觉",
+          "title": "Open World City Driving Game · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261211-230-2.jpg",
+          "src": "./assets/refs/daily-20261211-230-r2206-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Lip-synced speech timed frame by frame · 核心场景与版式",
+          "title": "Open World City Driving Game · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261211-230-3.jpg",
+          "src": "./assets/refs/daily-20261211-230-r2206-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Lip-synced speech timed frame by frame · 实机交互与玩法",
+          "title": "Open World City Driving Game · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261211-230-4.jpg",
+          "src": "./assets/refs/daily-20261211-230-r2206-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Lip-synced speech timed frame by frame · 光影动效与高潮",
+          "title": "Open World City Driving Game · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261211-230-5.jpg",
+          "src": "./assets/refs/daily-20261211-230-r2206-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Lip-synced speech timed frame by frame · 完整闭环与细节",
+          "title": "Open World City Driving Game · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261211-230-6.jpg",
+          "src": "./assets/refs/daily-20261211-230-r2206-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "f52:higgsfield-ai-580024",
-      "archetype": "unique:design"
+      "canonicalId": "vf:open-world-city-driving-game",
+      "archetype": "racing_driving",
+      "publishedDate": "2026-12-11"
     },
     {
       "id": "dy-20261210-201",
