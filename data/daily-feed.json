@@ -5,8 +5,8 @@
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-12-12T02:41:33+08:00",
-  "lastRunSummary": "2026-12-12 自动新增 15 部（顶尖 AI 13 部：含游戏 1 部 / Claude 9 部 · Kimi K3.1 / Claude Fable 5.2 / Gemini 4 Neon / Kimi K3.1 Pro，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
+  "lastUpdatedAt": "2026-12-13T01:21:26+08:00",
+  "lastRunSummary": "2026-12-13 自动新增 15 部（顶尖 AI 13 部：含游戏 3 部 / Claude 7 部 · Grok 4.7 / Gemini 4 Argon / Kimi K3.1 / GLM-5.4，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -15,6 +15,1378 @@
     "app"
   ],
   "items": [
+    {
+      "id": "dy-20261213-246",
+      "key": "DY-246",
+      "type": "daily",
+      "category": "industrial",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Habitats begin to grow on Reefline's sunken sculptures in Miami",
+      "domain": "每日精选 / 工业设计 · Dezeen Design",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "工业设计",
+        "Dezeen",
+        "单品精品"
+      ],
+      "essence": "Miami's underwater sculpture park Reefline has showcased marine-grade concrete pouring for its next underwater installation, a giant whale heart as the project begins to show signs of life. The post H",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #F1F2F7 / 核心强调 #0195B1 / 辅色 #3A4338 / 辅色 #938875 / 辅色 #496864"
+        ],
+        [
+          "工业造型与硬表面结构",
+          "建筑材质诚实表达、自然采光路径与体量比例秩序"
+        ],
+        [
+          "PBR 材质与影棚布光",
+          "区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光"
+        ],
+        [
+          "展板四机位规范",
+          "70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底"
+        ]
+      ],
+      "notes": [
+        "工业/商品 3D 展板必须使用 70–100mm 等效长焦零畸变机位，严禁广角拍出变形廉价感",
+        "硬表面金属/车漆/塑胶禁止平铺环境光导致发灰，需用窄条高对比影棚反光板拉出锋利高光渐变与倒角高光",
+        "主体底部必须保留细腻接触阴影（Contact Shadow），接缝、铭牌、按键与内部光学结构需建出真实几何细节"
+      ],
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "请以「Habitats begin to grow on Reefline's sunken sculptures in Miami」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的工业设计作品（或对应 3D/网页展板）。\n\n【核心参考】Miami's underwater sculpture park Reefline has showcased marine-grade concrete pouring for its next underwater installation, a giant whale heart as the project begins to show signs of life. The post H\n【实测色板】高饱和撞色 · 主底 #F1F2F7 / 核心强调 #0195B1 / 辅色 #3A4338 / 辅色 #938875 / 辅色 #496864\n【工业造型与硬表面结构】建筑材质诚实表达、自然采光路径与体量比例秩序\n【PBR 材质与影棚布光】区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光\n【展板四机位规范】70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底\n【参考原站】https://www.dezeen.com/2026/12/11/reefline-underwater-sculpture-habitats-miami-art-week-2026/",
+      "sourceUrl": "https://www.dezeen.com/2026/12/11/reefline-underwater-sculpture-habitats-miami-art-week-2026/",
+      "updatedAt": 1797095940307,
+      "refs": [
+        {
+          "title": "Habitats begin to grow on Reefline's sunken sculptures in Miami · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261213-246-1.webp",
+          "caption": "由同一作品 5 张 Dezeen Design 高清作品图合成的平滑推镜动态展映。"
+        },
+        {
+          "title": "Habitats begin to grow on Reefline's sunken sculptures in Miami · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-246-2.jpg",
+          "caption": "Dezeen Design 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "Habitats begin to grow on Reefline's sunken sculptures in Miami · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-246-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "Habitats begin to grow on Reefline's sunken sculptures in Miami · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-246-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Habitats begin to grow on Reefline's sunken sculptures in Miami · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-246-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Habitats begin to grow on Reefline's sunken sculptures in Miami · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-246-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ],
+      "archetype": "unique:industrial"
+    },
+    {
+      "id": "dy-20261213-247",
+      "key": "DY-247",
+      "type": "daily",
+      "category": "architecture",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Neolithic longhouses inform CobBauge community hub by Studio Dera",
+      "domain": "每日精选 / 建筑 · Dezeen Architecture",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "建筑",
+        "Dezeen",
+        "单品精品"
+      ],
+      "essence": "Walls made from earth, hemp and straw enclose this community hub by Studio Dera, which is made up of the first two buildings in London to be built using CobBauge – a cob construction system developed ",
+      "dna": [
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #C5B59A / 深墨 #231D1A / 核心强调 #799361 / 辅色 #E8E5E5 / 辅色 #9F9479"
+        ],
+        [
+          "建筑体量与空间秩序",
+          "建筑材质诚实表达、自然采光路径与体量比例秩序（参考：Neolithic longhouses inform CobBauge community h）"
+        ],
+        [
+          "材质与自然采光",
+          "诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次"
+        ],
+        [
+          "摄影构图与机位",
+          "建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事"
+        ]
+      ],
+      "notes": [
+        "建筑表现严禁过度广角导致立面竖线严重倾斜，需保持建筑摄影级透视校正与真实尺度参考",
+        "自然光影与室内外材质过渡（木/混凝土/石材/玻璃）必须遵循真实物理反射与漫射逻辑，避免塑料感",
+        "空间叙事需按「环境关系 → 立面体量 → 细部节点 → 室内光影」层层推进，避免孤立贴图堆砌"
+      ],
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "请以「Neolithic longhouses inform CobBauge community hub by Studio Dera」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的建筑作品（或对应 3D/网页展板）。\n\n【核心参考】Walls made from earth, hemp and straw enclose this community hub by Studio Dera, which is made up of the first two buildings in London to be built using CobBauge – a cob construction system developed \n【实测色板】中性光影层次 · 主底 #C5B59A / 深墨 #231D1A / 核心强调 #799361 / 辅色 #E8E5E5 / 辅色 #9F9479\n【建筑体量与空间秩序】建筑材质诚实表达、自然采光路径与体量比例秩序（参考：Neolithic longhouses inform CobBauge community h）\n【材质与自然采光】诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次\n【摄影构图与机位】建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事\n【参考原站】https://www.dezeen.com/2026/12/12/hadley-road-community-hub-studio-dera/",
+      "sourceUrl": "https://www.dezeen.com/2026/12/12/hadley-road-community-hub-studio-dera/",
+      "updatedAt": 1797095939307,
+      "refs": [
+        {
+          "title": "Neolithic longhouses inform CobBauge community hub by Studio Dera · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261213-247-1.webp",
+          "caption": "由同一作品 5 张 Dezeen Architecture 高清作品图合成的平滑推镜动态展映。"
+        },
+        {
+          "title": "Neolithic longhouses inform CobBauge community hub by Studio Dera · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-247-2.jpg",
+          "caption": "Dezeen Architecture 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "Neolithic longhouses inform CobBauge community hub by Studio Dera · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-247-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "Neolithic longhouses inform CobBauge community hub by Studio Dera · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-247-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "Neolithic longhouses inform CobBauge community hub by Studio Dera · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-247-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "Neolithic longhouses inform CobBauge community hub by Studio Dera · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-247-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ],
+      "archetype": "unique:architecture"
+    },
+    {
+      "id": "dy-20261213-248",
+      "key": "DY-248",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Grok 4.7",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Sci-Fi Arena Wave Survival Game",
+      "domain": "每日精选 / 游戏 · VibeFather",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Grok 4.7",
+        "VibeFather"
+      ],
+      "essence": "A first-person yard shooter with one carbine, pickup cells, and waves of drones.",
+      "dna": [
+        [
+          "核心色板",
+          "yard_black #100F0C / floor #1A1915 / panel #14130F / crate #3A342C / crate_dark #2E2B26 / steel #4A463E"
+        ],
+        [
+          "字体体系",
+          "Chakra Petch（600/700） · Source Sans 3（400/600） · JetBrains Mono（500）"
+        ],
+        [
+          "核心结构与交互",
+          "A single-page first-person wave game inside a closed industrial yard built from boxes. A glass title card sits over the live yard, with one hovering drone already in view. The"
+        ],
+        [
+          "动效与质感护栏",
+          "Before the round, the title drone yaws at 0.25 rad/s and bobs 0.12 m at 0.8 Hz. The bob amplitude is 0 when prefers-reduced-motion；While the player is moving faster than 0.4 m"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Sci-Fi Arena Wave Survival Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA single-page first-person wave game inside a closed industrial yard built from boxes. A glass title card sits over the live yard, with one hovering drone already in view. The visitor then walks, aims, and fires one magazine-fed carbine, collects health and shield cells from the floor, and faces numbered waves of boxy drones until health reaches zero. A retry card shows the wave reached and the drones dropped. Geometry and sound are generated in code.\n\n- Audience: Developers and students who want a finished browser game they can reskin with their own names and ship as static files.\n- Goal: A round that plays with a mouse and keyboard, and still plays when pointer lock is refused, including inside a sandboxed iframe: look, shoot, reload, collect cells, lose, and retry, with the score kept in memory and no console error.\n- Tone: Dry and physical, like a notice posted at a test range. Short labels, no jokes, no exclamation marks, and no gore.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/sci-fi-arena-wave-survival-game",
+      "updatedAt": 1797095940307,
+      "refs": [
+        {
+          "title": "Sci-Fi Arena Wave Survival Game · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-248-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Sci-Fi Arena Wave Survival Game · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-248-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Sci-Fi Arena Wave Survival Game · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-248-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Sci-Fi Arena Wave Survival Game · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-248-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Sci-Fi Arena Wave Survival Game · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-248-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Sci-Fi Arena Wave Survival Game · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-248-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:sci-fi-arena-wave-survival-game",
+      "archetype": "tower_battle"
+    },
+    {
+      "id": "dy-20261213-249",
+      "key": "DY-249",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Gemini 4 Argon",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Pelican cycling game",
+      "domain": "每日精选 / 游戏 · Skillry-Gemini 4 Argon",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Gemini 4 Argon",
+        "Skillry-Gemini 4 Argon"
+      ],
+      "essence": "鹈鹕骑车游戏。 作者 @chasen_liao 实录：🔥牛而逼之！🔥 Gemini 4 argon 名副其实回归前端之王 这鹈鹕踩单车直接给我做成一个游戏了而且画面还很精美 但是现在Gemini PRO的用户 闲鱼上面买的那些只能在网页端用",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #45C5F6 / 深墨 #0D0D0D / 核心强调 #3D647E / 辅色 #5E728F / 辅色 #FEFEEB"
+        ],
+        [
+          "原版 Prompt 精要",
+          "生成3D鹈鹕踩单车"
+        ],
+        [
+          "渲染与交互架构",
+          "字符/像素栅格着色渲染，高对比等宽视觉秩序；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1512×1008（横屏影院 16:9 · 演示节奏 24s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【原版实测 Prompt（Gemini 4 Argon · @chasen_liao）】\n生成3D鹈鹕踩单车\n\n【复刻实现蓝图 · 鹈鹕骑车游戏】\n请使用代码端到端复刻「Pelican cycling game」（鹈鹕骑车游戏）的核心视觉与交互体验。\n- 原作者技术说明（@chasen_liao）：🔥牛而逼之！🔥 Gemini 4 argon 名副其实回归前端之王 这鹈鹕踩单车直接给我做成一个游戏了而且画面还很精美 但是现在Gemini PRO的用户 闲鱼上面买的那些只能在网页端用\n- 实测色板规范：高饱和撞色 · 主底 #45C5F6 / 深墨 #0D0D0D / 核心强调 #3D647E / 辅色 #5E728F / 辅色 #FEFEEB\n- 推荐技术架构：字符/像素栅格着色渲染，高对比等宽视觉秩序；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1512×1008（横屏影院 16:9 · 演示节奏 24s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/gemini-4-argon/chasen-liao-645884",
+      "updatedAt": 1797095939307,
+      "refs": [
+        {
+          "title": "Pelican cycling game · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-249-1.webp",
+          "caption": "同作品实机动态演示（原生 1512×1008 · Skillry-Gemini 4 Argon），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Pelican cycling game · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-249-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Pelican cycling game · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-249-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Pelican cycling game · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-249-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Pelican cycling game · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-249-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Pelican cycling game · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-249-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:chasen-liao-645884",
+      "archetype": "unique:game"
+    },
+    {
+      "id": "dy-20261213-250",
+      "key": "DY-250",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Kimi K3.1",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Dragon Ball 3D Runner Game",
+      "domain": "每日精选 / 游戏 · Skillry-Kimi K3.1",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Kimi K3.1",
+        "Skillry-Kimi K3.1"
+      ],
+      "essence": "龙珠 3D 跑酷游戏。 作者 @feiyuehai 实录：用KIMI K3.1 Pro手搓的3D《龙珠跑酷》游戏，你就说，有没有牛来的气质在里边？",
+      "dna": [
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #4B524B / 高光/文字 #F6F7F5 / 辅色 #7B7D6C / 辅色 #C2D5D9 / 辅色 #8A907F"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@feiyuehai：用KIMI K3.1 Pro手搓的3D《龙珠跑酷》游戏，你就说，有没有牛来的气质在里边？"
+        ],
+        [
+          "渲染与交互架构",
+          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1280×720（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 龙珠 3D 跑酷游戏】\n请使用代码端到端复刻「Dragon Ball 3D Runner Game」（龙珠 3D 跑酷游戏）的核心视觉与交互体验。\n- 原作者技术说明（@feiyuehai）：用KIMI K3.1 Pro手搓的3D《龙珠跑酷》游戏，你就说，有没有牛来的气质在里边？\n- 实测色板规范：中性光影层次 · 主底 #4B524B / 高光/文字 #F6F7F5 / 辅色 #7B7D6C / 辅色 #C2D5D9 / 辅色 #8A907F\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1280×720（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/kimi-k3-1/feiyuehai-929369",
+      "updatedAt": 1797095938307,
+      "refs": [
+        {
+          "title": "Dragon Ball 3D Runner Game · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-250-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Kimi K3.1），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Dragon Ball 3D Runner Game · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-250-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Dragon Ball 3D Runner Game · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-250-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Dragon Ball 3D Runner Game · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-250-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Dragon Ball 3D Runner Game · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-250-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Dragon Ball 3D Runner Game · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-250-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:feiyuehai-929369",
+      "archetype": "rpg_dungeon"
+    },
+    {
+      "id": "dy-20261213-251",
+      "key": "DY-251",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "GLM-5.4",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Outdoor Urban Furniture Manufacturer",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "GLM-5.4",
+        "VibeFather"
+      ],
+      "essence": "Architectural street-furniture B2B showcase with plaza photography, interactive SVG Park Planner, carbon calculator, and spec sheets.",
+      "dna": [
+        [
+          "核心色板",
+          "architectural_concrete #E7E6E2 / chalk_limestone #F4F3EF / landscape_moss #4E6B3A / deep_moss_canopy #24331C / weathered_copper #B5653A / cast_basalt_ink #1C1F1B"
+        ],
+        [
+          "字体体系",
+          "Space Grotesk（400/500/600/700） · DM Sans（400/500/700） · JetBrains Mono（400/500）"
+        ],
+        [
+          "核心结构与交互",
+          "An architectural B2B flagship website for [BRAND], a fictional sustainable civic street-furniture manufacturer based in [CITY]. Opens into a full-bleed sunlit architectural pu"
+        ],
+        [
+          "动效与质感护栏",
+          "Smooth architectural module placement animation and live numeric roll on Park Planner CO2 & quote counters.；Crisp image zoom (1.03) and copper spec-code reveal on product cata"
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Outdoor Urban Furniture Manufacturer\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nAn architectural B2B flagship website for [BRAND], a fictional sustainable civic street-furniture manufacturer based in [CITY]. Opens into a full-bleed sunlit architectural public-plaza photograph showing concrete-and-timber benches and weathered-copper details, paired with crisp Space Grotesk display typography and direct access to the Signature Interactive Park Planner. In the Park Planner, landscape architects select product modules (Architectural Timber Bench, Weathered Copper Canopy Pergola, Cast-Recycled Bike Arc, Stone Wayfinding Monolith, Modular Planter Basin) and click or place them directly onto a top-down architectural SVG plaza blueprint (with Undo, Clear, Load Preset Plaza — 'Waterfront Promenade' / 'University Quad' / 'Transit Pocket Park') while a live specification sidebar calculates Total Modules, Recycled Steel & FSC Timber Mass (kg), Embodied CO2 Saved vs Virgin Concrete (kg), and Estimated Project Budget — plus a one-click 'Export Spec Schedule (.json / Print Summary)' and 'Attach Layout to Architect Quote'. Includes a filterable 6-product B2B Catalog with dimensional blueprints & wind/load ratings, Material Sustainability Provenance, 3 Civic Ins\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/outdoor-urban-furniture-manufacturer",
+      "updatedAt": 1797095937307,
+      "refs": [
+        {
+          "title": "Outdoor Urban Furniture Manufacturer · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-251-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Outdoor Urban Furniture Manufacturer · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-251-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Outdoor Urban Furniture Manufacturer · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-251-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Outdoor Urban Furniture Manufacturer · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-251-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Outdoor Urban Furniture Manufacturer · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-251-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Outdoor Urban Furniture Manufacturer · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-251-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:outdoor-urban-furniture-manufacturer",
+      "archetype": "city_builder"
+    },
+    {
+      "id": "dy-20261213-252",
+      "key": "DY-252",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "Kimi K3.1 Pro",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Independent Pharmacy Website",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "Kimi K3.1 Pro",
+        "VibeFather"
+      ],
+      "essence": "A fresh green-and-tangerine pharmacy site with a seconds-long refill request, transfer steps and a delivery checker.",
+      "dna": [
+        [
+          "核心色板",
+          "pharmacy_green #14A06F / green_deep #0D7A54 / tangerine #FF8A3D / tangerine_tint #FFEFE4 / green_tint #E6F6EF / white #FFFFFF"
+        ],
+        [
+          "字体体系",
+          "Rubik（400/500/600/700）"
+        ],
+        [
+          "核心结构与交互",
+          "Build a one-page site for [BRAND], the independent pharmacy owned by pharmacist [FOUNDER] in [CITY], [EXPERIENCE] on the same corner. The page is fresh — green, white, tangeri"
+        ],
+        [
+          "动效与质感护栏",
+          "Fade-rise reveals (14px, 500ms, 60ms stagger) via useInView, once.；Refill success and delivery-check results pop 1.05×; the zone blob on the map draws its outline 400ms on sec"
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# Independent Pharmacy Website\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a one-page site for [BRAND], the independent pharmacy owned by pharmacist [FOUNDER] in [CITY], [EXPERIENCE] on the same corner. The page is fresh — green, white, tangerine — with a refill request (Rx number, pickup or delivery, window), transfer-your-prescription steps and a local form, vaccine and health-service bookings with slot chips, a ZIP delivery-area checker against a drawn map, extra services, hours with a pharmacist line, and a short FAQ. Photos show a bright counter and plain-label shelves. No medical advice or drug claims anywhere; all data is sample.\n\n- Audience: Primary: neighborhood households deciding whether to leave the chain — checking delivery, transfers and whether the pharmacist actually talks to people. Secondary: compounding and health-supply shops re-pointing services.\n- Goal: Move a visitor from 'do they even deliver' to a submitted refill, transfer or vaccine booking: answer delivery in one tap, make the refill take seconds, and keep the phone number one thumb away everywhere.\n- Tone: Counter-friendliness in writing — brisk, warm, a little small-talk. Questions about medicines always route to the pharmacist, never to web copy.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/independent-pharmacy-website",
+      "updatedAt": 1797095936307,
+      "refs": [
+        {
+          "title": "Independent Pharmacy Website · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-252-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Independent Pharmacy Website · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-252-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Independent Pharmacy Website · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-252-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Independent Pharmacy Website · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-252-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Independent Pharmacy Website · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-252-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Independent Pharmacy Website · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-252-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:independent-pharmacy-website",
+      "archetype": "delivery_sim"
+    },
+    {
+      "id": "dy-20261213-253",
+      "key": "DY-253",
+      "type": "daily",
+      "category": "web",
+      "modelFamily": "other",
+      "modelName": "DeepSeek V4.1 Flash",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "News Magazine Homepage",
+      "domain": "每日精选 / 网页 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "网页",
+        "DeepSeek V4.1 Flash",
+        "VibeFather"
+      ],
+      "essence": "Broadsheet front page with a serif masthead, dense story grid, section fronts, readable article pages and a newsletter box.",
+      "dna": [
+        [
+          "核心色板",
+          "paper #FAF8F2 / panel #FFFFFF / line #D9D4C7 / line_2 #1E1B16 / soft_ink #5D594E / red #B3282D"
+        ],
+        [
+          "字体体系",
+          "Playfair Display（700/900） · PT Serif（400/700） · Inter（400/500/600）"
+        ],
+        [
+          "核心结构与交互",
+          "A two-page magazine for [PAPER], the weekly paper covering [BEAT] in [CITY]. The front page: masthead, a lead story with a wide photo, a secondary rail, three section fronts ("
+        ],
+        [
+          "动效与质感护栏",
+          "Easing: --ease-out cubic-bezier(0.22, 0.61, 0.36, 1). A paper settles; nothing bounces.；Reveal: story blocks rise 8px over 450ms as they enter (Motion whileInView, once); the "
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "# News Magazine Homepage\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA two-page magazine for [PAPER], the weekly paper covering [BEAT] in [CITY]. The front page: masthead, a lead story with a wide photo, a secondary rail, three section fronts (city / culture / business) and a newsletter box; article pages (?a=<slug>) carry readable typography, a fact box and related stories. Pages: index.html, article.html?a=<slug> (first article without one). Everything runs in the browser; nothing is submitted anywhere.\n\n- Audience: Readers who still read: locals with a coffee and twenty minutes, and skimmers who want the lead story fast. The page must feel like an institution, not a feed.\n- Goal: Read the lead story and subscribe to the newsletter. Within ten seconds the visitor sees the nameplate, the lead headline and the photo; within two minutes they're mid-article.\n- Tone: Weekly-paper dry: plain declaratives, gentle wit, no clickbait. Headlines carry the paper's voice.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/news-magazine-homepage",
+      "updatedAt": 1797095935307,
+      "refs": [
+        {
+          "title": "News Magazine Homepage · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-253-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "News Magazine Homepage · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-253-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "News Magazine Homepage · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-253-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "News Magazine Homepage · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-253-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "News Magazine Homepage · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-253-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "News Magazine Homepage · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-253-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:news-magazine-homepage",
+      "archetype": "unique:web"
+    },
+    {
+      "id": "dy-20261213-254",
+      "key": "DY-254",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "An ocean from golden hour to storm",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "从黄金时刻到暴风雨的海面。 作者 @ZryMiller 实录：Fable 5.2 Output:",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #E9BE5D / 深墨 #2B212D / 核心强调 #D49073 / 辅色 #8A5E53 / 辅色 #4A3235"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@ZryMiller：Fable 5.2 Output:"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 从黄金时刻到暴风雨的海面】\n请使用代码端到端复刻「An ocean from golden hour to storm」（从黄金时刻到暴风雨的海面）的核心视觉与交互体验。\n- 原作者技术说明（@ZryMiller）：Fable 5.2 Output:\n- 实测色板规范：高饱和撞色 · 主底 #E9BE5D / 深墨 #2B212D / 核心强调 #D49073 / 辅色 #8A5E53 / 辅色 #4A3235\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/zrymiller-106941",
+      "updatedAt": 1797095934307,
+      "refs": [
+        {
+          "title": "An ocean from golden hour to storm · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-254-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "An ocean from golden hour to storm · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-254-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "An ocean from golden hour to storm · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-254-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "An ocean from golden hour to storm · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-254-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "An ocean from golden hour to storm · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-254-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "An ocean from golden hour to storm · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-254-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:zrymiller-106941",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261213-255",
+      "key": "DY-255",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "A galaxy rendered in 20 minutes",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "20 分钟渲染出的星系。 作者 @handsher_NGU 实录：Designers are cooked 🌌 Fable 5.2 made this in ~20 min",
+      "dna": [
+        [
+          "实测视觉色板",
+          "暗场高对比 · 主底 #010101 / 高光/文字 #E1DAD8 / 辅色 #332D2D / 辅色 #BEB3B2 / 辅色 #736660"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@handsher_NGU：Designers are cooked 🌌 Fable 5.2 made this in ~20 min"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 17s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 20 分钟渲染出的星系】\n请使用代码端到端复刻「A galaxy rendered in 20 minutes」（20 分钟渲染出的星系）的核心视觉与交互体验。\n- 原作者技术说明（@handsher_NGU）：Designers are cooked 🌌 Fable 5.2 made this in ~20 min\n- 实测色板规范：暗场高对比 · 主底 #010101 / 高光/文字 #E1DAD8 / 辅色 #332D2D / 辅色 #BEB3B2 / 辅色 #736660\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 17s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/handsher-ngu-863367",
+      "updatedAt": 1797095933307,
+      "refs": [
+        {
+          "title": "A galaxy rendered in 20 minutes · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-255-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A galaxy rendered in 20 minutes · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-255-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A galaxy rendered in 20 minutes · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-255-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A galaxy rendered in 20 minutes · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-255-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A galaxy rendered in 20 minutes · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-255-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A galaxy rendered in 20 minutes · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-255-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:handsher-ngu-863367",
+      "archetype": "space_flight"
+    },
+    {
+      "id": "dy-20261213-256",
+      "key": "DY-256",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "An eight-legged mechanical rover",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "八条腿的机械漫游车。 作者 @scottstts 实录：8 legged mechanical rover made by fable 5.2, that was like the weirdest thing i could think of at the time😂",
+      "dna": [
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #735D4D / 高光/文字 #A4978F / 辅色 #38312D / 辅色 #584435 / 辅色 #565C63"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@scottstts：8 legged mechanical rover made by fable 5.2, that was like the weirdest thing i could think of at the time😂"
+        ],
+        [
+          "渲染与交互架构",
+          "硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1204（横屏影院 16:9 · 演示节奏 44s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 八条腿的机械漫游车】\n请使用代码端到端复刻「An eight-legged mechanical rover」（八条腿的机械漫游车）的核心视觉与交互体验。\n- 原作者技术说明（@scottstts）：8 legged mechanical rover made by fable 5.2, that was like the weirdest thing i could think of at the time😂\n- 实测色板规范：中性光影层次 · 主底 #735D4D / 高光/文字 #A4978F / 辅色 #38312D / 辅色 #584435 / 辅色 #565C63\n- 推荐技术架构：硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝\n- 构图与性能要求：原生 1920×1204（横屏影院 16:9 · 演示节奏 44s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/scottstts-734829",
+      "updatedAt": 1797095932307,
+      "refs": [
+        {
+          "title": "An eight-legged mechanical rover · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-256-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1204 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "An eight-legged mechanical rover · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-256-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "An eight-legged mechanical rover · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-256-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "An eight-legged mechanical rover · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-256-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "An eight-legged mechanical rover · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-256-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "An eight-legged mechanical rover · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-256-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:scottstts-734829",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261213-257",
+      "key": "DY-257",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "Laundry on a line in the afternoon light",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "午后阳光下晾着的衣服。 作者 @dfeinition 实录：The folds, the light through the fabric, the camera and the sound. 🎬 Made by Fable 5.2, all in code",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #505424 / 深墨 #1F1F26 / 核心强调 #907D2B / 辅色 #756C21 / 辅色 #F1E8CC"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@dfeinition：The folds, the light through the fabric, the camera and the sound. 🎬 Made by Fable 5.2, all in code"
+        ],
+        [
+          "渲染与交互架构",
+          "硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 午后阳光下晾着的衣服】\n请使用代码端到端复刻「Laundry on a line in the afternoon light」（午后阳光下晾着的衣服）的核心视觉与交互体验。\n- 原作者技术说明（@dfeinition）：The folds, the light through the fabric, the camera and the sound. 🎬 Made by Fable 5.2, all in code\n- 实测色板规范：高饱和撞色 · 主底 #505424 / 深墨 #1F1F26 / 核心强调 #907D2B / 辅色 #756C21 / 辅色 #F1E8CC\n- 推荐技术架构：硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 19s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/dfeinition-625062",
+      "updatedAt": 1797095931307,
+      "refs": [
+        {
+          "title": "Laundry on a line in the afternoon light · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-257-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Laundry on a line in the afternoon light · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-257-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Laundry on a line in the afternoon light · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-257-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Laundry on a line in the afternoon light · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-257-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Laundry on a line in the afternoon light · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-257-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Laundry on a line in the afternoon light · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-257-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:dfeinition-625062",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261213-258",
+      "key": "DY-258",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "A Vocaloid love song starring Teto",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "重音 Teto 主唱的 Vocaloid 情歌。 作者 @peach2k2 实录：I asked Claude Fable 5.2 to compose a Vocaloid love song featuring Teto and it oneshotted this:",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #372B49 / 深墨 #14091F / 核心强调 #7831D7 / 辅色 #FCFAFB / 辅色 #C1455B"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@peach2k2：I asked Claude Fable 5.2 to compose a Vocaloid love song featuring Teto and it oneshotted this:"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 重音 Teto 主唱的 Vocaloid 情歌】\n请使用代码端到端复刻「A Vocaloid love song starring Teto」（重音 Teto 主唱的 Vocaloid 情歌）的核心视觉与交互体验。\n- 原作者技术说明（@peach2k2）：I asked Claude Fable 5.2 to compose a Vocaloid love song featuring Teto and it oneshotted this:\n- 实测色板规范：高饱和撞色 · 主底 #372B49 / 深墨 #14091F / 核心强调 #7831D7 / 辅色 #FCFAFB / 辅色 #C1455B\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 25s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/peach2k2-738033",
+      "updatedAt": 1797095930307,
+      "refs": [
+        {
+          "title": "A Vocaloid love song starring Teto · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-258-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A Vocaloid love song starring Teto · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-258-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A Vocaloid love song starring Teto · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-258-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A Vocaloid love song starring Teto · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-258-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A Vocaloid love song starring Teto · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-258-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A Vocaloid love song starring Teto · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-258-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:peach2k2-738033",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261213-259",
+      "key": "DY-259",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "A motion design film in eight minutes",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "八分钟做出的动效设计片。 作者 @titouangillet_ 实录：BREAKING: Claude Fable 5.2 motion design videos Generated this video in 8 minutes, only did 3 changes.",
+      "dna": [
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #93DD7B / 高光/文字 #F0F8EA / 核心强调 #3D9829 / 辅色 #010201 / 辅色 #0C2609"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@titouangillet_：BREAKING: Claude Fable 5.2 motion design videos Generated this video in 8 minutes, only did 3 changes."
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 40s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 八分钟做出的动效设计片】\n请使用代码端到端复刻「A motion design film in eight minutes」（八分钟做出的动效设计片）的核心视觉与交互体验。\n- 原作者技术说明（@titouangillet_）：BREAKING: Claude Fable 5.2 motion design videos Generated this video in 8 minutes, only did 3 changes.\n- 实测色板规范：高饱和撞色 · 主底 #93DD7B / 高光/文字 #F0F8EA / 核心强调 #3D9829 / 辅色 #010201 / 辅色 #0C2609\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 40s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/titouangillet-131093",
+      "updatedAt": 1797095929307,
+      "refs": [
+        {
+          "title": "A motion design film in eight minutes · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-259-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A motion design film in eight minutes · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-259-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A motion design film in eight minutes · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-259-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A motion design film in eight minutes · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-259-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A motion design film in eight minutes · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-259-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A motion design film in eight minutes · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-259-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:titouangillet-131093",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261213-260",
+      "key": "DY-260",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Fable 5.2",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-13",
+      "title": "An airport departures board",
+      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Fable 5.2",
+        "Fable5.2-Showcase"
+      ],
+      "essence": "一块机场出发信息牌。 作者 @QRoonjha 实录：One prompt | Claude Fable 5.2",
+      "dna": [
+        [
+          "实测视觉色板",
+          "深色沉浸影棚 · 主底 #15171B / 高光/文字 #6B6E64 / 辅色 #010203 / 辅色 #394040 / 辅色 #1C3039"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@QRoonjha：One prompt | Claude Fable 5.2"
+        ],
+        [
+          "渲染与交互架构",
+          "手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
+        ],
+        [
+          "画面与节奏规范",
+          "原生 1920×1080（横屏影院 16:9 · 演示节奏 12s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【复刻实现蓝图 · 一块机场出发信息牌】\n请使用代码端到端复刻「An airport departures board」（一块机场出发信息牌）的核心视觉与交互体验。\n- 原作者技术说明（@QRoonjha）：One prompt | Claude Fable 5.2\n- 实测色板规范：深色沉浸影棚 · 主底 #15171B / 高光/文字 #6B6E64 / 辅色 #010203 / 辅色 #394040 / 辅色 #1C3039\n- 推荐技术架构：手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 12s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
+      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/qroonjha-300593",
+      "updatedAt": 1797095928307,
+      "refs": [
+        {
+          "title": "An airport departures board · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261213-260-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "An airport departures board · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261213-260-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "An airport departures board · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261213-260-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "An airport departures board · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261213-260-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "An airport departures board · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261213-260-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "An airport departures board · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261213-260-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "f52:qroonjha-300593",
+      "archetype": "unique:design"
+    },
     {
       "id": "dy-20261212-231",
       "key": "DY-231",
@@ -15012,1365 +16384,6 @@
         }
       ],
       "canonicalId": "vf:dusk-track-racing-game"
-    },
-    {
-      "id": "dy-20261201-66",
-      "key": "DY-66",
-      "type": "daily",
-      "category": "architecture",
-      "routedViews": [
-        "daily",
-        "awards"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\"",
-      "domain": "每日精选 / 建筑 · Dezeen Architecture",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "建筑",
-        "Dezeen",
-        "单品精品"
-      ],
-      "essence": "Australian architecture studio Foomann Architects has completed Taranaki Avenue, a family home in Melbourne clad in silvery spruce planks. The post Foomann Architects designs timber-clad Melbourne hom",
-      "dna": [
-        [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #AD998A / 深墨 #15100B / 辅色 #E8E6E3 / 辅色 #48382F / 辅色 #645245"
-        ],
-        [
-          "建筑体量与空间秩序",
-          "建筑材质诚实表达、自然采光路径与体量比例秩序（参考：Foomann Architects designs timber-clad Melbourne）"
-        ],
-        [
-          "材质与自然采光",
-          "诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次"
-        ],
-        [
-          "摄影构图与机位",
-          "建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事"
-        ]
-      ],
-      "notes": [
-        "建筑表现严禁过度广角导致立面竖线严重倾斜，需保持建筑摄影级透视校正与真实尺度参考",
-        "自然光影与室内外材质过渡（木/混凝土/石材/玻璃）必须遵循真实物理反射与漫射逻辑，避免塑料感",
-        "空间叙事需按「环境关系 → 立面体量 → 细部节点 → 室内光影」层层推进，避免孤立贴图堆砌"
-      ],
-      "notesLabel": "设计精髓 & 避坑",
-      "sourceUrl": "https://www.dezeen.com/2026/11/30/foomann-archirects-taranaki-avenue/",
-      "updatedAt": 1796115832154,
-      "refs": [
-        {
-          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 动态全览展映",
-          "tag": "动态展映",
-          "src": "./assets/refs/daily-20261201-66-1.webp",
-          "caption": "由同一作品 5 张 Dezeen Architecture 高清作品图合成的 800×500 平滑推镜动态展映。"
-        },
-        {
-          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 主视觉英雄视角",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-66-2.jpg",
-          "caption": "Dezeen Architecture 精选主视觉，呈现作品整体体量、比例与光影氛围。"
-        },
-        {
-          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 核心形态与立面视角",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-66-3.jpg",
-          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
-        },
-        {
-          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 材质纹理与工艺细部",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-66-4.jpg",
-          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
-        },
-        {
-          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 空间纵深与环境关系",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-66-5.jpg",
-          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
-        },
-        {
-          "title": "Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\" · 多维视角与创作拆解",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-66-6.jpg",
-          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
-        }
-      ],
-      "originalPrompt": "请以「Foomann Architects designs timber-clad Melbourne home to resemble an \"urban barn\"」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的建筑作品（或对应 3D/网页展板）。\n\n【核心参考】Australian architecture studio Foomann Architects has completed Taranaki Avenue, a family home in Melbourne clad in silvery spruce planks. The post Foomann Architects designs timber-clad Melbourne hom\n【实测色板】中性光影层次 · 主底 #AD998A / 深墨 #15100B / 辅色 #E8E6E3 / 辅色 #48382F / 辅色 #645245\n【建筑体量与空间秩序】建筑材质诚实表达、自然采光路径与体量比例秩序（参考：Foomann Architects designs timber-clad Melbourne）\n【材质与自然采光】诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次\n【摄影构图与机位】建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事\n【参考原站】https://www.dezeen.com/2026/11/30/foomann-archirects-taranaki-avenue/"
-    },
-    {
-      "id": "dy-20261201-67",
-      "key": "DY-67",
-      "type": "daily",
-      "category": "render",
-      "routedViews": [
-        "daily",
-        "awards"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "Buildings and streets with some geometry nodes",
-      "domain": "每日精选 / 3D 渲染 · BlenderArtists Hall of Fame",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "3D 渲染",
-        "Blender 殿堂",
-        "697 Likes"
-      ],
-      "essence": "Hello ! I’ve started a new project to keep on experimenting with geometry nodes, This time I’ll share a bit more about the process, even if I currently don’t have the time to make a full tut",
-      "dna": [
-        [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #5A5A5A / 高光/文字 #9BA79E / 辅色 #2C312E / 辅色 #89938C / 辅色 #3D4140"
-        ],
-        [
-          "3D 场景与建模结构",
-          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（697 Likes 殿堂高赞）"
-        ],
-        [
-          "渲染材质与布光层次",
-          "主光 + 边缘轮廓光 + 柔和环境补光三层布光，表面叠加微尺度纹理与物理高光衰减"
-        ],
-        [
-          "镜头焦点与氛围",
-          "浅景深与空气透视聚焦视觉核心，确保暗部保留细节、高光不过曝"
-        ]
-      ],
-      "notes": [
-        "3D 渲染必须建立清晰主光/轮廓光/环境补光三层布光，避免全局均匀亮光破坏立体纵深与空气透视",
-        "程序化资产（如 Geometry Nodes/散射群组）需加入微尺度随机扰动与表面磨损 Roughness 贴图，消除机械重复感",
-        "构图严格遵循三分法或等轴测呼吸留白，确保前景/中景/背景层次分明且聚焦核心主体"
-      ],
-      "notesLabel": "设计精髓 & 避坑",
-      "sourceUrl": "https://blenderartists.org/t/buildings-and-streets-with-some-geometry-nodes/1364541",
-      "updatedAt": 1796115831154,
-      "refs": [
-        {
-          "title": "Buildings and streets with some geometry nodes · 动态全览展映",
-          "tag": "动态展映",
-          "src": "./assets/refs/daily-20261201-67-1.webp",
-          "caption": "由同一作品 5 张 BlenderArtists Hall of Fame 高清作品图合成的 800×500 平滑推镜动态展映。"
-        },
-        {
-          "title": "Buildings and streets with some geometry nodes · 主视觉英雄视角",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-67-2.jpg",
-          "caption": "BlenderArtists Hall of Fame 精选主视觉，呈现作品整体体量、比例与光影氛围。"
-        },
-        {
-          "title": "Buildings and streets with some geometry nodes · 核心形态与立面视角",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-67-3.jpg",
-          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
-        },
-        {
-          "title": "Buildings and streets with some geometry nodes · 材质纹理与工艺细部",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-67-4.jpg",
-          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
-        },
-        {
-          "title": "Buildings and streets with some geometry nodes · 空间纵深与环境关系",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-67-5.jpg",
-          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
-        },
-        {
-          "title": "Buildings and streets with some geometry nodes · 多维视角与创作拆解",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-67-6.jpg",
-          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
-        }
-      ],
-      "originalPrompt": "请以「Buildings and streets with some geometry nodes」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的3D 渲染作品（或对应 3D/网页展板）。\n\n【核心参考】Hello ! I’ve started a new project to keep on experimenting with geometry nodes, This time I’ll share a bit more about the process, even if I currently don’t have the time to make a full tut\n【实测色板】中性光影层次 · 主底 #5A5A5A / 高光/文字 #9BA79E / 辅色 #2C312E / 辅色 #89938C / 辅色 #3D4140\n【3D 场景与建模结构】Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（697 Likes 殿堂高赞）\n【渲染材质与布光层次】主光 + 边缘轮廓光 + 柔和环境补光三层布光，表面叠加微尺度纹理与物理高光衰减\n【镜头焦点与氛围】浅景深与空气透视聚焦视觉核心，确保暗部保留细节、高光不过曝\n【参考原站】https://blenderartists.org/t/buildings-and-streets-with-some-geometry-nodes/1364541"
-    },
-    {
-      "id": "dy-20261201-68",
-      "key": "DY-68",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "games",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A ray tracer written from scratch, no 3D software",
-      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "不用 3D 软件，从零写的光线追踪器。 作者 @fuoeba 实录：AI驚き屋やっとくか。知らんけど、これはOpusでも出来るんでは…？↓ Claude Fable 5.2 に「3Dソフトを使わずに3D映像を作って」と頼んでみた。 Blender なし。Unreal なし。ライブラリもなし。 光の計算をするレンダラーごと、ゼロから書いてきた。意味がわからない。 動画",
-      "dna": [
-        [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #2A292E / 高光/文字 #BDC5AE / 核心强调 #58382F / 辅色 #4A4844 / 辅色 #7D7970"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@fuoeba：AI驚き屋やっとくか。知らんけど、これはOpusでも出来るんでは…？↓ Claude Fable 5.2 に「3Dソフトを使わずに3D映像を作って」と頼んでみた。 Blender なし。Unreal なし。ライブラリもなし。 光の計算をするレンダラーごと、ゼロから書いてきた。意味がわからない。 動画でやってること👇 ・"
-        ],
-        [
-          "渲染与交互架构",
-          "纯代码光线追踪 / 折射反射着色器（零外部 3D 资产）"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 20s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/fuoeba-307074",
-      "updatedAt": 1796115832154,
-      "refs": [
-        {
-          "title": "A ray tracer written from scratch, no 3D software · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-68-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A ray tracer written from scratch, no 3D software · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-68-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A ray tracer written from scratch, no 3D software · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-68-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A ray tracer written from scratch, no 3D software · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-68-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A ray tracer written from scratch, no 3D software · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-68-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A ray tracer written from scratch, no 3D software · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-68-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:fuoeba-307074",
-      "originalPrompt": "【复刻实现蓝图 · 不用 3D 软件，从零写的光线追踪器】\n请使用代码端到端复刻「A ray tracer written from scratch, no 3D software」（不用 3D 软件，从零写的光线追踪器）的核心视觉与交互体验。\n- 原作者技术说明（@fuoeba）：AI驚き屋やっとくか。知らんけど、これはOpusでも出来るんでは…？↓ Claude Fable 5.2 に「3Dソフトを使わずに3D映像を作って」と頼んでみた。 Blender なし。Unreal なし。ライブラリもなし。 光の計算をするレンダラーごと、ゼロから書いてきた。意味がわからない。 動画でやってること👇 ・光の跳ね返りを1本ずつ追いかける「パストレーシング」を自作 ・ガラスの屈折、金属の映り込み、床の反射 ・やわらかい影、ピントのボケ、動きのブレ ・ぜんぶ「それっぽく見せる工夫」じゃなく、光の計算で出し\n- 实测色板规范：暗场高对比 · 主底 #2A292E / 高光/文字 #BDC5AE / 核心强调 #58382F / 辅色 #4A4844 / 辅色 #7D7970\n- 推荐技术架构：纯代码光线追踪 / 折射反射着色器（零外部 3D 资产）\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 20s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261201-69",
-      "key": "DY-69",
-      "type": "daily",
-      "category": "web",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A car configurator made on medium thinking",
-      "domain": "每日精选 / 网页 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "网页",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "中等思考强度下做出的汽车配置器。 作者 @RezAIT00 实录：Made by Fable 5.2, this one was way less impressive, until you realize I had this on MEDIUM THINKING. I kid you not this took 12minutes to generate.",
-      "dna": [
-        [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #000000 / 高光/文字 #7A5F61 / 辅色 #14161A / 辅色 #3C3239 / 辅色 #351E24"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@RezAIT00：Made by Fable 5.2, this one was way less impressive, until you realize I had this on MEDIUM THINKING. I kid you not this took 12minutes to generate."
-        ],
-        [
-          "渲染与交互架构",
-          "3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 60s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "3D 选配切换材质/配色/细节必须零延迟实时反映在主舞台与价格上，绝不整页刷新或卡顿掉帧",
-        "文案与操控面板必须与 3D 主视觉错位排布，禁止文字直接叠压在模型高光焦点区域",
-        "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/rezait00-020389",
-      "updatedAt": 1796115831154,
-      "refs": [
-        {
-          "title": "A car configurator made on medium thinking · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-69-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A car configurator made on medium thinking · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-69-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A car configurator made on medium thinking · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-69-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A car configurator made on medium thinking · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-69-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A car configurator made on medium thinking · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-69-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A car configurator made on medium thinking · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-69-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:rezait00-020389",
-      "originalPrompt": "【复刻实现蓝图 · 中等思考强度下做出的汽车配置器】\n请使用代码端到端复刻「A car configurator made on medium thinking」（中等思考强度下做出的汽车配置器）的核心视觉与交互体验。\n- 原作者技术说明（@RezAIT00）：Made by Fable 5.2, this one was way less impressive, until you realize I had this on MEDIUM THINKING. I kid you not this took 12minutes to generate.\n- 实测色板规范：暗场高对比 · 主底 #000000 / 高光/文字 #7A5F61 / 辅色 #14161A / 辅色 #3C3239 / 辅色 #351E24\n- 推荐技术架构：3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 60s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261201-70",
-      "key": "DY-70",
-      "type": "daily",
-      "category": "app",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "products",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A rainy Tokyo alley made without a video model",
-      "domain": "每日精选 / App · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "App",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "不用视频模型做出的东京雨巷。 作者 @higgsfield_ai 实录：This was made without a video model. Claude Fable 5.2 built a rainy Tokyo alley in code: > Rain, puddles and neon reflections > A street mirror with a",
-      "dna": [
-        [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #050101 / 高光/文字 #C5AE94 / 核心强调 #8B6A57 / 辅色 #674734 / 辅色 #331D13"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@higgsfield_ai：This was made without a video model. Claude Fable 5.2 built a rainy Tokyo alley in code: > Rain, puddles and neon reflections > A street mirror with a working r"
-        ],
-        [
-          "渲染与交互架构",
-          "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
-        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
-        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/higgsfield-ai-484595",
-      "updatedAt": 1796115830154,
-      "refs": [
-        {
-          "title": "A rainy Tokyo alley made without a video model · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-70-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A rainy Tokyo alley made without a video model · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-70-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A rainy Tokyo alley made without a video model · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-70-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A rainy Tokyo alley made without a video model · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-70-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A rainy Tokyo alley made without a video model · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-70-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A rainy Tokyo alley made without a video model · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-70-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:higgsfield-ai-484595",
-      "originalPrompt": "【复刻实现蓝图 · 不用视频模型做出的东京雨巷】\n请使用代码端到端复刻「A rainy Tokyo alley made without a video model」（不用视频模型做出的东京雨巷）的核心视觉与交互体验。\n- 原作者技术说明（@higgsfield_ai）：This was made without a video model. Claude Fable 5.2 built a rainy Tokyo alley in code: > Rain, puddles and neon reflections > A street mirror with a working reflection > Japanese signs you can read Try Fable 5.2 now with Higgsfield MCP.\n- 实测色板规范：暗场高对比 · 主底 #050101 / 高光/文字 #C5AE94 / 核心强调 #8B6A57 / 辅色 #674734 / 辅色 #331D13\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261201-71",
-      "key": "DY-71",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "games",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "An ASCII dungeon animation remade",
-      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "重制的 ASCII 地牢动画。 作者 @josendev 实录：Remade the ASCII animation with Fable 5.2",
-      "dna": [
-        [
-          "实测视觉色板",
-          "深色沉浸影棚 · 主底 #070602 / 高光/文字 #6A604F / 辅色 #2F2822 / 辅色 #53493E / 辅色 #201712"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@josendev：Remade the ASCII animation with Fable 5.2"
-        ],
-        [
-          "渲染与交互架构",
-          "字符/像素栅格着色渲染，高对比等宽视觉秩序；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 8s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/josendev-845704",
-      "updatedAt": 1796115829154,
-      "refs": [
-        {
-          "title": "An ASCII dungeon animation remade · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-71-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "An ASCII dungeon animation remade · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-71-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "An ASCII dungeon animation remade · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-71-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "An ASCII dungeon animation remade · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-71-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "An ASCII dungeon animation remade · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-71-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "An ASCII dungeon animation remade · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-71-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:josendev-845704",
-      "originalPrompt": "【复刻实现蓝图 · 重制的 ASCII 地牢动画】\n请使用代码端到端复刻「An ASCII dungeon animation remade」（重制的 ASCII 地牢动画）的核心视觉与交互体验。\n- 原作者技术说明（@josendev）：Remade the ASCII animation with Fable 5.2\n- 实测色板规范：深色沉浸影棚 · 主底 #070602 / 高光/文字 #6A604F / 辅色 #2F2822 / 辅色 #53493E / 辅色 #201712\n- 推荐技术架构：字符/像素栅格着色渲染，高对比等宽视觉秩序；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 8s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261201-72",
-      "key": "DY-72",
-      "type": "daily",
-      "category": "web",
-      "modelFamily": "other",
-      "modelName": "Gemini / GPT / Claude",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "3D Product Configurator Page",
-      "domain": "每日精选 / 网页 · VibeFather",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "网页",
-        "Gemini / GPT / Claude",
-        "VibeFather"
-      ],
-      "essence": "Drag a code-built 3D headphone, pick finish, cushions and engraving, then scroll to take it apart.",
-      "dna": [
-        [
-          "核心色板",
-          "paper #F3F1EC / stage #FBFAF7 / stage_edge #E3DFD6 / surface #FFFFFF / surface_2 #F8F7F3 / ink #17181B"
-        ],
-        [
-          "字体体系",
-          "Bricolage Grotesque Variable（600/700） · Inter Variable（400/500/600） · JetBrains Mono（400/500）"
-        ],
-        [
-          "核心结构与交互",
-          "A single-page 3D product configurator for [BRAND]'s [PRODUCT_NAME] [PRODUCT_TYPE]. A large procedural 3D model sits on a pinned studio stage: drag to rotate, pick a two-tone f"
-        ],
-        [
-          "动效与质感护栏",
-          "Easing tokens: --ease-out cubic-bezier(0.22, 0.61, 0.36, 1) for drawers, reveals and fades; --ease-io cubic-bezier(0.65, 0, 0.35, ；Model idle spin: yaw increases at 0.18 rad/s"
-        ]
-      ],
-      "notes": [
-        "3D 选配切换材质/配色/细节必须零延迟实时反映在主舞台与价格上，绝不整页刷新或卡顿掉帧",
-        "文案与操控面板必须与 3D 主视觉错位排布，禁止文字直接叠压在模型高光焦点区域",
-        "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/3d-product-configurator-page",
-      "updatedAt": 1796115828154,
-      "refs": [
-        {
-          "title": "3D Product Configurator Page · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-72-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "3D Product Configurator Page · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-72-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "3D Product Configurator Page · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-72-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "3D Product Configurator Page · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-72-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "3D Product Configurator Page · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-72-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "3D Product Configurator Page · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-72-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:3d-product-configurator-page",
-      "originalPrompt": "# 3D Product Configurator Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA single-page 3D product configurator for [BRAND]'s [PRODUCT_NAME] [PRODUCT_TYPE]. A large procedural 3D model sits on a pinned studio stage: drag to rotate, pick a two-tone finish, a cushion material and a live engraving that is drawn onto the ear-cup plate; the price recalculates with an odometer. Scrolling keeps the stage pinned and takes the headphones apart into eight labeled parts, then puts them back together, before features, a grouped spec table, reviews, an FAQ and a live build summary. Add to cart opens a drawer with a snapshot of the exact configuration.\n\n- Audience: [AUDIENCE] who want to see exactly what they are buying and make it theirs before paying [BASE_PRICE] or more.\n- Goal: Get the visitor to configure a pair and add it to the cart, while proving build quality and repairability through the exploded view and the spec table.\n- Tone: Calm, precise and practical, like a well-labeled workshop. Short sentences, real numbers, no superlatives; technical labels in mono, warmth in the reviews.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
-    },
-    {
-      "id": "dy-20261201-73",
-      "key": "DY-73",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "games",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A voxel Japanese tea garden",
-      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "体素风日式茶庭。 作者 @MooncastOnline 实录：Japanese Tea Garden Bench - Fable 5.2 Whether due to the large recent changes in my harness, or improvements in Fable 5.2, this run was 75% cheaper th",
-      "dna": [
-        [
-          "实测视觉色板",
-          "高明度明快 · 主底 #CFBAA2 / 深墨 #3D3123 / 核心强调 #B4CFE6 / 辅色 #F6DFC9 / 辅色 #D5E2EB"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@MooncastOnline：Japanese Tea Garden Bench - Fable 5.2 Whether due to the large recent changes in my harness, or improvements in Fable 5.2, this run was 75% cheaper than previou"
-        ],
-        [
-          "渲染与交互架构",
-          "等轴测 / 体素（Voxel）模块化场景构建与软阴影布光"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1440×1080（横屏影院 16:9 · 演示节奏 60s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/mooncastonline-145963",
-      "updatedAt": 1796115827154,
-      "refs": [
-        {
-          "title": "A voxel Japanese tea garden · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-73-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A voxel Japanese tea garden · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-73-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A voxel Japanese tea garden · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-73-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A voxel Japanese tea garden · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-73-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A voxel Japanese tea garden · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-73-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A voxel Japanese tea garden · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-73-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:mooncastonline-145963",
-      "originalPrompt": "【复刻实现蓝图 · 体素风日式茶庭】\n请使用代码端到端复刻「A voxel Japanese tea garden」（体素风日式茶庭）的核心视觉与交互体验。\n- 原作者技术说明（@MooncastOnline）：Japanese Tea Garden Bench - Fable 5.2 Whether due to the large recent changes in my harness, or improvements in Fable 5.2, this run was 75% cheaper than previous models. Similar detail level.\n- 实测色板规范：高明度明快 · 主底 #CFBAA2 / 深墨 #3D3123 / 核心强调 #B4CFE6 / 辅色 #F6DFC9 / 辅色 #D5E2EB\n- 推荐技术架构：等轴测 / 体素（Voxel）模块化场景构建与软阴影布光\n- 构图与性能要求：原生 1440×1080（横屏影院 16:9 · 演示节奏 60s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 可对照原版实机 Demo：https://reachablegames.com/teagarden.html\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "demoUrl": "https://reachablegames.com/teagarden.html"
-    },
-    {
-      "id": "dy-20261201-74",
-      "key": "DY-74",
-      "type": "daily",
-      "category": "design",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "Two dragons clash above a mountain valley",
-      "domain": "每日精选 / 设计 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "设计",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "双龙在山谷上空交战。 作者 @chetaslua 实录：Fable 5.2 can achieve this with @threejs < no external assets at all>",
-      "dna": [
-        [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #6F504E / 高光/文字 #E6DDD5 / 核心强调 #4B64A4 / 辅色 #846863 / 辅色 #4E3D3E"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@chetaslua：Fable 5.2 can achieve this with @threejs < no external assets at all>"
-        ],
-        [
-          "渲染与交互架构",
-          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1054（横屏影院 16:9 · 演示节奏 85s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/chetaslua-330707",
-      "updatedAt": 1796115826154,
-      "refs": [
-        {
-          "title": "Two dragons clash above a mountain valley · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-74-1.webp",
-          "caption": "同作品实机动态演示（原生 416×234 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Two dragons clash above a mountain valley · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-74-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Two dragons clash above a mountain valley · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-74-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Two dragons clash above a mountain valley · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-74-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Two dragons clash above a mountain valley · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-74-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Two dragons clash above a mountain valley · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-74-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:chetaslua-330707",
-      "originalPrompt": "【复刻实现蓝图 · 双龙在山谷上空交战】\n请使用代码端到端复刻「Two dragons clash above a mountain valley」（双龙在山谷上空交战）的核心视觉与交互体验。\n- 原作者技术说明（@chetaslua）：Fable 5.2 can achieve this with @threejs < no external assets at all>\n- 实测色板规范：中性光影层次 · 主底 #6F504E / 高光/文字 #E6DDD5 / 核心强调 #4B64A4 / 辅色 #846863 / 辅色 #4E3D3E\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线\n- 构图与性能要求：原生 1920×1054（横屏影院 16:9 · 演示节奏 85s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 可对照原版实机 Demo：https://chetaslua.github.io/crimson-loong/\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。",
-      "demoUrl": "https://chetaslua.github.io/crimson-loong/"
-    },
-    {
-      "id": "dy-20261201-75",
-      "key": "DY-75",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "other",
-      "modelName": "Gemini / GPT / Claude",
-      "routedViews": [
-        "daily",
-        "games",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "Harbor Town Delivery Game",
-      "domain": "每日精选 / 游戏 · VibeFather",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "Gemini / GPT / Claude",
-        "VibeFather"
-      ],
-      "essence": "Drive a tiny van, follow the tram lines, and finish six cozy harbor deliveries before time runs out.",
-      "dna": [
-        [
-          "核心色板",
-          "harbor_ink #173647 / deep_water #397F8C / shallow_water #69ADB0 / mist #C7E4DF / sail_cloth #FFF8E8 / warm_stone #D7C5A5"
-        ],
-        [
-          "字体体系",
-          "Fredoka Variable（600/700） · DM Sans Variable（400/500/600/700）"
-        ],
-        [
-          "核心结构与交互",
-          "Build [BRAND], a complete single-page 3D browser game set in [TOWN_NAME], an invented [SETTING]. The player drives an original low-poly delivery van, collects [DELIVERY_ITEM] "
-        ],
-        [
-          "动效与质感护栏",
-          "Run gameplay with a fixed 1/60-second simulation step and capped frame delta. Rotate wheels with actual speed, steer front wheels ；Damp the follow camera with frame-rate-indep"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/harbor-town-delivery-game",
-      "updatedAt": 1796115825154,
-      "refs": [
-        {
-          "title": "Harbor Town Delivery Game · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-75-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Harbor Town Delivery Game · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-75-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Harbor Town Delivery Game · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-75-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Harbor Town Delivery Game · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-75-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Harbor Town Delivery Game · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-75-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Harbor Town Delivery Game · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-75-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:harbor-town-delivery-game",
-      "originalPrompt": "# Harbor Town Delivery Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], a complete single-page 3D browser game set in [TOWN_NAME], an invented [SETTING]. The player drives an original low-poly delivery van, collects [DELIVERY_ITEM] at the depot, and delivers them to six glowing doorways before a [ROUND_SECONDS]-second shift ends. The playable town is the first screen and primary visual anchor, not a marketing hero or a decorative backdrop.\n\n- Audience: Indie hackers, front-end developers, designers, and creative coding learners who want a polished, adaptable Three.js driving game that works with keyboard and touch and ships as static files.\n- Goal: Deliver a complete and replayable arcade loop: start shift, drive, follow routes, pick up cargo, deliver to six addresses, manage the countdown, pause or recover, and reach a clear success or timeout result. Keep every control and scene asset local and make the same road and mission system usable with different content values.\n- Tone: Cozy, coastal, playful, legible, and gently energetic. Use specific local place names and friendly delivery language, with no combat, pedestrians in danger, fail-shaming, real brands, or references to the inspiration.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
-    },
-    {
-      "id": "dy-20261201-76",
-      "key": "DY-76",
-      "type": "daily",
-      "category": "app",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "products",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A synth keyboard film with custom sound design",
-      "domain": "每日精选 / App · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "App",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "自己做声音设计的合成器键盘短片。 作者 @AmirMushich 实录：Claude Fable 5.2 - time to test it with Blender + Reaper? not a fan of the melody here, but the sound design is put very well - I recorded most sounds",
-      "dna": [
-        [
-          "实测视觉色板",
-          "暗场高对比 · 主底 #312F31 / 高光/文字 #EFEDEE / 辅色 #040205 / 辅色 #595C62 / 辅色 #181616"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@AmirMushich：Claude Fable 5.2 - time to test it with Blender + Reaper? not a fan of the melody here, but the sound design is put very well - I recorded most sounds on my iPh"
-        ],
-        [
-          "渲染与交互架构",
-          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；WebAudio 实时声音合成 + 触感按键光影与声画帧级同步"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 10s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
-        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
-        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/amirmushich-564844",
-      "updatedAt": 1796115824154,
-      "refs": [
-        {
-          "title": "A synth keyboard film with custom sound design · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-76-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A synth keyboard film with custom sound design · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-76-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A synth keyboard film with custom sound design · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-76-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A synth keyboard film with custom sound design · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-76-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A synth keyboard film with custom sound design · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-76-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A synth keyboard film with custom sound design · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-76-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:amirmushich-564844",
-      "originalPrompt": "【复刻实现蓝图 · 自己做声音设计的合成器键盘短片】\n请使用代码端到端复刻「A synth keyboard film with custom sound design」（自己做声音设计的合成器键盘短片）的核心视觉与交互体验。\n- 原作者技术说明（@AmirMushich）：Claude Fable 5.2 - time to test it with Blender + Reaper? not a fan of the melody here, but the sound design is put very well - I recorded most sounds on my iPhone then gave them to Claude to use Now testing it on some bigger ideas - follow for more\n- 实测色板规范：暗场高对比 · 主底 #312F31 / 高光/文字 #EFEDEE / 辅色 #040205 / 辅色 #595C62 / 辅色 #181616\n- 推荐技术架构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；WebAudio 实时声音合成 + 触感按键光影与声画帧级同步\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 10s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261201-77",
-      "key": "DY-77",
-      "type": "daily",
-      "category": "web",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A construction site landing page in 3D",
-      "domain": "每日精选 / 网页 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "网页",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "3D 建筑工地落地页。 作者 @Webilyco 实录：THIS IS INSANE Just testing Fable 5.2 and the results are actually blowing my mind. The level of detail, motion, and creativity is getting ridiculous.",
-      "dna": [
-        [
-          "实测视觉色板",
-          "浅色编辑极简 · 主底 #F3F3F4 / 深墨 #B57A7A / 辅色 #D5C5C7 / 辅色 #D8DCE4"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@Webilyco：THIS IS INSANE Just testing Fable 5.2 and the results are actually blowing my mind. The level of detail, motion, and creativity is getting ridiculous. We're ent"
-        ],
-        [
-          "渲染与交互架构",
-          "清晰网格分栏与渐进式信息披露（L0→L1→L2）；建筑材质诚实表达、自然采光路径与体量比例秩序"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×994（横屏影院 16:9 · 演示节奏 21s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "3D 选配切换材质/配色/细节必须零延迟实时反映在主舞台与价格上，绝不整页刷新或卡顿掉帧",
-        "文案与操控面板必须与 3D 主视觉错位排布，禁止文字直接叠压在模型高光焦点区域",
-        "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/webilyco-626667",
-      "updatedAt": 1796115823154,
-      "refs": [
-        {
-          "title": "A construction site landing page in 3D · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-77-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×994 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A construction site landing page in 3D · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-77-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A construction site landing page in 3D · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-77-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A construction site landing page in 3D · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-77-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A construction site landing page in 3D · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-77-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A construction site landing page in 3D · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-77-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:webilyco-626667",
-      "originalPrompt": "【复刻实现蓝图 · 3D 建筑工地落地页】\n请使用代码端到端复刻「A construction site landing page in 3D」（3D 建筑工地落地页）的核心视觉与交互体验。\n- 原作者技术说明（@Webilyco）：THIS IS INSANE Just testing Fable 5.2 and the results are actually blowing my mind. The level of detail, motion, and creativity is getting ridiculous. We're entering a whole new era of building on the web.\n- 实测色板规范：浅色编辑极简 · 主底 #F3F3F4 / 深墨 #B57A7A / 辅色 #D5C5C7 / 辅色 #D8DCE4\n- 推荐技术架构：清晰网格分栏与渐进式信息披露（L0→L1→L2）；建筑材质诚实表达、自然采光路径与体量比例秩序\n- 构图与性能要求：原生 1920×994（横屏影院 16:9 · 演示节奏 21s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261201-78",
-      "key": "DY-78",
-      "type": "daily",
-      "category": "product",
-      "modelFamily": "other",
-      "modelName": "Gemini / GPT / Claude",
-      "routedViews": [
-        "daily",
-        "products",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "Quirky Gadget Product Launch Page",
-      "domain": "每日精选 / 产品 · VibeFather",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "产品",
-        "Gemini / GPT / Claude",
-        "VibeFather"
-      ],
-      "essence": "A bold Memphis product launch with a draggable 3D gadget, tactile demos, and a local preorder.",
-      "dna": [
-        [
-          "核心色板",
-          "primary_red #FF3B30 / sunflower_yellow #FFD60A / cobalt #2F5BFF / mint #A8F0CF / white #FFFFFF / ink #15151A"
-        ],
-        [
-          "字体体系",
-          "Fredoka（500/600） · DM Sans（400/500/600/700）"
-        ],
-        [
-          "核心结构与交互",
-          "Build a single-page English launch site for [BRAND] and its original pocket gadget [PRODUCT]. Default content describes a manual tiny-victory celebration device, with an origi"
-        ],
-        [
-          "动效与质感护栏",
-          "Use original CSS/IntersectionObserver bouncy reveal choreography with small 24–28px travel and a single overshoot. Each section ap；Actual pointer movement rotates original Thr"
-        ]
-      ],
-      "notes": [
-        "3D 选配切换材质/配色/细节必须零延迟实时反映在主舞台与价格上，绝不整页刷新或卡顿掉帧",
-        "文案与操控面板必须与 3D 主视觉错位排布，禁止文字直接叠压在模型高光焦点区域",
-        "对移动端自动降档像素比/粒子数，并提供 prefers-reduced-motion 静态高清退化方案"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "sourceUrl": "https://vibefather.ai/templates/quirky-gadget-product-launch-page",
-      "updatedAt": 1796115822154,
-      "refs": [
-        {
-          "title": "Quirky Gadget Product Launch Page · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-78-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Quirky Gadget Product Launch Page · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-78-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Quirky Gadget Product Launch Page · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-78-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Quirky Gadget Product Launch Page · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-78-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Quirky Gadget Product Launch Page · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-78-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Quirky Gadget Product Launch Page · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-78-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:quirky-gadget-product-launch-page",
-      "originalPrompt": "# Quirky Gadget Product Launch Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a single-page English launch site for [BRAND] and its original pocket gadget [PRODUCT]. Default content describes a manual tiny-victory celebration device, with an original rounded triangular shell, ribbed front dial, mint hub, and yellow click tab. Give it a decisive Memphis identity: primary red #FF3B30, sunflower yellow #FFD60A, cobalt #2F5BFF, mint #A8F0CF, white, black outlines and chunky hand-drawn geometry. The hero is actual draggable 3D, supported by three coherent studio product photographs further down the page. The site is a fictional concept demonstration with honest local-only reservation behavior.\n\n- Audience: [AUDIENCE]; users should understand [RITUAL] in a few seconds and get a satisfying small interaction without a tutorial.\n- Goal: Let visitors rotate the product, try its two tactile controls, understand its low-stakes purpose, select a finish, and save or remove an explicitly local demo preorder. Keep the same structure, exact color identity, geometry, and assets when the variables change.\n- Tone: Warm, matter-of-fact absurdity: dry little jokes about a tiny object, never corporate productivity claims. Short sentences, specific tactile verbs,\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）"
-    },
-    {
-      "id": "dy-20261201-79",
-      "key": "DY-79",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "games",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A Star Wars battle built in Blender",
-      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "用 Blender 搭出的星球大战战场。 作者 @adityavg13 实录：Holy shit!! Fable 5.2 is literally the most insane model I've ever seen take on the Star Wars Blender Bench. Done in 1.5 hours (20 min rendering time)",
-      "dna": [
-        [
-          "实测视觉色板",
-          "高饱和撞色 · 主底 #976F52 / 核心强调 #7C583B / 辅色 #3A240E / 辅色 #634328"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@adityavg13：Holy shit!! Fable 5.2 is literally the most insane model I've ever seen take on the Star Wars Blender Bench. Done in 1.5 hours (20 min rendering time), Fable 5."
-        ],
-        [
-          "渲染与交互架构",
-          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/adityavg13-799971",
-      "updatedAt": 1796115821154,
-      "refs": [
-        {
-          "title": "A Star Wars battle built in Blender · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-79-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A Star Wars battle built in Blender · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-79-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A Star Wars battle built in Blender · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-79-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A Star Wars battle built in Blender · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-79-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A Star Wars battle built in Blender · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-79-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A Star Wars battle built in Blender · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-79-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:adityavg13-799971",
-      "originalPrompt": "【复刻实现蓝图 · 用 Blender 搭出的星球大战战场】\n请使用代码端到端复刻「A Star Wars battle built in Blender」（用 Blender 搭出的星球大战战场）的核心视觉与交互体验。\n- 原作者技术说明（@adityavg13）：Holy shit!! Fable 5.2 is literally the most insane model I've ever seen take on the Star Wars Blender Bench. Done in 1.5 hours (20 min rendering time), Fable 5.2 presents the \"First Battle of Geonosis\"\n- 实测色板规范：高饱和撞色 · 主底 #976F52 / 核心强调 #7C583B / 辅色 #3A240E / 辅色 #634328\n- 推荐技术架构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 30s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
-    },
-    {
-      "id": "dy-20261201-80",
-      "key": "DY-80",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
-      "routedViews": [
-        "daily",
-        "games",
-        "fable"
-      ],
-      "discoveredDate": "2026-12-01",
-      "title": "A tribute to 90s Bryce ray tracing",
-      "domain": "每日精选 / 游戏 · Fable5.2-Showcase",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "Claude Fable 5.2",
-        "Fable5.2-Showcase"
-      ],
-      "essence": "致敬 90 年代 Bryce 光线追踪。 作者 @pleometric 实录：Fable 5.2 - 3D video test with the Bryce rendering engine. I'm much more impressed with its 3D capabilities than with 2D. Planning / execution is fast",
-      "dna": [
-        [
-          "实测视觉色板",
-          "高饱和撞色 · 主底 #95676F / 深墨 #421F6B / 核心强调 #CC6CBC / 辅色 #EAC5C6 / 辅色 #6743A1"
-        ],
-        [
-          "原创作思路（作者实录）",
-          "@pleometric：Fable 5.2 - 3D video test with the Bryce rendering engine. I'm much more impressed with its 3D capabilities than with 2D. Planning / execution is faster than op"
-        ],
-        [
-          "渲染与交互架构",
-          "纯代码光线追踪 / 折射反射着色器（零外部 3D 资产）；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
-        ],
-        [
-          "画面与节奏规范",
-          "原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "可迁移要点 & 避坑",
-      "sourceUrl": "https://skillry.dev/ai-videos/fable5-2/pleometric-186234",
-      "updatedAt": 1796115820154,
-      "refs": [
-        {
-          "title": "A tribute to 90s Bryce ray tracing · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261201-80-1.webp",
-          "caption": "同作品实机动态演示（原生 1920×1080 · Fable5.2-Showcase），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "A tribute to 90s Bryce ray tracing · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261201-80-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "A tribute to 90s Bryce ray tracing · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261201-80-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "A tribute to 90s Bryce ray tracing · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261201-80-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "A tribute to 90s Bryce ray tracing · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261201-80-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "A tribute to 90s Bryce ray tracing · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261201-80-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "f52:pleometric-186234",
-      "originalPrompt": "【复刻实现蓝图 · 致敬 90 年代 Bryce 光线追踪】\n请使用代码端到端复刻「A tribute to 90s Bryce ray tracing」（致敬 90 年代 Bryce 光线追踪）的核心视觉与交互体验。\n- 原作者技术说明（@pleometric）：Fable 5.2 - 3D video test with the Bryce rendering engine. I'm much more impressed with its 3D capabilities than with 2D. Planning / execution is faster than opus and it makes fewer errors. I also enjoy the aesthetic direction.\n- 实测色板规范：高饱和撞色 · 主底 #95676F / 深墨 #421F6B / 核心强调 #CC6CBC / 辅色 #EAC5C6 / 辅色 #6743A1\n- 推荐技术架构：纯代码光线追踪 / 折射反射着色器（零外部 3D 资产）；60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 构图与性能要求：原生 1920×1080（横屏影院 16:9 · 演示节奏 15s），以单视觉焦点统领镜头构图、光影景深与状态反馈\n- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
     }
   ],
   "imagesPerWork": 6
