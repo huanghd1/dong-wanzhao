@@ -131,13 +131,14 @@ GENERIC_AI_BAN_RE = re.compile(
     r"explained\s+in\s+(?:japanese|chinese|spanish|french|german|korean)|"
     r"falling\s+sand|neon\s+3d\s+chess|flappy\s+bird|tic[- ]?tac[- ]?toe|minesweeper|sudoku|wordle|"
     r"memory\s+match|focus\s+timer|habit\s+(?:companion|tracker)|pomodoro|todo\s+app|todo\s+list|"
-    r"docs\s+site|word\s+puzzle|music\s+streaming\s+app|"
+    r"docs\s+site|word\s+puzzle|music\s+streaming\s+app|kanban\s+(?:project\s+)?board|"
+    r"local\s+ai\s+app|chat\s+app|chatbot|inference\s+engine\s+for\s+agents|open[- ]?webui|\bollama\b|\bwebui\b|"
     r"calculator\s+app|weather\s+card|clicker\s+game|idle\s+game|logo\s+reveal|lip[- ]?synced|"
     r"music\s+video|software\s+engineering\s+takeover|sticker\s+sign|"
     r"dashboard\s+starter|starter\s+template|boilerplate|pitch\s+deck|business\s+deck|slide\s+deck|"
     r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
     r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
-    r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|"
+    r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|changelog\s+page|release\s+notes\s+page|status\s+page|about\s+page|contact\s+page|faq\s+page|"
     r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait)(?:\b|$)",
     re.I,
 )
@@ -416,6 +417,7 @@ def guess_ai_category(text, section_hint="", type_tags=None):
         r"telegraph|messenger|whiteboard|music\s+theory|voice\s+notes|meeting\s+summary|explainer|"
         r"visualizer|converter|banner\s+studio|thumbnail|orrery|cymatics|chladni|acoustic\s+plate|"
         r"physics\s+lab|science\s+lab|lighting\s+simulator|wallpaper\s+studio|route\s+planner|"
+        r"audio\s+eq|fft\s+spectrum|parametric\s+audio|spectrum\s+analyzer|"
         r"kubernetes|pod\s+scheduling|scheduling\s+simulator|circuit\s+simulator|network\s+simulator)\b",
         t,
     ):
@@ -562,13 +564,15 @@ def model_freshness_score(model_name, live_model_ranks=None, posted_at=""):
             else:
                 score += 14.0
 
-    # Extra frontier leap boost for newly launched generations (GPT-6.3+, Claude 5.6+, DeepSeek 1214+)
+    # Extra frontier leap boost: Claude Fable 5.2 is current #1 Claude flagship (+18), future Claude 5.6+/6+ (+24), GPT-6.3+ (+16), DeepSeek 1214+ (+16)
+    if re.search(r"claude\s*5\.[6-9]|claude\s*[6-9]|fable\s*5\.[3-9]|fable\s*[6-9]", nm):
+        score += 24.0
+    elif re.search(r"fable\s*5\.2|fable\s*5", nm):
+        score += 18.0
     if re.search(r"gpt-?6\.[3-9]|gpt-?[7-9]", nm):
-        score += 10.0
-    if re.search(r"claude\s*5\.[6-9]|claude\s*[6-9]|fable\s*5\.[3-9]", nm):
-        score += 12.0
-    if re.search(r"deepseek.*(?:1214|v4\.[2-9]|v[5-9]|r[2-9])", nm):
-        score += 14.0
+        score += 16.0
+    if re.search(r"deepseek.*(?:1214|v4\.[1-9]|v[5-9]|r[2-9])", nm):
+        score += 16.0
 
     # 2. Actual post recency (YYYY-MM-DD -> smooth recency bonus so newer showcases auto-lead)
     m_dt = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(posted_at or ""))
@@ -1044,7 +1048,7 @@ def _derive_concise_title_from_prompt(prompt_text, slug=""):
     txt = re.sub(r"\s+", " ", txt).strip().strip('"').strip("'")
     # Reject raw system-instruction prompts or first-person Twitter commentary
     if not txt or len(txt) < 16 or re.match(
-        r"^(?:ask me|you are|system|role:|instructions?:|i\s+(?:guess|have|just|was|am|'ve|'m|think|tried)|we\s+|so\s+i\s+|finally\s+|today\s+|check\s+out\s+|here'?s\s+my\s+|just\s+|ok\s+|wow\s+|this\s+is\s+crazy)",
+        r"^(?:ask me|you are|system|role:|instructions?:|i\s+(?:guess|have|just|was|am|'ve|'m|think|tried)|we\s+|so\s+i\s+|finally\s+|today\s+|check\s+out\s+|here'?s\s+my\s+|just\s+|ok\s+|wow\s+|this\s+is\s+crazy|(?:claude\s+)?(?:opus|fable|sonnet|gpt|gemini|deepseek)\s+\d)",
         txt,
         re.I,
     ):
@@ -1068,9 +1072,86 @@ def _derive_concise_title_from_prompt(prompt_text, slug=""):
     return first[0].upper() + first[1:]
 
 
-def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family):
-    """Parse BOTH *-videos-data-*.js bundle format AND SSR-embedded {slug:...} records (e.g. opus-5-5)."""
+def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family, ssr_elite_only=False):
+    """Parse modern JSON.parse(`[...]`) Skillry bundles (e.g. GPT-6.3 Astra), legacy JS object bundles, AND elite-washed SSR records."""
     recs = []
+
+    # Format A1: Modern JSON.parse(`[{"slug":"...", ...}]`) bundle (GPT-6.3 Astra & future Skillry model bundles!)
+    m_jp = re.search(r'JSON\.parse\((`)\[\{"slug":', blob_txt)
+    if m_jp:
+        try:
+            i = m_jp.start(1) + 1
+            n_len = len(blob_txt)
+            buf = []
+            while i < n_len:
+                ch = blob_txt[i]
+                if ch == "\\" and i + 1 < n_len:
+                    nxt = blob_txt[i + 1]
+                    buf.append(nxt if nxt in ("\\", "`", "$") else ("\\" + nxt))
+                    i += 2
+                    continue
+                if ch == "`":
+                    break
+                buf.append(ch)
+                i += 1
+            raw_json = "".join(buf)
+            arr = json.loads(raw_json)
+            if isinstance(arr, list):
+                for obj in arr:
+                    if not isinstance(obj, dict):
+                        continue
+                    slug = str(obj.get("slug") or "").strip()
+                    if not slug or len(slug) < 4 or "/" in slug:
+                        continue
+                    video_key = str(obj.get("videoKey") or "").strip()
+                    preview_key = str(obj.get("previewKey") or "").strip()
+                    mp4_url = (
+                        f"https://media.skillry.dev/{video_key.lstrip('/')}"
+                        if video_key
+                        else (f"https://media.skillry.dev/{preview_key.lstrip('/')}" if preview_key else str(obj.get("remakePreviewUrl") or obj.get("originalPreviewUrl") or ""))
+                    )
+                    if not mp4_url:
+                        continue
+                    pr_val = obj.get("prompt")
+                    prompt_text = (pr_val.get("text") if isinstance(pr_val, dict) else str(pr_val or "")).strip()
+                    title = str(obj.get("title") or "").strip() or _derive_concise_title_from_prompt(prompt_text, slug)
+                    if not title or len(title) < 6:
+                        continue
+                    poster_key = str(obj.get("posterKey") or "").strip()
+                    poster_url = f"https://media.skillry.dev/{poster_key.lstrip('/')}" if poster_key else str(obj.get("posterUrl") or "")
+                    tech_tags = [str(x).strip() for x in (obj.get("techTags") or []) if str(x).strip()][:6]
+                    rec = {
+                        "slug": slug,
+                        "route": route,
+                        "modelName": model_name,
+                        "modelFamily": model_family,
+                        "title": title,
+                        "titleZh": str(obj.get("titleZh") or "").strip(),
+                        "authorHandle": str(obj.get("authorHandle") or "").strip(),
+                        "postUrl": str(obj.get("postUrl") or "").strip(),
+                        "postText": str(obj.get("postText") or "").strip(),
+                        "category": str(obj.get("category") or "").strip(),
+                        "techTags": tech_tags,
+                        "videoKey": video_key,
+                        "mp4Url": mp4_url,
+                        "posterUrl": poster_url,
+                        "demoUrl": str(obj.get("demoUrl") or "").strip(),
+                        "postedAt": str(obj.get("postedAt") or obj.get("addedAt") or "").strip(),
+                        "promptText": prompt_text,
+                        "pageUrl": f"https://skillry.dev/ai-videos/{route}/{slug}",
+                    }
+                    if obj.get("width"):
+                        rec["width"] = int(obj["width"])
+                    if obj.get("height"):
+                        rec["height"] = int(obj["height"])
+                    if obj.get("durationSeconds"):
+                        rec["durationSeconds"] = float(obj["durationSeconds"])
+                    recs.append(rec)
+                if recs:
+                    return recs
+        except Exception as e:
+            print(f"    [WARN] skillry JSON.parse decode failed for {route}: {e}", file=sys.stderr, flush=True)
+
     parts = blob_txt.split('{slug:"')
     for part in parts[1:]:
         slug, _ = _read_js_string_at('"' + part, 0)
@@ -1114,10 +1195,20 @@ def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family):
         if not mp4_url:
             continue
 
-        if not title:
-            title = _derive_concise_title_from_prompt(prompt_text, slug)
-        if not title or len(title) < 6:
-            continue
+        if ssr_elite_only:
+            if len(prompt_text) < 45:
+                continue
+            if not ELITE_3D_CRAFT_RE.search(f"{title} {title_zh} {prompt_text[:280]}"):
+                continue
+            if not title:
+                title = _derive_concise_title_from_prompt(prompt_text, slug)
+            if not title or len(title) < 12 or RAW_TWEET_TITLE_RE.search(title):
+                continue
+        else:
+            if not title:
+                title = _derive_concise_title_from_prompt(prompt_text, slug)
+            if not title or len(title) < 6:
+                continue
 
         rec = {
             "slug": slug,
@@ -1166,8 +1257,8 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
         return _SKILLRY_CATALOG
 
     catalog = {}
-    routes = ["gpt-astra-6-3", "fable5-2"]
-    skip_non_model = set(SKILLRY_NON_MODEL_ROUTES) | {"ai-motion-graphics", "manus-2-launch-video", "product-launch-video", "opus-5-5", "fable-5-5"}
+    routes = ["fable5-2", "gpt-astra-6-3"]
+    skip_non_model = set(SKILLRY_NON_MODEL_ROUTES) | {"ai-motion-graphics", "manus-2-launch-video", "product-launch-video", "fable-5-5"}
     if discover_all_routes:
         hub_html = fetch_text("https://skillry.dev/ai-videos", timeout=16)
         if hub_html:
@@ -1178,8 +1269,7 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                     continue
                 if rtl not in routes:
                     routes.append(rtl)
-        # Ensure known curated editorial bundle routes exist even if hub nav changes
-        for must_rt in ("gpt-astra-6-3", "fable5-2", "gemini-4-argon", "kimi-k3-1"):
+        for must_rt in ("fable5-2", "gpt-astra-6-3", "gemini-4-argon", "kimi-k3-1", "opus-5-5"):
             if must_rt not in routes:
                 routes.append(must_rt)
 
@@ -1193,16 +1283,22 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
             model_name = _skillry_route_to_model_name(rt, page_title)
             model_family, model_name = infer_model_info(model_name, "", f"{rt} {page_title}")
 
-            # Only accept Format A: curated external *-videos-data-*.js editorial bundles
             m_js = re.search(r"/assets/[a-z0-9_-]*videos-data-[A-Za-z0-9_-]+\.js", page_html, re.I)
-            if not m_js:
+            recs = []
+            mode = "bundle"
+            if m_js:
+                js_txt = fetch_text(f"https://skillry.dev{m_js.group(0)}", timeout=22)
+                if js_txt:
+                    recs = _parse_skillry_records_from_text(js_txt, rt, model_name, model_family, ssr_elite_only=False)
+            elif '{slug:"' in page_html and model_family == "claude":
+                mode = "elite-ssr"
+                recs = _parse_skillry_records_from_text(page_html, rt, model_name, model_family, ssr_elite_only=True)
+            else:
                 print(
-                    f"    [skillry] /ai-videos/{rt:16s} -> skipped (no curated editorial bundle; raw SSR dump ignored)",
+                    f"    [skillry] /ai-videos/{rt:16s} -> skipped (no curated editorial bundle)",
                     flush=True,
                 )
                 continue
-            js_txt = fetch_text(f"https://skillry.dev{m_js.group(0)}", timeout=22)
-            recs = _parse_skillry_records_from_text(js_txt, rt, model_name, model_family) if js_txt else []
 
             if recs:
                 newest = max((r.get("postedAt") or "" for r in recs), default="")[:10]
@@ -1212,7 +1308,7 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                         catalog[k] = r
                 print(
                     f"    [skillry] /ai-videos/{rt:16s} -> {model_name:18s} ({model_family:6s}) | "
-                    f"{len(recs):3d} curated works (newest={newest or '?'})",
+                    f"{len(recs):3d} {mode} works (newest={newest or '?'})",
                     flush=True,
                 )
         except Exception as e:
@@ -1490,25 +1586,43 @@ def save_ai_6_refs(prefix, cand, max_webp_kb=240):
     if mp4_url and get_ffmpeg_bin():
         try:
             mp4_bytes = fetch_bytes(mp4_url, timeout=36, retries=1, max_bytes=42 * 1024 * 1024)
-            frames, durations, nat_size = decode_mp4_frames(mp4_bytes, num_frames=22, max_w=1200)
+            # Auto-detect animated GIF/WebP served from extensionless URLs (e.g. GitHub user-attachments)
+            if mp4_bytes[:6] in (b"GIF87a", b"GIF89a") or (mp4_bytes[:4] == b"RIFF" and mp4_bytes[8:12] == b"WEBP"):
+                with Image.open(io.BytesIO(mp4_bytes)) as im:
+                    n_fr = getattr(im, "n_frames", 1)
+                    if n_fr >= 5:
+                        frames, durations = [], []
+                        for fi in range(n_fr):
+                            im.seek(fi)
+                            frames.append(im.convert("RGB").copy())
+                            durations.append(int(im.info.get("duration", 95) or 95))
+                        nat_size = frames[0].size
+            else:
+                frames, durations, nat_size = decode_mp4_frames(mp4_bytes, num_frames=22, max_w=1200)
         except Exception as e:
             print(f"    [INFO] MP4 upgrade fallback for {title[:32]}: {e}", file=sys.stderr, flush=True)
 
     if frames is None and webp_url:
-        raw_webp = fetch_bytes(webp_url, timeout=22, retries=1)
-        with Image.open(io.BytesIO(raw_webp)) as im:
-            n_fr = getattr(im, "n_frames", 1)
-            if n_fr < 5:
-                raise ValueError(f"Animated WebP has too few frames ({n_fr})")
-            frames, durations = [], []
-            for fi in range(n_fr):
-                im.seek(fi)
-                frames.append(im.convert("RGB").copy())
-                durations.append(int(im.info.get("duration", 95) or 95))
-            nat_size = frames[0].size
+        try:
+            raw_webp = fetch_bytes(webp_url, timeout=22, retries=1)
+            with Image.open(io.BytesIO(raw_webp)) as im:
+                n_fr = getattr(im, "n_frames", 1)
+                if n_fr >= 5:
+                    frames, durations = [], []
+                    for fi in range(n_fr):
+                        im.seek(fi)
+                        frames.append(im.convert("RGB").copy())
+                        durations.append(int(im.info.get("duration", 95) or 95))
+                    nat_size = frames[0].size
+        except Exception as e:
+            print(f"    [INFO] Animated WebP fallback failed for {title[:32]}: {e}", file=sys.stderr, flush=True)
+
+    if frames is None and len(cand.get("galleryImgs") or []) >= 5:
+        built = save_design_6_refs(prefix, cand, max_webp_kb=max_webp_kb)
+        return built, (1200, 750), 65.0
 
     if frames is None:
-        raise ValueError("No valid HD MP4 or animated WebP available")
+        raise ValueError("No valid HD MP4, animated WebP, or >=5 gallery images available")
 
     ref_frames, richness = pick_5_best_diverse_frames(frames)
 
@@ -1825,7 +1939,7 @@ RAW_TWEET_TITLE_RE = re.compile(
     r"^(?:i'?m\b|i\s+(?:just|made|built|asked|tried|love|hate|can'?t|had)\b|we\s+(?:just|made|built)\b|"
     r"tried\s+|always\s+|this\s+is\s+|what\s+if\s+|vibe\s+coding\b|just\s+(?:built|made|asked|tried)\b|"
     r"my\s+first\b|look\s+at\b|check\s+out\b|here'?s\s+(?:my|a)\b|so\s+much\s+fun\b|holy\s+shit\b|"
-    r"(?:opus|fable|sonnet|claude|gemini|gpt|kimi)\s+\d[\d.]*\s+is\s+)",
+    r"(?:(?:claude\s+)?(?:opus|fable|sonnet|claude|gemini|gpt|kimi|deepseek)\s+\d[\d.]*\s+(?:is|just|built|made|created)\b))",
     re.I,
 )
 
@@ -1866,11 +1980,21 @@ def parse_vibefather_live_pages(max_pages=8):
     ][:6]
 
     for sl, nm in claude_models:
-        raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
-        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude"))
+        for pno in (1, 2):
+            u = f"https://vibefather.ai/models/{sl}" if pno == 1 else f"https://vibefather.ai/models/{sl}?page={pno}"
+            raw = fetch_text(u, timeout=16)
+            got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude")
+            results.extend(got)
+            if len(got) < 12:
+                break
     for sl, nm in deepseek_models:
-        raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
-        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
+        for pno in (1, 2):
+            u = f"https://vibefather.ai/models/{sl}" if pno == 1 else f"https://vibefather.ai/models/{sl}?page={pno}"
+            raw = fetch_text(u, timeout=16)
+            got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other")
+            results.extend(got)
+            if len(got) < 12:
+                break
     for sl, nm in other_newest:
         raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
         results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
@@ -1908,7 +2032,7 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             ukeys.append(c["canonicalId"].lower())
         raw_title = (c.get("title") or "").strip()
         t = raw_title.lower()
-        if not ukeys or not raw_title or not (c.get("mp4Url") or c.get("animatedWebp")):
+        if not ukeys or not raw_title or not (c.get("mp4Url") or c.get("animatedWebp") or len(c.get("galleryImgs") or []) >= 5):
             return
         if len(raw_title) > 84 or RAW_TWEET_TITLE_RE.search(raw_title):
             return
@@ -1940,10 +2064,12 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         c["has3dCraft"] = has_3d_craft
 
         fresh = model_freshness_score(c.get("modelName", ""), live_model_ranks, c.get("postedAt", ""))
+        src_name = str(c.get("source") or "")
         quality_bonus = (
             (18.0 if has_3d_craft else -6.0)
             + (14.0 if c.get("category") == "game" else 0.0)
             + (10.0 if has_workflow_tools else 0.0)
+            + (14.0 if src_name in ("Three.js Showcase", "Codrops 3D") else 0.0)
             + (8.0 if c.get("popular") else 0.0)
             + (6.0 if c.get("hasVerbatimPrompt") else 0.0)
             + (4.0 if c.get("mp4Url") else 0.0)
@@ -2010,7 +2136,369 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             vf_pushed += 1
     print(f"    [scan] vibefather.ai multi-model live catalog -> {vf_pushed} unseen elite candidates (raw={len(vf_live)})", flush=True)
 
+    # 3. GitHub Global Real-Time High-Star AI 3D / Game / MCP Workflow Showcase (Claude Fable 5.2+ / DeepSeek 1214+ / GPT-6.3 & WebGPU)
+    gh_cands = discover_github_ai_3d_candidates(seen_urls, seen_titles)
+    gh_pushed = 0
+    for c in gh_cands:
+        before = len(candidates)
+        push(c)
+        if len(candidates) > before:
+            gh_pushed += 1
+    print(f"    [scan] github.com global AI 3D/game live radar -> {gh_pushed} unseen elite candidates (raw={len(gh_cands)})", flush=True)
+
+    # 4. Three.js Discourse Showcase (Global top WebGPU / Three.js 3D front-end & 3D games — continuous daily stream!)
+    tjs_cands = discover_threejs_showcase_candidates(seen_urls, seen_titles)
+    tjs_pushed = 0
+    for c in tjs_cands:
+        before = len(candidates)
+        push(c)
+        if len(candidates) > before:
+            tjs_pushed += 1
+    print(f"    [scan] discourse.threejs.org 3D showcase -> {tjs_pushed} unseen elite candidates (raw={len(tjs_cands)})", flush=True)
+
+    # 5. Codrops 3D / WebGL / Shader Daily Feed (Global 3D front-end aesthetic ceiling)
+    cd_cands = discover_codrops_3d_candidates(seen_urls, seen_titles)
+    cd_pushed = 0
+    for c in cd_cands:
+        before = len(candidates)
+        push(c)
+        if len(candidates) > before:
+            cd_pushed += 1
+    print(f"    [scan] tympanus.net/codrops 3D daily feed -> {cd_pushed} unseen elite candidates (raw={len(cd_cands)})", flush=True)
+
     return candidates
+
+
+GH_NON_VISUAL_REPO_RE = re.compile(
+    r"(?:awesome[- ]|curated\s+list|plugin\s+market|harness|benchmark|cookbook|interview|"
+    r"cheatsheet|roadmap|free[- ]?api|proxy|wrapper|sdk[- ]only|cli[- ]only|mirror|dataset|papers|"
+    r"chat[- ]?(?:app|client|bot|ui)|ollama|open[- ]?webui|webui|rag[- ]?(?:kit|app|server|pipeline)|"
+    r"agentic\s+workflow|llmops|ai\s+agent\s+(?:framework|think)|inference\s+engine|llm\s+client)",
+    re.I,
+)
+
+
+def fetch_github_api_json(url, timeout=14):
+    hdrs = {
+        "User-Agent": UA_BOT,
+        "Accept": "application/vnd.github+json",
+        "Accept-Encoding": "gzip",
+    }
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if tok:
+        hdrs["Authorization"] = f"Bearer {tok}"
+    req = urllib.request.Request(url, headers=hdrs)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+            raw = r.read()
+            if r.headers.get("Content-Encoding", "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                raw = gzip.decompress(raw)
+            return json.loads(raw.decode("utf-8", errors="replace"))
+    except Exception as e:
+        print(f"    [WARN] GitHub API failed: {url[:80]} -> {e}", file=sys.stderr, flush=True)
+        return {}
+
+
+def _extract_github_readme_media(readme_txt, full_name, branch):
+    """Extract real demo MP4/GIF/user-attachment video OR >=5 HD project screenshots from a GitHub README."""
+    if not readme_txt:
+        return "", "", []
+    raw_base = f"https://raw.githubusercontent.com/{full_name}/{branch}/"
+
+    def resolve_url(u):
+        u = (u or "").strip().strip("<>\"'()")
+        if not u or u.startswith("#") or u.startswith("mailto:") or u.startswith("data:"):
+            return ""
+        if u.startswith("//"):
+            return "https:" + u
+        if u.startswith("http://") or u.startswith("https://"):
+            if "github.com/" in u and "/blob/" in u:
+                u = u.replace("https://github.com/", "https://raw.githubusercontent.com/").replace("/blob/", "/")
+            return u
+        return raw_base + u.lstrip("./")
+
+    # 1. Explicit videos / GitHub user-attachments / animated GIFs
+    mp4_url = ""
+    gif_url = ""
+    vid_matches = re.findall(r'https://github\.com/user-attachments/assets/[0-9a-f-]{24,42}', readme_txt, re.I)
+    vid_matches += re.findall(r'(?:src|href)=["\']([^"\']+\.(?:mp4|webm|mov|gif)(?:\?[^"\']*)?)["\']', readme_txt, re.I)
+    vid_matches += re.findall(r'!\[[^\]]*\]\(([^)]+\.(?:gif|webp)(?:\?[^)]*)?)\)', readme_txt, re.I)
+    for vu in vid_matches:
+        ru = resolve_url(vu)
+        if not ru or BAD_IMG_RE.search(ru) or re.search(r"shields\.io|badge|star-history|contrib\.rocks|buymeacoffee|sponsor", ru, re.I):
+            continue
+        low = ru.split("?")[0].lower()
+        if low.endswith((".mp4", ".webm", ".mov")) or "user-attachments/assets/" in low:
+            if not mp4_url:
+                mp4_url = ru
+        elif low.endswith((".gif", ".webp")):
+            if not gif_url:
+                gif_url = ru
+
+    # 2. High-res screenshots embedded in README
+    img_matches = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', readme_txt)
+    img_matches += re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', readme_txt, re.I)
+    gallery = []
+    seen_img = set()
+    for iu in img_matches:
+        ru = resolve_url(iu)
+        if not ru or ru in seen_img:
+            continue
+        if BAD_IMG_RE.search(ru) or re.search(r"shields\.io|img\.shields|badge|star-history|contrib\.rocks|opencollective|patreon|ko-fi|buymeacoffee|github-readme-stats|api\.star-history|\.svg(?:$|\?)", ru, re.I):
+            continue
+        low = ru.split("?")[0].lower()
+        if low.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif")) or "user-attachments/assets/" in low:
+            seen_img.add(ru)
+            gallery.append(ru)
+    return mp4_url, gif_url, gallery[:14]
+
+
+def discover_github_ai_3d_candidates(seen_urls, seen_titles):
+    """Real-time global GitHub Search for high-star Claude Fable 5.2+/MCP, DeepSeek 1214+, and WebGPU/Three.js 3D & game projects with real demo media."""
+    out = []
+    seen_repos = set()
+    queries = [
+        # 1. Latest Claude Fable 5.2 / Claude Code / Blender & Godot MCP 3D & Game showcases
+        ("claude", "Claude Fable 5.2", "stars", 'claude (threejs OR webgl OR "blender mcp" OR "godot mcp" OR shader OR "3d game") stars:>25'),
+        ("claude", "Claude Fable 5.2", "updated", '"claude" (threejs OR webgl OR "3d game" OR blender OR shader) stars:>15'),
+        # 2. Latest DeepSeek (1214 / V4 / R1) 3D, Game, Shader & Interactive visual showcases
+        ("deepseek", "DeepSeek V4.1 Flash (1214)", "updated", 'deepseek (threejs OR webgl OR 3d OR game OR shader OR physics) stars:>12'),
+        ("deepseek", "DeepSeek V4.1 Flash (1214)", "stars", 'deepseek (game OR 3d OR threejs OR webgl OR canvas OR simulator) stars:>20'),
+        # 3. Global frontier WebGPU / Three.js / GPT-6.3 3D games & engines
+        ("other", "WebGPU / Three.js 3D", "updated", '(threejs OR webgpu) (game OR shader OR raytracing OR physics) stars:>80 pushed:>2026-06-01'),
+    ]
+
+    for grp, default_model, sort_mode, q in queries:
+        api_url = f"https://api.github.com/search/repositories?sort={sort_mode}&per_page=10&q={urllib.parse.quote(q)}"
+        data = fetch_github_api_json(api_url, timeout=14)
+        repos = data.get("items") or []
+        checked = 0
+        for repo in repos:
+            if checked >= 7:
+                break
+            fn = repo.get("full_name") or ""
+            html_url = repo.get("html_url") or ""
+            desc = (repo.get("description") or "").strip()
+            topics = repo.get("topics") or []
+            stars = int(repo.get("stargazers_count") or 0)
+            if not fn or fn in seen_repos:
+                continue
+            if any(k in seen_urls for k in canonical_url_keys(html_url)):
+                continue
+            blob = f"{fn} {desc} {' '.join(topics)}"
+            if GH_NON_VISUAL_REPO_RE.search(blob) or GENERIC_AI_BAN_RE.search(blob):
+                continue
+            # Require genuine 3D / WebGL / Shader / Blender / Game craft signal (block generic SaaS/RAG repos)
+            if not ELITE_3D_CRAFT_RE.search(blob):
+                continue
+            seen_repos.add(fn)
+            checked += 1
+            branch = repo.get("default_branch") or "main"
+            readme = fetch_text(f"https://raw.githubusercontent.com/{fn}/{branch}/README.md", timeout=10)
+            if not readme:
+                readme = fetch_text(f"https://raw.githubusercontent.com/{fn}/{branch}/readme.md", timeout=8)
+            if not readme:
+                continue
+            mp4_u, gif_u, gal = _extract_github_readme_media(readme, fn, branch)
+            if not (mp4_u or gif_u or len(gal) >= 5):
+                continue
+
+            repo_name = (repo.get("name") or fn.split("/")[-1]).replace("-", " ").replace("_", " ").strip()
+            pretty_title = f"{repo_name}: {desc[:48]}" if desc and len(repo_name) < 22 else (desc[:72] if len(desc) >= 16 else repo_name)
+            pretty_title = re.sub(r"\s+", " ", pretty_title).strip(" -:|,")
+            if len(pretty_title) > 78:
+                pretty_title = pretty_title[:78].rsplit(" ", 1)[0].strip(" -:|,")
+
+            # Infer real model name if README/desc explicitly names a newer Claude 5.6 / GPT-6.3 / DeepSeek V4.2
+            fam, mname = infer_model_info("", "claude" if grp == "claude" else "other", f"{desc} {readme[:600]}")
+            if grp == "claude":
+                fam = "claude"
+                if mname in ("Claude Series", "Multi-Model AI") or ("claude" not in mname.lower() and "fable" not in mname.lower()):
+                    mname = default_model
+            elif grp == "deepseek":
+                fam = "other"
+                if "deepseek" not in mname.lower():
+                    mname = default_model
+            else:
+                if mname in ("Multi-Model AI", "Claude Series"):
+                    mname = default_model
+
+            cat = guess_ai_category(f"{pretty_title} {desc} {' '.join(topics)}", type_tags=topics)
+            if cat == "web" and not ELITE_3D_CRAFT_RE.search(f"{pretty_title} {desc}"):
+                cat = "design"
+            pushed_at = (repo.get("pushed_at") or today_dash())[:10]
+            demo_url = (repo.get("homepage") or "").strip()
+            out.append({
+                "track": "ai",
+                "source": f"GitHub ★{stars}",
+                "canonicalId": f"gh:{fn.lower()}",
+                "title": pretty_title,
+                "url": html_url,
+                "mp4Url": mp4_u,
+                "animatedWebp": gif_u,
+                "galleryImgs": gal,
+                "preferNativeAnim": True,
+                "modelFamily": fam,
+                "modelName": mname,
+                "category": cat if cat in AI_CATEGORIES else "design",
+                "popular": stars >= 100,
+                "postedAt": pushed_at,
+                "hasVerbatimPrompt": True,
+                "demoUrl": demo_url if demo_url.startswith("http") else "",
+                "typeTags": topics[:6],
+                "description": f"GitHub 高星开源实机项目（★{stars} · {fn}）：{desc[:150]}",
+            })
+        time.sleep(0.25)
+    return out
+
+
+def discover_threejs_showcase_candidates(seen_urls, seen_titles):
+    """Continuous global stream of elite WebGPU / Three.js 3D front-end & 3D game showcases from discourse.threejs.org."""
+    out = []
+    topics_all = {}
+    for ep in (
+        "https://discourse.threejs.org/c/showcase/7.json?order=likes&period=monthly",
+        "https://discourse.threejs.org/c/showcase/7.json?order=likes&period=quarterly",
+        "https://discourse.threejs.org/c/showcase/7.json?order=likes&period=yearly",
+        "https://discourse.threejs.org/c/showcase/7.json",
+    ):
+        d = fetch_json(ep, timeout=14)
+        for t in d.get("topic_list", {}).get("topics", []):
+            tid = t.get("id")
+            if tid and (t.get("like_count") or 0) >= 15 and tid not in topics_all:
+                topics_all[tid] = t
+
+    sorted_topics = sorted(topics_all.values(), key=lambda x: -(x.get("like_count") or 0))
+    checked = 0
+    for t in sorted_topics:
+        if checked >= 10:
+            break
+        tid = t.get("id")
+        raw_title = re.sub(r":[a-z0-9_+-]+:", "", (t.get("title") or "")).strip()
+        if not raw_title or len(raw_title) < 6 or not is_single_work_title(raw_title):
+            continue
+        url = f"https://discourse.threejs.org/t/{t.get('slug', 'showcase')}/{tid}"
+        if any(k in seen_urls for k in canonical_url_keys(url)) or raw_title.lower() in seen_titles:
+            continue
+        if GENERIC_AI_BAN_RE.search(raw_title):
+            continue
+        checked += 1
+        td = fetch_json(f"https://discourse.threejs.org/t/{tid}.json", timeout=14)
+        posts = (td.get("post_stream") or {}).get("posts") or []
+        if not posts:
+            continue
+        cooked = posts[0].get("cooked") or ""
+        mp4s = re.findall(r'https?://[^"\'\s<>]+?\.mp4', cooked, re.I)
+        raw_imgs = re.findall(
+            r'https://canada1\.discourse-cdn\.com/[^"\'\s<>]+?\.(?:jpg|jpeg|png|webp|gif)',
+            cooked,
+            re.I,
+        )
+        # Deduplicate optimized vs original by hash stem
+        by_hash = {}
+        ordered_h = []
+        for iu in raw_imgs:
+            if BAD_IMG_RE.search(iu) or "/user_avatar/" in iu or "/emoji/" in iu:
+                continue
+            m_h = re.search(r"/([0-9a-f]{20,40})", iu, re.I)
+            hk = m_h.group(1).lower() if m_h else iu.rsplit("/", 1)[-1].lower()
+            is_orig = "/original/" in iu
+            if hk not in by_hash or (is_orig and "/original/" not in by_hash[hk]):
+                if hk not in by_hash:
+                    ordered_h.append(hk)
+                by_hash[hk] = iu
+        gallery = [by_hash[h] for h in ordered_h]
+        if not mp4s and len(gallery) < 5:
+            continue
+
+        likes = int(t.get("like_count") or 0)
+        views = int(t.get("views") or 0)
+        desc = clean_plain_text(cooked, 175)
+        cat = guess_ai_category(f"{raw_title} {desc}")
+        if cat == "web" and not ELITE_3D_CRAFT_RE.search(f"{raw_title} {desc}"):
+            cat = "design"
+        created = (t.get("created_at") or today_dash())[:10]
+        m_demo = re.search(r'href="(https?://(?!(?:discourse\.threejs|canada1\.discourse-cdn|twitter|x\.com))[^"]+)"', cooked, re.I)
+        out.append({
+            "track": "ai",
+            "source": "Three.js Showcase",
+            "canonicalId": f"threejs:{tid}",
+            "title": raw_title[:78],
+            "url": url,
+            "mp4Url": mp4s[0] if mp4s else "",
+            "animatedWebp": "",
+            "galleryImgs": gallery[:14],
+            "preferNativeAnim": True,
+            "modelFamily": "other",
+            "modelName": "WebGPU / Three.js 3D",
+            "category": cat if cat in AI_CATEGORIES else "design",
+            "popular": likes >= 40,
+            "postedAt": created,
+            "hasVerbatimPrompt": True,
+            "demoUrl": m_demo.group(1) if m_demo else "",
+            "typeTags": ["Three.js", "WebGL", "3D", f"{likes} Likes"],
+            "description": desc or f"Three.js 全球社区高赞 3D 实机作品（{likes} 赞 · {views} 浏览）。",
+        })
+        time.sleep(0.15)
+    return out
+
+
+def discover_codrops_3d_candidates(seen_urls, seen_titles):
+    """Global 3D front-end aesthetic ceiling from tympanus.net/codrops/feed/ (strictly 3D/WebGL/Shader tutorials & demos)."""
+    out = []
+    raw_xml = fetch_text("https://tympanus.net/codrops/feed/", timeout=14)
+    if not raw_xml:
+        return out
+    try:
+        root = ET.fromstring(raw_xml)
+    except Exception:
+        return out
+    checked = 0
+    for item in root.findall(".//item")[:10]:
+        if checked >= 4:
+            break
+        title = clean_plain_text(item.findtext("title"), 82)
+        link = (item.findtext("link") or "").strip()
+        desc = clean_plain_text(item.findtext("description") or "", 180)
+        if not link or not title or not is_single_work_title(title):
+            continue
+        if any(k in seen_urls for k in canonical_url_keys(link)) or title.lower() in seen_titles:
+            continue
+        if not ELITE_3D_CRAFT_RE.search(f"{title} {desc}"):
+            continue
+        checked += 1
+        page = fetch_text(link, timeout=14)
+        if not page:
+            continue
+        mp4s = [u for u in sorted(set(re.findall(r'https://[^"\'\s<>]+?\.mp4', page, re.I))) if "ad" not in u.lower()]
+        imgs = [
+            u for u in list(dict.fromkeys(re.findall(r'https://[^"\'\s<>]+?/wp-content/uploads/[^"\'\s<>]+?\.(?:jpg|jpeg|png|webp)', page, re.I)))
+            if not BAD_IMG_RE.search(u) and not re.search(r"-\d{2,3}x\d{2,3}\.", u)
+        ]
+        if not mp4s and len(imgs) < 5:
+            continue
+        cat = "design" if not re.search(r"\b(?:game|playable)\b", f"{title} {desc}", re.I) else "game"
+        out.append({
+            "track": "ai",
+            "source": "Codrops 3D",
+            "canonicalId": f"codrops:{link.rstrip('/').rsplit('/', 1)[-1].lower()}",
+            "title": title,
+            "url": link,
+            "mp4Url": mp4s[0] if mp4s else "",
+            "animatedWebp": "",
+            "galleryImgs": imgs[:14],
+            "preferNativeAnim": True,
+            "modelFamily": "other",
+            "modelName": "WebGL / Three.js 3D",
+            "category": cat,
+            "popular": True,
+            "postedAt": today_dash(),
+            "hasVerbatimPrompt": True,
+            "demoUrl": "",
+            "typeTags": ["Codrops", "WebGL", "3D", "Shader"],
+            "description": desc or f"Codrops 全球顶级 3D 前端实战作品与源码拆解：{title}。",
+        })
+    return out
 
 
 def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens=None):
@@ -2043,8 +2531,17 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
     other_model_counts = {}
     web_picked = [0]
 
-    def pop_diverse(pool, grp, strict=True, allow_web=False):
+    def is_flagship_claude(c):
+        return bool(re.search(
+            r"fable\s*5\.[2-9]|fable\s*[6-9]|claude\s*5\.[6-9]|claude\s*[6-9]|opus\s*5\.[6-9]|opus\s*[6-9]|sonnet\s*5\.[6-9]|sonnet\s*[6-9]",
+            str(c.get("modelName") or ""),
+            re.I,
+        ))
+
+    def pop_diverse(pool, grp, strict=True, allow_web=False, flagship_only=False):
         for idx, c in enumerate(pool):
+            if flagship_only and grp == "claude" and not is_flagship_claude(c):
+                continue
             if c.get("category") == "web":
                 if not allow_web or web_picked[0] >= 1 or not is_elite_web_candidate(c):
                     continue
@@ -2094,54 +2591,66 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
         if want_cat == "web":
             # Only pick an ELITE 3D web if one exists & web_picked < 1; otherwise immediately promote to 3D design/game/app!
             phases = [
-                ([("web", want_grp), ("web", "other"), ("web", "claude")], True, True),
-                ([(fc, want_grp) for fc in ("design", "game", "product", "app")], True, False),
-                ([(fc, want_grp) for fc in ("design", "game", "product", "app")], False, False),
-                ([(fc, g) for g in alt_grps for fc in ("design", "game", "product", "app")], True, False),
-                ([(fc, g) for g in alt_grps for fc in ("design", "game", "product", "app")], False, False),
+                ([("web", want_grp), ("web", "other"), ("web", "claude")], True, True, False),
+                ([(fc, want_grp) for fc in ("design", "game", "product", "app")], True, False, False),
+                ([(fc, want_grp) for fc in ("design", "game", "product", "app")], False, False, False),
+                ([(fc, g) for g in alt_grps for fc in ("design", "game", "product", "app")], True, False, False),
+                ([(fc, g) for g in alt_grps for fc in ("design", "game", "product", "app")], False, False, False),
+            ]
+        elif want_grp == "claude":
+            # Claude slots ALWAYS exhaust flagship Claude Fable 5.2 / future Claude 5.6+ across all non-web categories FIRST,
+            # before gracefully falling back to Claude Opus 5.5 / Sonnet 5.5 so Fable 5.2+ dominates the >=6 Claude quota!
+            other_non_web = [fc for fc in non_web_cats if fc != want_cat]
+            phases = [
+                ([(want_cat, "claude")], True, False, True),
+                ([(fc, "claude") for fc in other_non_web], True, False, True),
+                ([(want_cat, "claude"), *[(fc, "claude") for fc in other_non_web]], False, False, True),
+                ([(want_cat, "claude")], True, False, False),
+                ([(fc, "claude") for fc in other_non_web], True, False, False),
+                ([(want_cat, "claude"), *[(fc, "claude") for fc in other_non_web]], False, False, False),
+                ([("game", "other"), ("design", "other"), ("game", "deepseek")], True, False, False),
+                ([(fc, g) for g in alt_grps for fc in non_web_cats], False, False, False),
+            ]
+        elif want_grp == "deepseek":
+            # DeepSeek 2 slots: strictly visual 3D/game works first across all non-web categories, zero plastic filler!
+            other_non_web = [fc for fc in non_web_cats if fc != want_cat]
+            phases = [
+                ([(want_cat, "deepseek")], True, False, False),
+                ([(fc, "deepseek") for fc in other_non_web], True, False, False),
+                ([(want_cat, "deepseek"), *[(fc, "deepseek") for fc in other_non_web]], False, False, False),
+                ([("game", "other"), ("design", "other"), ("game", "claude"), ("design", "claude")], True, False, False),
+                ([(fc, g) for g in alt_grps for fc in non_web_cats], False, False, False),
             ]
         elif want_cat == "game":
-            # For Claude/DeepSeek game slots, try their own game first, then their 3D craft if Claude/DeepSeek quota needs guarding, or other games!
-            if want_grp == "claude":
-                phases = [
-                    ([("game", "claude")], True, False),
-                    ([("game", "claude")], False, False),
-                    ([(fc, "claude") for fc in ("design", "product", "app")], True, False),
-                    ([(fc, "claude") for fc in ("design", "product", "app")], False, False),
-                    ([("game", "other"), ("game", "deepseek")], True, False),
-                    ([("game", "other"), ("game", "deepseek")], False, False),
-                ]
-            elif want_grp == "deepseek":
-                phases = [
-                    ([("game", "deepseek")], True, False),
-                    ([(fc, "deepseek") for fc in ("design", "app", "product")], True, False),
-                    ([("game", "deepseek"), *[(fc, "deepseek") for fc in ("design", "app", "product")]], False, False),
-                    ([("game", "other"), ("game", "claude")], True, False),
-                    ([(fc, "other") for fc in ("design", "product", "app")], True, False),
-                ]
-            else:
-                phases = [
-                    ([("game", "other")], True, False),
-                    ([("game", "other")], False, False),
-                    ([("game", "claude"), ("game", "deepseek")], True, False),
-                    ([(fc, "other") for fc in ("design", "app", "product")], True, False),
-                    ([(fc, "other") for fc in ("design", "app", "product")], False, False),
-                    ([(fc, g) for g in ("claude", "deepseek") for fc in non_web_cats], False, False),
-                ]
+            phases = [
+                ([("game", "other")], True, False, False),
+                ([("game", "other")], False, False, False),
+                ([("game", "claude")], True, False, True),
+                ([("game", "claude"), ("game", "deepseek")], True, False, False),
+                ([(fc, "other") for fc in ("design", "app", "product")], True, False, False),
+                ([(fc, "other") for fc in ("design", "app", "product")], False, False, False),
+                ([(fc, g) for g in ("claude", "deepseek") for fc in non_web_cats], False, False, False),
+            ]
         else:
             other_non_web = [fc for fc in non_web_cats if fc != want_cat]
             phases = [
-                ([(want_cat, want_grp)], True, False),
-                ([(want_cat, want_grp)], False, False),
-                ([(fc, want_grp) for fc in other_non_web], True, False),
-                ([(fc, want_grp) for fc in other_non_web], False, False),
-                ([(want_cat, g) for g in alt_grps], True, False),
-                ([(fc, g) for g in alt_grps for fc in other_non_web], True, False),
-                ([(fc, g) for g in alt_grps for fc in non_web_cats], False, False),
+                ([(want_cat, want_grp)], True, False, False),
+                ([(want_cat, want_grp)], False, False, False),
+                ([(fc, want_grp) for fc in other_non_web], True, False, False),
+                ([(fc, want_grp) for fc in other_non_web], False, False, False),
+                ([(want_cat, g) for g in alt_grps], True, False, False),
+                ([(fc, g) for g in alt_grps for fc in other_non_web], True, False, False),
+                ([(fc, g) for g in alt_grps for fc in non_web_cats], False, False, False),
             ]
-        for pairs, strict, allow_web in phases:
+        for pairs, strict, allow_web, flagship_only in phases:
             for c_cat, c_grp in pairs:
-                hit = pop_diverse(buckets[(c_cat, c_grp)], c_grp, strict=strict, allow_web=allow_web)
+                hit = pop_diverse(
+                    buckets[(c_cat, c_grp)],
+                    c_grp,
+                    strict=strict,
+                    allow_web=allow_web,
+                    flagship_only=flagship_only,
+                )
                 if hit is not None:
                     return hit
         return None
