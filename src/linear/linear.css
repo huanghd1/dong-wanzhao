@@ -222,6 +222,16 @@
 
   .nav-list { display: grid; gap: 1px; }
 
+  .nav-section-label {
+    padding: 8px var(--space-2) 3px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    opacity: 0.85;
+  }
+  .nav-section-label:first-child { padding-top: 2px; }
+
   .nav-item {
     display: flex;
     align-items: center;

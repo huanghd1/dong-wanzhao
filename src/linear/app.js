@@ -219,6 +219,16 @@ function buildDynamicModelChoices(viewPool, viewId) {
   ];
 }
 
+function isNonAiTrack(it) {
+  return (
+    it.type === "benchmark" ||
+    it.type === "theory" ||
+    it.type === "award" ||
+    it.type === "product3d" ||
+    (it.type === "daily" && (AWARD_CAT_SET.has(it.category) || it.category === "product3d"))
+  );
+}
+
 function matchesView(it, viewId) {
   switch (viewId) {
     case "all":
@@ -233,14 +243,14 @@ function matchesView(it, viewId) {
       return it.type === "benchmark";
     case "theory":
       return it.type === "theory";
-    case "aiweb":
-      return it.type === "aiweb" || (it.type === "daily" && (it.category === "web" || it.category === "design"));
     case "games":
-      return it.category === "game";
+      return !isNonAiTrack(it) && it.category === "game";
     case "products":
-      return it.category === "product" || it.category === "app";
+      return !isNonAiTrack(it) && (it.category === "product" || it.category === "app");
+    case "aiweb":
+      return !isNonAiTrack(it) && it.category !== "game" && it.category !== "product" && it.category !== "app";
     case "fable":
-      return it.type === "fable" || (it.type === "daily" && inferModelFamily(it) === "claude");
+      return it.type === "fable" || (it.type === "daily" && !AWARD_CAT_SET.has(it.category) && it.category !== "product3d" && inferModelFamily(it) === "claude");
     case "othermodel":
       return it.type === "othermodel" || (it.type === "daily" && !AWARD_CAT_SET.has(it.category) && it.category !== "product3d" && inferModelFamily(it) === "other");
     case "starred":
@@ -341,7 +351,7 @@ async function syncDailyFeed(manual = false) {
     if (incomingIds.size > 0) {
       const beforeLen = state.items.length;
       state.items = state.items.filter(
-        (it) => !(it.type === "daily" && /^dy-20\d{6}-/.test(it.id) && !incomingIds.has(it.id))
+        (it) => !(it.type === "daily" && !incomingIds.has(it.id))
       );
       removedStale = beforeLen - state.items.length;
     }
@@ -493,8 +503,13 @@ function renderNav() {
   const counts = Object.fromEntries(
     VIEWS.map((v) => [v.id, state.items.filter((it) => matchesView(it, v.id)).length])
   );
-  $("view-nav").innerHTML = VIEWS.map(
-    (v) => `
+  const byId = Object.fromEntries(VIEWS.map((v) => [v.id, v]));
+  const navSections = [
+    { title: "总览", ids: ["all", "daily", "starred"] },
+    { title: `按品类（合计 ${counts.all}）`, ids: ["games", "aiweb", "products", "awards", "product3d", "benchmark", "theory"] },
+    { title: "按模型视角", ids: ["fable", "othermodel"] },
+  ];
+  const renderItem = (v) => `
     <li>
       <button type="button" class="nav-item" data-view="${v.id}" ${state.view === v.id ? 'aria-current="page"' : ""}>
         <span class="nav-icon" aria-hidden="true">${v.icon}</span>
@@ -502,8 +517,14 @@ function renderNav() {
         <span class="nav-count">${counts[v.id]}</span>
         <span class="nav-go" aria-hidden="true"><kbd class="kbd">G</kbd><kbd class="kbd">${v.go}</kbd></span>
       </button>
-    </li>`
-  ).join("");
+    </li>`;
+  $("view-nav").innerHTML = navSections
+    .map(
+      (sec) => `
+    <li class="nav-section-label" role="presentation">${esc(sec.title)}</li>
+    ${sec.ids.map((id) => (byId[id] ? renderItem(byId[id]) : "")).join("")}`
+    )
+    .join("");
 
   const view = VIEWS.find((v) => v.id === state.view);
   $("view-title").textContent = view.label;

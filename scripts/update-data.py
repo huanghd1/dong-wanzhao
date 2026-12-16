@@ -70,21 +70,23 @@ UA_BOT = "DongDongDesignVault/2.0 (https://github.com/huanghd1/dong-wanzhao)"
 CTX = ssl._create_unverified_context()
 TZ_CN = datetime.timezone(datetime.timedelta(hours=8))
 
-# Game-heavy 13-slot daily plan: 6 games + 3 web + 2 app + 1 design + 1 product = 13
-AI_CATEGORIES = ("game", "web", "app", "design", "product")
+# 3D-Front-End & High-Craft Game 13-slot daily plan:
+# 5 genuine high-craft games + 3 elite 3D/spatial design + 2 pro 3D/interactive apps + 2 3D products + AT MOST 1 elite 3D web (0 if none meets elite bar!)
+AI_CATEGORIES = ("game", "design", "app", "product", "web")
 AI_SLOT_CATEGORY_PLAN = (
-    "game", "web", "game", "app", "game", "product", "game",
-    "web", "game", "app", "design", "web", "game",
+    "game", "design", "game", "app", "game", "product", "design",
+    "game", "app", "design", "product", "web", "game",
 )
-# Claude-leaning (~70% Claude, ~30% other cutting-edge models): 9 claude + 4 other = 13
-# Place the 4 distinct non-Claude frontier slots on games (ensuring 5-6 genuine games/day across distinct studios),
-# while the 9 Claude slots cover Claude games + web + app + 3D product + design!
+# Cutting-edge multi-model 13-slot plan:
+#   - 6 latest Claude on guaranteed non-web slots (Fable 5.2 / Claude 5.6 / Opus 5.5 / future Claude) -> STRICT >= 6 stunning works
+#   - 2 latest DeepSeek (DeepSeek V4.1 Flash 1214 / V4.2 / future DeepSeek) -> 2 stunning works
+#   - 5 other frontier leaders (GPT-6.3 Astra / Gemini 4 / MiniMax M4 / GLM-5.4 / Kimi K3.1 / future; includes the optional 1 elite 3D web slot)
 AI_SLOT_FAMILY_PLAN = (
-    "claude", "claude", "other", "claude", "other", "claude", "other",
-    "claude", "other", "claude", "claude", "claude", "claude",
+    "claude", "claude", "other", "claude", "deepseek", "claude", "other",
+    "other", "claude", "deepseek", "claude", "other", "other",
 )
 
-DESIGN_CATEGORIES = ("architecture", "render", "product3d", "industrial", "art")
+DESIGN_CATEGORIES = ("render", "product3d", "architecture", "industrial", "art")
 
 CATEGORY_META = {
     "architecture": "建筑",
@@ -100,7 +102,18 @@ CATEGORY_META = {
     "app": "App",
 }
 
-# Ban generic brochure templates, personal sites, showreels, benchmark memes, reskin-prone starters, resumes, slide decks & low-aesthetic promo clips from Track A
+# Elite 3D / Shader / PBR / Physics / Craft signal (used to gate the single allowed web slot & boost non-plastic stunners)
+ELITE_3D_CRAFT_RE = re.compile(
+    r"(?:3d|webgl|webgpu|three\.?js|glsl|shader|ray\s*trac|path\s*trac|pbr|blender\s*mcp|blender|"
+    r"volumetric|caustic|fluid|cloth|physics|kinematic|robotic|tactical|hud|cockpit|flight|"
+    r"open\s+world|driving|racing|shooter|fps|roguelike|dungeon|mech|space|orbital|planet|"
+    r"globe|topographic|terrain|configurator|sculpt|claymation|architecture|cathedral|museum|"
+    r"synth|audio|fft|sequencer|timeline|lighting|lut|grading|pcb|circuit|hinge|engine|mechanical|"
+    r"optics|mirror|rainy|storm|papercraft|origami|diorama|voxel|isometric|procedural)",
+    re.I,
+)
+
+# Strict anti-plastic & anti-generic-web ban: kill brochure sites, booking/shop/blog templates & plastic mini-toys
 GENERIC_AI_BAN_RE = re.compile(
     r"(?:^|\b)(?:hospital|clinic|dental|dentist|corporate\s+company|company\s+website|personal\s+blog|"
     r"personal\s+website|personal\s+site|showreel|demo\s+reel|portfolio\s+website|portfolio\s+site|"
@@ -109,8 +122,18 @@ GENERIC_AI_BAN_RE = re.compile(
     r"bakery|barber|salon|cleaning\s+service|moving\s+company|pet\s+shop|veterinary|kindergarten|"
     r"school\s+website|tourism\s+guide|travel\s+agency|gym\s+website|fitness\s+club|youth\s+sports|"
     r"sports\s+club|brand\s+guidelines|church|charity|auto\s+repair|roofing|landscaping|catering|"
-    r"wedding|daycare|tutoring|pelican\s+(?:on\s+a\s+bicycle|riding)|bicycle\s+svg|"
+    r"wedding|daycare|tutoring|pelican|bicycle\s+svg|"
+    r"winery|vineyard|ski\s+resort|knife\s+forge|kitchen\s+knife|booking\s+page|meeting\s+scheduler|"
+    r"scheduler\s+booking|festival\s+page|mascot\s+world|job\s+board|recipe\s+blog|podcast\s+show|"
+    r"movie\s+theater|showtimes|ticketing\s+website|reading\s+list|book\s+tracker|tools\s+directory|"
+    r"ai\s+directory|newsletter\s+page|event\s+page|restaurant\s+website|hotel\s+website|cafe\s+website|"
+    r"fashion\s+store|boutique\s+website|clothing\s+store|furniture\s+store|jewelry\s+store|"
     r"explained\s+in\s+(?:japanese|chinese|spanish|french|german|korean)|"
+    r"falling\s+sand|neon\s+3d\s+chess|flappy\s+bird|tic[- ]?tac[- ]?toe|minesweeper|sudoku|wordle|"
+    r"memory\s+match|focus\s+timer|habit\s+(?:companion|tracker)|pomodoro|todo\s+app|todo\s+list|"
+    r"docs\s+site|word\s+puzzle|music\s+streaming\s+app|"
+    r"calculator\s+app|weather\s+card|clicker\s+game|idle\s+game|logo\s+reveal|lip[- ]?synced|"
+    r"music\s+video|software\s+engineering\s+takeover|sticker\s+sign|"
     r"dashboard\s+starter|starter\s+template|boilerplate|pitch\s+deck|business\s+deck|slide\s+deck|"
     r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
     r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
@@ -125,6 +148,7 @@ LISTICLE_RE = re.compile(
     r"gift\s+guide|buying\s+guide|shopping\s+guide|holiday\s+guide|editors['’]?\s*picks|"
     r"must[- ]?read|books?\s+of\s+20\d\d|reading\s+list|niche\s+and\s+notable|best\s+books|"
     r"looking\s+back\s+at|\d+\s+years\s+of\b|activism|retrospective|obituary|dies\s+at|passes\s+away|"
+    r"star\s+in\s+first\s+major\s+redesign|institutional\s+european|announces\s+plans|wins\s+competition|"
     r"telescope\s+unveils|year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
     r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|selects\s+\d+|"
     r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:[a-z-]+\s+){0,2}(?:best|new|projects|buildings|houses|"
@@ -460,7 +484,8 @@ def infer_model_info(model_name, model_family, blob):
             (r"gpt-[0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
             (r"\bo[3-9](?:-pro|-mini)?\b", None),
             (r"kimi\s*k[0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
-            (r"deepseek\s*[vr][0-9]+(?:\.[0-9]+)?(?:\s*[a-z]+)?", None),
+            (r"deepseek\s*[vr]?[0-9]+(?:\.[0-9]+)?(?:\s*flash)?(?:\s*[- ]?1214|\s*[- ]?\d{4})?", None),
+            (r"deepseek\s*[- ]?1214", "DeepSeek V4.1 Flash (1214)"),
             (r"glm-[0-9]+(?:\.[0-9]+)?", None),
             (r"grok\s*[0-9]+(?:\.[0-9]+)?", None),
             (r"minimax\s*m[0-9]+(?:\.[0-9]+)?", None),
@@ -485,41 +510,65 @@ def infer_model_info(model_name, model_family, blob):
             if re.search(r"claude|fable|opus|sonnet|haiku|anthropic", explicit_name + " " + blob, flags=re.I)
             else "other"
         )
+    # Tag DeepSeek V4.1 Flash with the 1214 release line when appropriate if bare name matches
+    if re.fullmatch(r"deepseek\s*v4\.1\s*flash", explicit_name, re.I):
+        explicit_name = "DeepSeek V4.1 Flash (1214)"
+
     return explicit_family, explicit_name
+
+
+def model_slot_group(model_name, model_family=""):
+    """Internal scheduling bucket: 'claude' (>=6/day), 'deepseek' (2/day), or 'other' (5/day)."""
+    nm = (model_name or "").lower()
+    if (model_family or "").lower() == "claude" or re.search(r"claude|fable|opus|sonnet|haiku|mythos", nm):
+        return "claude"
+    if "deepseek" in nm:
+        return "deepseek"
+    return "other"
 
 
 def model_freshness_score(model_name, live_model_ranks=None, posted_at=""):
     """
     Score models by REAL upstream release order (live_model_ranks from vibefather.ai/models)
-    + actual work post date (posted_at), NOT naive version numbers (so Claude Fable 5.2 > Opus 5.5 today,
-    and any brand-new future model automatically jumps to #1 the day it launches!).
+    + actual work post date (posted_at) + frontier version boost (GPT-6.3, Claude 5.6+, DeepSeek 1214/V4.2+, future!).
     """
     score = 0.0
     nm = (model_name or "").lower()
     slug_norm = re.sub(r"[^a-z0-9]+", "-", nm).strip("-")
+    slug_base = re.sub(r"-1214$", "", slug_norm)
 
     # 1. Real live release order from vibefather.ai/models (index 0 = newest released model!)
     ranks = live_model_ranks or {}
     if slug_norm in ranks:
-        score += max(2.0, 40.0 - ranks[slug_norm] * 2.2)
+        score += max(4.0, 44.0 - ranks[slug_norm] * 2.0)
+    elif slug_base in ranks:
+        score += max(4.0, 44.0 - ranks[slug_base] * 2.0)
     else:
-        # Match partial slug if minor naming difference (e.g. gemini-4-argon vs gemini-4)
         for rk_slug, rk_idx in ranks.items():
             if rk_slug in slug_norm or slug_norm in rk_slug:
-                score += max(2.0, 36.0 - rk_idx * 2.2)
+                score += max(4.0, 40.0 - rk_idx * 2.0)
                 break
         else:
-            # Fallback timeline tie-breaker if offline/unlisted
-            if "fable" in nm:
-                score += 32.0
-            elif "opus" in nm:
-                score += 20.0
-            elif "sonnet" in nm:
-                score += 18.0
+            if re.search(r"claude\s*5\.[6-9]|claude\s*[6-9]|fable\s*[5-9]", nm):
+                score += 42.0
+            elif re.search(r"gpt-?6\.[3-9]|gpt-?[7-9]", nm):
+                score += 44.0
+            elif re.search(r"deepseek.*(?:1214|v4\.[1-9]|v[5-9]|r[2-9])", nm):
+                score += 40.0
+            elif "opus" in nm or "sonnet" in nm:
+                score += 26.0
             elif any(k in nm for k in ("minimax", "glm-5.4", "gpt-6.2", "gemini 4")):
-                score += 30.0
+                score += 34.0
             else:
-                score += 12.0
+                score += 14.0
+
+    # Extra frontier leap boost for newly launched generations (GPT-6.3+, Claude 5.6+, DeepSeek 1214+)
+    if re.search(r"gpt-?6\.[3-9]|gpt-?[7-9]", nm):
+        score += 10.0
+    if re.search(r"claude\s*5\.[6-9]|claude\s*[6-9]|fable\s*5\.[3-9]", nm):
+        score += 12.0
+    if re.search(r"deepseek.*(?:1214|v4\.[2-9]|v[5-9]|r[2-9])", nm):
+        score += 14.0
 
     # 2. Actual post recency (YYYY-MM-DD -> smooth recency bonus so newer showcases auto-lead)
     m_dt = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(posted_at or ""))
@@ -1117,23 +1166,24 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
         return _SKILLRY_CATALOG
 
     catalog = {}
-    routes = ["fable5-2"]
+    routes = ["gpt-astra-6-3", "fable5-2"]
+    skip_non_model = set(SKILLRY_NON_MODEL_ROUTES) | {"ai-motion-graphics", "manus-2-launch-video", "product-launch-video", "opus-5-5", "fable-5-5"}
     if discover_all_routes:
         hub_html = fetch_text("https://skillry.dev/ai-videos", timeout=16)
         if hub_html:
             found = sorted(set(re.findall(r"/ai-videos/([a-z0-9][a-z0-9._-]{1,36})", hub_html, re.I)))
             for rt in found:
                 rtl = rt.lower()
-                if rtl in SKILLRY_NON_MODEL_ROUTES or "/" in rtl:
+                if rtl in skip_non_model or "/" in rtl:
                     continue
                 if rtl not in routes:
                     routes.append(rtl)
         # Ensure known curated editorial bundle routes exist even if hub nav changes
-        for must_rt in ("fable5-2", "gemini-4-argon", "kimi-k3-1"):
+        for must_rt in ("gpt-astra-6-3", "fable5-2", "gemini-4-argon", "kimi-k3-1"):
             if must_rt not in routes:
                 routes.append(must_rt)
 
-    for rt in routes[:10]:
+    for rt in routes[:12]:
         try:
             page_html = fetch_text(f"https://skillry.dev/ai-videos/{rt}", timeout=18)
             if not page_html:
@@ -1697,16 +1747,18 @@ def fetch_vibefather_live_models():
 
 
 def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="", default_model_family=""):
-    """Extract VibeFather template cards with REAL nested model.name, facet=type tags, and popular signal."""
+    """Extract VibeFather template cards with strict per-card slicing (zero cross-card bleed of tags/models)."""
     cards = []
     if not raw_html:
         return cards
     unesc = raw_html.replace('\\"', '"').replace('\\\\', '\\')
-    for m in re.finditer(r'"slug":"([a-z0-9-]{4,80})","name":"([^"]+)","title":"([^"]+)","tagline":"([^"]*)"', unesc):
+    matches = list(re.finditer(r'"slug":"([a-z0-9-]{4,80})","name":"([^"]+)","title":"([^"]+)","tagline":"([^"]*)"', unesc))
+    for idx, m in enumerate(matches):
         slug = m.group(1)
         if slug in seen_slugs:
             continue
-        chunk = unesc[max(0, m.start() - 250):min(len(unesc), m.end() + 1400)]
+        next_start = matches[idx + 1].start() if idx + 1 < len(matches) else len(unesc)
+        chunk = unesc[m.start():min(next_start, m.end() + 2000)]
         m_mp4 = re.search(r'"mp4":"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?\.mp4)"', chunk)
         m_webp = re.search(r'"webp":"(https://media\.vibefather\.ai/t/' + re.escape(slug) + r'/[^"]+?\.webp)"', chunk)
         if not m_webp:
@@ -1719,24 +1771,29 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
         m_stack = re.search(r'"stack":"([^"]*)"', chunk)
         stack = m_stack.group(1) if m_stack else ""
 
-        # Parse real nested "model":{"slug":"...","name":"..."}
+        # Parse real nested "model":{"slug":"...","name":"..."} strictly inside THIS card's slice
         m_mod_obj = re.search(r'"model":\{[^}]*"name":"([^"]{2,48})"', chunk)
         model_raw = decode_json_escapes(m_mod_obj.group(1).strip()) if m_mod_obj else default_model_name
         if not model_raw:
             m_mod_str = re.search(r'"modelName":"([^"]{2,48})"', chunk)
             model_raw = decode_json_escapes(m_mod_str.group(1).strip()) if m_mod_str else ""
 
-        # Parse real type & style tags
-        type_tags = re.findall(r'"name":"([^"]{2,32})","facet":"type"', chunk)
-        effect_tags = re.findall(r'"name":"([^"]{2,32})","facet":"effect"', chunk)
+        # Parse real type & style tags strictly inside THIS card's slice
+        type_tags = [decode_json_escapes(x) for x in re.findall(r'"name":"([^"]{2,32})","facet":"type"', chunk)]
+        effect_tags = [decode_json_escapes(x) for x in re.findall(r'"name":"([^"]{2,32})","facet":"effect"', chunk)]
         is_popular = '"popular":true' in chunk
+        m_dt = re.search(r'"(?:createdAt|publishedAt|updatedAt)":"(20\d\d-\d\d-\d\d)', chunk)
+        posted_at = m_dt.group(1) if m_dt else today_dash()
 
         blob = f"{title} {slug} {tagline} {stack} {' '.join(type_tags)} {' '.join(effect_tags)}"
         if GENERIC_AI_BAN_RE.search(blob):
             continue
-        # Also reject pure Slide Deck / Resume / Generic Portfolio types via VibeFather facet=type
         tl_set = {x.lower() for x in type_tags}
-        if tl_set & {"slides", "resume", "portfolio"}:
+        # Reject pure slide decks, resumes, portfolios & mundane brochure sites unless elite 3D craft
+        if tl_set & {"slides", "slide deck", "ppt", "resume", "resume & cv", "portfolio", "personal site"}:
+            continue
+        has_3d_craft = bool(ELITE_3D_CRAFT_RE.search(f"{title} {' '.join(type_tags)} {' '.join(effect_tags)}"))
+        if (tl_set & {"company site", "agency", "blog", "event", "e-commerce"}) and not has_3d_craft:
             continue
 
         seen_slugs.add(slug)
@@ -1754,10 +1811,11 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
             "modelName": mname,
             "category": cat,
             "popular": is_popular,
-            "postedAt": today_dash(),
+            "postedAt": posted_at,
             "hasVerbatimPrompt": True,
             "typeTags": type_tags,
-            "priorityRank": 0 if (cat == "game" or is_popular) else (1 if m_mp4 else 2),
+            "effectTags": effect_tags,
+            "priorityRank": 0 if (cat == "game" or has_3d_craft or is_popular) else (1 if m_mp4 else 2),
             "description": tagline or f"VibeFather 精选 AI 实机作品：{title}。",
         })
     return cards
@@ -1772,35 +1830,70 @@ RAW_TWEET_TITLE_RE = re.compile(
 )
 
 
-def parse_vibefather_live_pages(max_pages=10):
-    """Scan vibefather.ai/templates pages 1..N PLUS dynamic newest & ALL Claude-family /models/<slug> pages."""
+def parse_vibefather_live_pages(max_pages=8):
+    """Scan latest pages + game/3D/interactive facets + ALL Claude + ALL DeepSeek + top frontier model pages."""
     results = []
     seen_slugs = set()
     live_models, _ = fetch_vibefather_live_models()
 
-    # 1. Scan latest template pages across all models
+    # 1. Latest template pages across all models
     for page_num in range(1, max_pages + 1):
         url = "https://vibefather.ai/templates" if page_num == 1 else f"https://vibefather.ai/templates?page={page_num}"
         raw = fetch_text(url, timeout=16)
         results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
+        if not raw:
+            break
 
-    # 2. Scan ALL Claude-family model pages with pagination (pages 1..4 so all 75 Opus 5.5 + 36 Sonnet 5.5 + Fable 5.2 + future Claude are discovered!)
-    #    + top 6 newest non-Claude frontier models (MiniMax M4, GLM-5.4, GPT-6.2 Sol, Gemini 4 Carbon/Neon, Kimi K3.1...)
+    # 2. High-craft game / 3D / interactive tool facets (skip brochure landing-page lists)
+    facet_urls = [
+        "https://vibefather.ai/templates?type=game",
+        "https://vibefather.ai/templates?type=game&page=2",
+        "https://vibefather.ai/templates?type=interactive",
+        "https://vibefather.ai/templates?type=tactile-ui",
+        "https://vibefather.ai/templates?type=toy",
+        "https://vibefather.ai/templates?type=web-app",
+    ]
+    for furl in facet_urls:
+        raw = fetch_text(furl, timeout=16)
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
+
+    # 3. Scan ALL Claude-family models, ALL DeepSeek models (1214 / V4.1 / future), and top 6 newest other frontier models (GPT-6.3 Astra first!)
     claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c][:6]
-    other_newest = [(sl, nm) for sl, nm, is_c in live_models if not is_c][:6]
+    deepseek_models = [(sl, nm) for sl, nm, _ in live_models if "deepseek" in sl or "deepseek" in nm.lower()][:4]
+    other_newest = [
+        (sl, nm) for sl, nm, is_c in live_models
+        if not is_c and "deepseek" not in sl and "deepseek" not in nm.lower()
+    ][:6]
+
     for sl, nm in claude_models:
-        for mp in range(1, 5):
-            m_url = f"https://vibefather.ai/models/{sl}" if mp == 1 else f"https://vibefather.ai/models/{sl}?page={mp}"
-            raw = fetch_text(m_url, timeout=16)
-            got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude")
-            results.extend(got)
-            if not got:
-                break
+        raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude"))
+    for sl, nm in deepseek_models:
+        raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
     for sl, nm in other_newest:
         raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
         results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
 
     return results
+
+
+def is_web_like_title(title, cat=""):
+    t = (title or "").lower()
+    if cat == "web":
+        return True
+    return bool(re.search(r"\b(?:website|landing\s+page|homepage|booking\s+page|festival\s+page|storefront)\b", t))
+
+
+def is_elite_web_candidate(cand):
+    """Strict gate for the AT MOST 1 allowed web work/day: must show genuine 3D/WebGL/Shader/Spatial craft (zero generic brochure sites)."""
+    blob = f"{cand.get('title', '')} {' '.join(cand.get('typeTags') or [])} {' '.join(cand.get('effectTags') or [])}"
+    if not ELITE_3D_CRAFT_RE.search(blob):
+        return False
+    # Still block mundane retail/hospitality/booking themes even if labeled 3D
+    if re.search(r"\b(?:winery|vineyard|ski\s+resort|booking|scheduler|job\s+board|recipe|podcast|ticketing|hotel|restaurant|cafe|shop|store|agency|directory)\b", blob, re.I):
+        return False
+    return True
 
 
 def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
@@ -1826,14 +1919,33 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         arch = classify_archetype(raw_title, c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
         if arch in ("launch_promo", "resume_cv", "slide_deck", "portfolio"):
             return
+
+        # Strict web quality gate: if a candidate is a website/landing page, it MUST pass elite 3D/Shader aesthetic bar!
+        if is_web_like_title(raw_title, c.get("category", "")):
+            if not is_elite_web_candidate(c):
+                return
+            c["category"] = "web"
+
+        craft_blob = f"{raw_title} {c.get('description', '')} {' '.join(c.get('typeTags') or [])} {' '.join(c.get('effectTags') or [])}"
+        has_3d_craft = bool(ELITE_3D_CRAFT_RE.search(craft_blob))
+        has_workflow_tools = bool(re.search(
+            r"blender\s*mcp|three\.?js|webgl|webgpu|glsl|shader|ray\s*trac|pbr|kinematic|synth|audio|physics|procedural|cad|configurator",
+            craft_blob,
+            re.I,
+        ))
         c["archetype"] = arch
         c["titleTokens"] = title_tokens(raw_title)
         c["conceptTokens"] = concept_tokens(raw_title, c.get("description", ""))
+        c["slotGroup"] = model_slot_group(c.get("modelName", ""), c.get("modelFamily", ""))
+        c["has3dCraft"] = has_3d_craft
+
         fresh = model_freshness_score(c.get("modelName", ""), live_model_ranks, c.get("postedAt", ""))
         quality_bonus = (
-            (8.0 if c.get("category") == "game" else 0.0)
-            + (6.0 if c.get("popular") else 0.0)
-            + (5.0 if c.get("hasVerbatimPrompt") else 0.0)
+            (18.0 if has_3d_craft else -6.0)
+            + (14.0 if c.get("category") == "game" else 0.0)
+            + (10.0 if has_workflow_tools else 0.0)
+            + (8.0 if c.get("popular") else 0.0)
+            + (6.0 if c.get("hasVerbatimPrompt") else 0.0)
             + (4.0 if c.get("mp4Url") else 0.0)
             + (4.0 if c.get("demoUrl") else 0.0)
         )
@@ -1842,12 +1954,11 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             added.add(k)
         candidates.append(c)
 
-    # 1. Dynamic Multi-Model Curated Skillry.dev Discovery (Claude Fable 5.2, Gemini 4 Argon, Kimi K3.1, AND future curated models!)
+    # 1. Dynamic Multi-Model Curated Skillry.dev Discovery (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Argon, Kimi K3.1, AND future curated models!)
     skillry_all = fetch_skillry_all_catalogs(discover_all_routes=True)
     sk_pushed = 0
     for rec in skillry_all.values():
         cat_raw = (rec.get("category") or "").lower()
-        # Skip generic promo / commercial / launch-film clips
         if cat_raw in ("promo", "commercial", "ad"):
             continue
         cls_blob = f"{rec['title']} {rec.get('titleZh','')} {' '.join(rec.get('techTags') or [])}"
@@ -1887,56 +1998,69 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         })
         if len(candidates) > before:
             sk_pushed += 1
-    print(f"    [scan] skillry.dev dynamic multi-model pool -> {sk_pushed} unseen curated candidates", flush=True)
+    print(f"    [scan] skillry.dev dynamic multi-model pool -> {sk_pushed} unseen elite candidates", flush=True)
 
-    # 2. VibeFather Live Catalog (pages 1-10 + ALL Claude /models/* + top 6 newest other /models/*)
-    vf_live = parse_vibefather_live_pages(max_pages=10)
+    # 2. VibeFather Live Catalog (pages 1-8 + game/3D/interactive facets + ALL Claude + ALL DeepSeek + top 6 other frontier models)
+    vf_live = parse_vibefather_live_pages(max_pages=8)
     vf_pushed = 0
     for c in vf_live:
         before = len(candidates)
         push(c)
         if len(candidates) > before:
             vf_pushed += 1
-    print(f"    [scan] vibefather.ai multi-model live catalog -> {vf_pushed} unseen candidates (raw={len(vf_live)})", flush=True)
+    print(f"    [scan] vibefather.ai multi-model live catalog -> {vf_pushed} unseen elite candidates (raw={len(vf_live)})", flush=True)
 
     return candidates
 
 
 def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens=None):
     """
-    Game-heavy (~6/13 games, +web/app/design/product) & Claude-leaning (~70% Claude + ~30% other cutting-edge models),
-    STRICTLY enforcing anti-reskin archetype uniqueness, pure-title & concept similarity gates,
-    7-day cooldown, and per-model diversity (max 2 per single non-Claude model/day).
+    3-Track Frontier Multi-Model Selector:
+      - Latest Claude >= 6 stunning works (Fable 5.2 / Claude 5.6 / Opus 5.5 / future Claude)
+      - Latest DeepSeek = 2 stunning works (DeepSeek V4.1 Flash 1214 / future DeepSeek — zero plastic filler)
+      - Other Frontier Leaders = 5 works (GPT-6.3 Astra / MiniMax M4 / GLM-5.4 / Gemini 4 / Kimi K3.1 / future)
+      - HARD WEB CAP: AT MOST 1 elite 3D website/day (0 if none meets the elite aesthetic bar!)
+      - High-craft 3D frontend & genuine playable AI games prioritized first, strict anti-reskin locked.
     """
     recent_7d_arch = dict(recent_7d_arch or {})
     recent_150_tokens = list(recent_150_tokens or [])
+    slot_groups = ("claude", "deepseek", "other")
     buckets = {
-        (cat, fam): []
+        (cat, grp): []
         for cat in AI_CATEGORIES
-        for fam in ("claude", "other")
+        for grp in slot_groups
     }
     for c in sorted(candidates, key=lambda x: -(x.get("rankScore") or 0.0)):
         cat = c.get("category", "design")
         if cat not in AI_CATEGORIES:
             cat = "design"
-        fam = "claude" if c.get("modelFamily") == "claude" else "other"
-        buckets[(cat, fam)].append(c)
+        grp = c.get("slotGroup") or model_slot_group(c.get("modelName", ""), c.get("modelFamily", ""))
+        buckets[(cat, grp)].append(c)
 
     today_archs = set()
     today_title_tokens = []
     today_concept_tokens = []
     other_model_counts = {}
+    web_picked = [0]
 
-    def pop_diverse(pool, want_fam, strict=True):
+    def pop_diverse(pool, grp, strict=True, allow_web=False):
         for idx, c in enumerate(pool):
+            if c.get("category") == "web":
+                if not allow_web or web_picked[0] >= 1 or not is_elite_web_candidate(c):
+                    continue
+            # DeepSeek slots must also be genuinely stunning (3D / Game / high-craft score), never plastic filler
+            if grp == "deepseek" and strict and not c.get("has3dCraft") and c.get("category") != "game":
+                continue
             arch = c.get("archetype") or classify_archetype(c.get("title", ""), c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
             t_toks = c.get("titleTokens") or title_tokens(c.get("title", ""))
             c_toks = c.get("conceptTokens") or concept_tokens(c.get("title", ""), c.get("description", ""))
-            # Spread non-Claude slots across distinct frontier models (max 1 per model in strict pass, max 2 in fallback)
             mname = (c.get("modelName") or "").lower()
-            other_cap = 1 if strict else 2
-            if want_fam == "other" and other_model_counts.get(mname, 0) >= other_cap:
-                continue
+            if grp == "other":
+                # Allow up to 2 for the brand-new flagship (e.g. GPT-6.3 Astra), 1 for older other models in strict pass
+                is_flagship_other = bool(re.search(r"gpt-?6\.[3-9]|gpt-?[7-9]", mname))
+                other_cap = (2 if is_flagship_other else 1) if strict else 2
+                if other_model_counts.get(mname, 0) >= other_cap:
+                    continue
             reason = is_reskin_duplicate(
                 arch,
                 t_toks,
@@ -1956,46 +2080,78 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
                 recent_7d_arch[arch] = recent_7d_arch.get(arch, 0) + 1
             today_title_tokens.append(t_toks)
             today_concept_tokens.append(c_toks)
-            if want_fam == "other":
+            if grp == "other":
                 other_model_counts[mname] = other_model_counts.get(mname, 0) + 1
+            if picked.get("category") == "web":
+                web_picked[0] += 1
             return picked
         return None
 
-    def pop_best(want_cat, want_fam):
-        alt_fam = "other" if want_fam == "claude" else "claude"
-        if want_cat == "game":
+    non_web_cats = ("game", "design", "app", "product")
+
+    def pop_best(want_cat, want_grp):
+        alt_grps = [g for g in ("claude", "other", "deepseek") if g != want_grp]
+        if want_cat == "web":
+            # Only pick an ELITE 3D web if one exists & web_picked < 1; otherwise immediately promote to 3D design/game/app!
             phases = [
-                ([("game", want_fam)], True),
-                ([("game", want_fam)], False),
-                ([("game", alt_fam)], True),
-                ([("game", alt_fam)], False),
-                ([(fc, want_fam) for fc in AI_CATEGORIES if fc != "game"], True),
-                ([(fc, want_fam) for fc in AI_CATEGORIES if fc != "game"], False),
-                ([(fc, alt_fam) for fc in AI_CATEGORIES if fc != "game"], True),
-                ([(fc, alt_fam) for fc in AI_CATEGORIES if fc != "game"], False),
+                ([("web", want_grp), ("web", "other"), ("web", "claude")], True, True),
+                ([(fc, want_grp) for fc in ("design", "game", "product", "app")], True, False),
+                ([(fc, want_grp) for fc in ("design", "game", "product", "app")], False, False),
+                ([(fc, g) for g in alt_grps for fc in ("design", "game", "product", "app")], True, False),
+                ([(fc, g) for g in alt_grps for fc in ("design", "game", "product", "app")], False, False),
             ]
+        elif want_cat == "game":
+            # For Claude/DeepSeek game slots, try their own game first, then their 3D craft if Claude/DeepSeek quota needs guarding, or other games!
+            if want_grp == "claude":
+                phases = [
+                    ([("game", "claude")], True, False),
+                    ([("game", "claude")], False, False),
+                    ([(fc, "claude") for fc in ("design", "product", "app")], True, False),
+                    ([(fc, "claude") for fc in ("design", "product", "app")], False, False),
+                    ([("game", "other"), ("game", "deepseek")], True, False),
+                    ([("game", "other"), ("game", "deepseek")], False, False),
+                ]
+            elif want_grp == "deepseek":
+                phases = [
+                    ([("game", "deepseek")], True, False),
+                    ([(fc, "deepseek") for fc in ("design", "app", "product")], True, False),
+                    ([("game", "deepseek"), *[(fc, "deepseek") for fc in ("design", "app", "product")]], False, False),
+                    ([("game", "other"), ("game", "claude")], True, False),
+                    ([(fc, "other") for fc in ("design", "product", "app")], True, False),
+                ]
+            else:
+                phases = [
+                    ([("game", "other")], True, False),
+                    ([("game", "other")], False, False),
+                    ([("game", "claude"), ("game", "deepseek")], True, False),
+                    ([(fc, "other") for fc in ("design", "app", "product")], True, False),
+                    ([(fc, "other") for fc in ("design", "app", "product")], False, False),
+                    ([(fc, g) for g in ("claude", "deepseek") for fc in non_web_cats], False, False),
+                ]
         else:
+            other_non_web = [fc for fc in non_web_cats if fc != want_cat]
             phases = [
-                ([(want_cat, want_fam)], True),
-                ([(want_cat, want_fam)], False),
-                ([(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat], True),
-                ([(fc, want_fam) for fc in AI_CATEGORIES if fc != want_cat], False),
-                ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat]], True),
-                ([(want_cat, alt_fam), *[(fc, alt_fam) for fc in AI_CATEGORIES if fc != want_cat]], False),
+                ([(want_cat, want_grp)], True, False),
+                ([(want_cat, want_grp)], False, False),
+                ([(fc, want_grp) for fc in other_non_web], True, False),
+                ([(fc, want_grp) for fc in other_non_web], False, False),
+                ([(want_cat, g) for g in alt_grps], True, False),
+                ([(fc, g) for g in alt_grps for fc in other_non_web], True, False),
+                ([(fc, g) for g in alt_grps for fc in non_web_cats], False, False),
             ]
-        for pairs, strict in phases:
-            for c_cat, c_fam in pairs:
-                hit = pop_diverse(buckets[(c_cat, c_fam)], c_fam, strict=strict)
+        for pairs, strict, allow_web in phases:
+            for c_cat, c_grp in pairs:
+                hit = pop_diverse(buckets[(c_cat, c_grp)], c_grp, strict=strict, allow_web=allow_web)
                 if hit is not None:
                     return hit
         return None
 
     selected = []
-    target_buf = max(quota * 2 + 6, 30)
+    target_buf = max(quota * 2 + 8, 32)
     for i in range(target_buf):
         want_cat = AI_SLOT_CATEGORY_PLAN[i % len(AI_SLOT_CATEGORY_PLAN)]
-        want_fam = AI_SLOT_FAMILY_PLAN[i % len(AI_SLOT_FAMILY_PLAN)]
-        item = pop_best(want_cat, want_fam)
+        want_grp = AI_SLOT_FAMILY_PLAN[i % len(AI_SLOT_FAMILY_PLAN)]
+        item = pop_best(want_cat, want_grp)
         if item is None:
             break
         selected.append(item)
@@ -2069,22 +2225,24 @@ def discover_design_3d_candidates(seen_urls, seen_titles):
             added.add(k)
         buckets[cat].append(c)
 
-    # 1. BlenderArtists Hall of Fame (likes >= 150, >=1000px HD renders)
+    # 1. BlenderArtists Hall of Fame (monthly + quarterly + yearly + all-time featured, likes >= 90, >=1000px HD renders)
     ba_topics_all = {}
     for ep in (
+        "https://blenderartists.org/tag/featured.json?order=likes&period=monthly",
+        "https://blenderartists.org/tag/featured.json?order=likes&period=quarterly",
         "https://blenderartists.org/tag/featured.json?order=likes&period=yearly",
         "https://blenderartists.org/tag/featured.json?order=likes&period=all",
     ):
         d = fetch_json(ep)
         for topic in d.get("topic_list", {}).get("topics", []):
             tid = topic.get("id")
-            if tid and (topic.get("like_count") or 0) >= 150:
+            if tid and (topic.get("like_count") or 0) >= 90:
                 ba_topics_all[tid] = topic
 
     ba_sorted = sorted(ba_topics_all.values(), key=lambda x: -(x.get("like_count") or 0))
     ba_fetched = 0
     for topic in ba_sorted:
-        if ba_fetched >= 8:
+        if ba_fetched >= 16:
             break
         title = (topic.get("title") or "").strip()
         tid = topic.get("id")
@@ -2242,16 +2400,24 @@ def discover_design_3d_candidates(seen_urls, seen_titles):
 
 
 def select_balanced_design(buckets, quota):
+    """Always prioritize Hall-of-Fame 3D renders & 3D product boards first, paired with rotating industrial/arch/art."""
     day_idx = datetime.datetime.now(TZ_CN).timetuple().tm_yday
-    rotated_cats = [DESIGN_CATEGORIES[(day_idx + i) % len(DESIGN_CATEGORIES)] for i in range(len(DESIGN_CATEGORIES))]
+    non_3d = ("industrial", "architecture", "art")
+    rotated_non_3d = [non_3d[(day_idx + i) % len(non_3d)] for i in range(len(non_3d))]
+    ordered_cats = ["render", "product3d", *rotated_non_3d]
     pools = {
         k: sorted(buckets.get(k, []), key=lambda c: -(c.get("score") or 0))
         for k in DESIGN_CATEGORIES
     }
     picked = []
+    # Guarantee at least 1 3D render/product3d at the very front whenever available
+    for c3d in ("render", "product3d"):
+        if pools[c3d]:
+            picked.append(pools[c3d].pop(0))
+            break
     while len(picked) < max(quota * 4, 10):
         progressed = False
-        for cat in rotated_cats:
+        for cat in ordered_cats:
             if len(picked) >= max(quota * 4, 10):
                 break
             if pools[cat]:
@@ -2363,6 +2529,50 @@ def _category_redlines(cat, blob=""):
     ]
 
 
+def _build_tool_workflow_block(title, cat, model_name, blob, color_dna):
+    """Generate a concrete, anti-plastic, tool-assisted 4-step workflow embedded directly inside the copyable Agent Prompt."""
+    b = (blob or "").lower()
+    mdl = model_name or "Claude Fable 5.2 / GPT-6.3 Astra / DeepSeek-V4.1-Flash-1214"
+    if re.search(r"blender\s*mcp|\bblender\b|\bcycles\b|geometry\s*nodes|sculpt", b):
+        tools = "Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）"
+        step2 = "通过 Blender MCP / bpy 脚本程序化建出主体几何与 1–2mm 真实硬表面倒角，拆分独立材质槽并烘焙法线/AO 贴图"
+        step3 = "架设三点影棚光 + HDRI 环境反射 + ACES Filmic 色调映射，赋予真实 Roughness 微表面磨损与接触阴影，彻底杜绝塑料感"
+    elif re.search(r"ray\s*trac|path\s*trac|shader|glsl|webgpu|caustic|volumetric|fluid|optics", b):
+        tools = "WebGL2 / WebGPU + 自定义 GLSL/WGSL Fragment Shader + Three.js Post-Processing (ACES Filmic + Bloom 限幅)"
+        step2 = "手写全屏/网格自定义着色器（SDF 几何、物理光照 BRDF、折射/体积雾或流体步进），将关键光学参数暴露为实时调控面板"
+        step3 = "启用 sRGB 线性工作流与 ACES Filmic ToneMapping，加入微噪点胶片颗粒与暗部细节保留，严禁过曝死白与廉价荧光塑料色"
+    elif cat == "game":
+        tools = "Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        step2 = "先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机"
+        step3 = "统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块"
+    elif re.search(r"synth|audio|fft|sequencer|piano|music|chord|metronome", b):
+        tools = "WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI"
+        step2 = "构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应"
+        step3 = "界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板"
+    elif cat in ("architecture", "industrial", "product3d", "render", "art"):
+        tools = "Blender 4.x (bpy/Cycles PBR) + Three.js 展板查看器（可选 HDRI 影棚与 70–100mm 长焦零畸变镜头）"
+        step2 = "严格按真实工业/建筑尺度建模，做出分缝线、倒角、内部结构与自然材质过渡，避免低模圆润失真"
+        step3 = "使用长焦机位 + 定向柔光/窄条反光板勾勒金属与玻璃高光渐变，保留细腻地面接触阴影与负空间呼吸感"
+    else:
+        tools = "Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        step2 = "以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动"
+        step3 = "严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模"
+
+    summary = f"{mdl} × {tools}"
+    block = (
+        f"【可直接执行的 AI 工具实战工作流】\n"
+        f"- 推荐驱动模型：{mdl}（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n"
+        f"- 借助工具与引擎链：{tools}\n"
+        f"- 视觉去塑料红线：严格遵循色板（{color_dna}），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n"
+        f"- 执行步骤：\n"
+        f"  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n"
+        f"  2. [核心构建] {step2}；\n"
+        f"  3. [质感去塑料打磨] {step3}；\n"
+        f"  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。"
+    )
+    return summary, block
+
+
 def synthesize_rich_dna_and_prompt(
     *,
     title,
@@ -2380,9 +2590,8 @@ def synthesize_rich_dna_and_prompt(
     allow_remote_palette=False,
 ):
     """
-    Build authentic, Agent-ready Design DNA (4 concrete rows), actionable redline notes,
-    optional upgraded essence, demoUrl, and executable originalPrompt for ANY work.
-    NEVER emits scraper metadata ('来源渠道', '模型家族', '自动归属', '图集规范') inside dna!
+    Build authentic, Agent-ready Design DNA (4 concrete rows including tool workflow), actionable anti-plastic
+    redline notes, optional upgraded essence, demoUrl, and executable workflow-embedded originalPrompt for ANY work.
     """
     cat_cn = CATEGORY_META.get(cat, "设计")
     url_l = (source_url or "").lower()
@@ -2415,22 +2624,20 @@ def synthesize_rich_dna_and_prompt(
                 else "高对比展示字体（Display 600–800）+ 易读无衬线正文 + 等宽技术标签"
             )
 
-        traits = _detect_tech_signals(f"{title} {description} {spec.get('brief', '')} {' '.join(labels or [])}")
+        wf_blob = f"{title} {description} {spec.get('brief', '')} {' '.join(labels or [])}"
+        traits = _detect_tech_signals(wf_blob)
         layout_dna = (
             spec.get("brief")
             or spec.get("layout")
             or (traits[0] if traits else f"围绕「{title}」构建单页式高完成度 {cat_cn} 体验，首屏即呈现核心视觉与可操作主体")
         )[:175]
-        motion_dna = (
-            spec.get("motion")
-            or (traits[1] if len(traits) > 1 else traits[0] if traits else "微交互响应 ≤ 160ms，状态切换平滑联动并做好移动端自适应与降动效兜底")
-        )[:175]
+        wf_summary, wf_block = _build_tool_workflow_block(title, cat, model_name, wf_blob, color_dna)
 
         dna = [
+            ["工具与复刻工作流", wf_summary],
             ["核心色板", color_dna],
             ["字体体系", font_dna],
             ["核心结构与交互", layout_dna],
-            ["动效与质感护栏", motion_dna],
         ]
         notes = list(spec.get("redlines") or [])
         for fallback_n in _category_redlines(cat, f"{title} {description}"):
@@ -2439,14 +2646,14 @@ def synthesize_rich_dna_and_prompt(
             if fallback_n not in notes:
                 notes.append(fallback_n)
 
-        orig_prompt = spec.get("originalPrompt") or (
-            f"请参考「{title}」构建一个高完成度的 {cat_cn} 作品。\n\n"
+        base_prompt = spec.get("originalPrompt") or (
+            f"请参考「{title}」构建一个高完成度、拒绝塑料感的 {cat_cn} 作品。\n\n"
             f"【核心目标】{description or title}\n"
             f"【视觉色板】{color_dna}\n"
             f"【字体体系】{font_dna}\n"
-            f"【结构与交互】{layout_dna}\n"
-            f"【动效与细节】{motion_dna}"
+            f"【结构与交互】{layout_dna}"
         )
+        orig_prompt = f"{wf_block}\n\n【原版设计规范与提示词】\n{base_prompt}"
         upgraded_essence = (
             spec.get("brief")[:180]
             if spec.get("brief") and (not description or "VibeFather 精选" in description or len(description) < 40)
@@ -2461,7 +2668,7 @@ def synthesize_rich_dna_and_prompt(
             "demoUrl": "",
         }
 
-    # ---------- Case 2: Any skillry.dev multi-model AI showcase (Fable 5.2, Opus 5.5, Gemini 4 Argon, Kimi K3.1, future models!) ----------
+    # ---------- Case 2: Any skillry.dev multi-model AI showcase (GPT-6.3 Astra, Fable 5.2, Gemini 4 Argon, Kimi K3.1, future models!) ----------
     m_sk_url = re.search(r"skillry\.dev/ai-videos/([^/]+)/([^/?#]+)", url_l)
     if m_sk_url or source == "Fable5.2-Showcase" or source.startswith("Skillry-"):
         slug = m_sk_url.group(2).strip("/").lower() if m_sk_url else ""
@@ -2480,7 +2687,7 @@ def synthesize_rich_dna_and_prompt(
         traits = _detect_tech_signals(blob)
         tech_dna = "；".join(traits[:2]) if traits else (
             ("技术栈：" + " / ".join(rec_tags[:4]) + "；") if rec_tags else ""
-        ) + "纯代码驱动生成（WebGL / Canvas / SVG / 实时物理与着色器），拒绝静态拼图与低质占位"
+        ) + "纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图"
 
         if verbatim_prompt:
             prompt_core = re.sub(r"\s+", " ", verbatim_prompt)[:175]
@@ -2490,35 +2697,26 @@ def synthesize_rich_dna_and_prompt(
         else:
             dna_prompt_row = ["核心构想与目标", f"{title_zh or title}（由 {rec_model} 端到端代码生成）"]
 
-        if w and h:
-            ratio_tag = "横屏影院 16:9" if w > h * 1.3 else ("竖屏全画幅 9:16" if h > w * 1.3 else "方画幅/紧凑视口")
-            dur_tag = f" · 演示节奏 {dur:.0f}s" if dur else ""
-            frame_dna = f"原生 {w}×{h}（{ratio_tag}{dur_tag}），以单视觉焦点统领镜头构图、光影景深与状态反馈"
-        else:
-            frame_dna = "16:9 满画幅主体构图，首帧即呈现高辨识度核心场景，HUD/辅助控件面积克制在 10% 以内"
+        wf_summary, wf_block = _build_tool_workflow_block(title, cat, rec_model, blob, palette_str)
 
         dna = [
+            ["工具与复刻工作流", wf_summary],
             ["实测视觉色板", palette_str],
             dna_prompt_row,
             ["渲染与交互架构", tech_dna],
-            ["画面与节奏规范", frame_dna],
         ]
         notes = _category_redlines(cat, blob)
 
-        prompt_blocks = []
+        prompt_blocks = [wf_block]
         if verbatim_prompt:
             prompt_blocks.append(f"【原版实测 Prompt（{rec_model}{(' · ' + handle) if handle else ''}）】\n{verbatim_prompt}")
         prompt_blocks.append(
-            f"【复刻实现蓝图 · {title_zh or title}】\n"
-            f"请使用代码端到端复刻「{title}」"
-            + (f"（{title_zh}）" if title_zh else "")
-            + f"的核心视觉与交互体验。\n"
+            f"【复刻实现细则 · {title_zh or title}】\n"
             + (f"- 原作者技术说明（{handle}）：{post_text[:260]}\n" if post_text else "")
             + f"- 实测色板规范：{palette_str}\n"
             + f"- 推荐技术架构：{tech_dna}\n"
-            + f"- 构图与性能要求：{frame_dna}\n"
             + (f"- 可对照原版实机 Demo：{demo_url}\n" if demo_url else "")
-            + "- 请在首屏直接呈现可交互实机画面，并逐项校验帧率、光影层次与交互响应。"
+            + "- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。"
         )
 
         upgraded_essence = description
@@ -2543,10 +2741,11 @@ def synthesize_rich_dna_and_prompt(
             "demoUrl": demo_url,
         }
 
-    # ---------- Case 3: Track B World Design / 3D / Blender / ArchDaily / Dezeen / Sketchfab / GitHub ----------
+    # ---------- Case 3: Track B World Design / 3D / Blender / ArchDaily / Dezeen / Sketchfab ----------
     blob = f"{title} {description} {' '.join(labels or [])}"
     traits = _detect_tech_signals(blob)
     is_3d_or_design = cat in ("architecture", "industrial", "art", "render", "spatial", "product3d")
+    wf_summary, wf_block = _build_tool_workflow_block(title, cat, model_name or "Blender MCP / Claude Fable 5.2", blob, palette_str)
 
     if cat == "architecture":
         struct_row = ["建筑体量与空间秩序", (traits[0] if traits else "通过清晰立面比例、室内外灰空间过渡与自然采光动线建立建筑雕塑感") + f"（参考：{title[:48]}）"]
@@ -2570,38 +2769,37 @@ def synthesize_rich_dna_and_prompt(
         cam_row = ["展陈视角编排", "主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度"]
         notes_label = "设计精髓 & 避坑"
     else:
-        # GitHub Trending / other AI web/app/game/product tools
         struct_row = ["核心架构与交互", traits[0] if traits else f"面向「{title}」构建高效、清晰、键盘友好的工程化交互界面"]
         mat_row = ["字体与信息密度", "等宽数据字体（tabular-nums）+ 1px 细线分层 + 明度阶梯替代重阴影卡片"]
         cam_row = ["体验闭环与性能", "零多余装饰、操作即时反馈 ≤ 100ms，兼顾桌面高密度与移动端可读性"]
         notes_label = "复刻红线 DON'T"
 
     dna = [
+        ["工具与复刻工作流", wf_summary],
         ["实测视觉色板", palette_str],
         struct_row,
         mat_row,
-        cam_row,
     ]
     notes = _category_redlines(cat, blob)
 
     if is_3d_or_design:
         orig_prompt = (
-            f"请以「{title}」为视觉与工艺标杆，生成/实现同级别质感与空间秩序的{cat_cn}作品（或对应 3D/网页展板）。\n\n"
-            f"【核心参考】{description or title}\n"
-            f"【实测色板】{palette_str}\n"
-            f"【{struct_row[0]}】{struct_row[1]}\n"
-            f"【{mat_row[0]}】{mat_row[1]}\n"
-            f"【{cam_row[0]}】{cam_row[1]}\n"
-            f"【参考原站】{source_url}"
+            f"{wf_block}\n\n"
+            f"【视觉与工艺标杆 · {title}】\n"
+            f"- 核心参考：{description or title}\n"
+            f"- {struct_row[0]}：{struct_row[1]}\n"
+            f"- {mat_row[0]}：{mat_row[1]}\n"
+            f"- {cam_row[0]}：{cam_row[1]}\n"
+            f"- 参考原站：{source_url}"
         )
     else:
         orig_prompt = (
-            f"请参考「{title}」的设计语言与交互工程标准，完成一个高完成度的{cat_cn}实现。\n\n"
-            f"【核心定位】{description or title}\n"
-            f"【实测色板】{palette_str}\n"
-            f"【{struct_row[0]}】{struct_row[1]}\n"
-            f"【{mat_row[0]}】{mat_row[1]}\n"
-            f"【{cam_row[0]}】{cam_row[1]}"
+            f"{wf_block}\n\n"
+            f"【实现参考 · {title}】\n"
+            f"- 核心定位：{description or title}\n"
+            f"- {struct_row[0]}：{struct_row[1]}\n"
+            f"- {mat_row[0]}：{mat_row[1]}\n"
+            f"- {cam_row[0]}：{cam_row[1]}"
         )
 
     return {
@@ -2833,7 +3031,7 @@ def main():
     parser = argparse.ArgumentParser(description="Daily 15-item updater for 东东设计万物 (13 AI dynamic multi-model + 2 Design/3D, anti-reskin, 1 anim + 5 work photos)")
     parser.add_argument("--ai-quota", type=int, default=int(os.environ.get("AI_QUOTA", "13")), help="Cutting-edge AI works per run (default: 13)")
     parser.add_argument("--design-quota", type=int, default=int(os.environ.get("DESIGN_QUOTA", "2")), help="High-quality World Design / 3D works per run (default: 2)")
-    parser.add_argument("--max-items", type=int, default=int(os.environ.get("MAX_FEED_ITEMS", "180")), help="Rolling daily archive cap (default: 180)")
+    parser.add_argument("--max-items", type=int, default=int(os.environ.get("MAX_FEED_ITEMS", "600")), help="Rolling daily archive cap (default: 600)")
     parser.add_argument("--skip-if-today", action="store_true", help="Exit cleanly if items for today (Asia/Shanghai) were already ingested")
     parser.add_argument("--replace-today", action="store_true", help="Replace today's (Asia/Shanghai) existing batch cleanly with a fresh 15-work batch")
     parser.add_argument("--enrich-all", action="store_true", help="Backfill real Design DNA & executable Agent Prompts for existing daily-feed.json items")
@@ -2942,12 +3140,16 @@ def main():
     def ingest_track(pool, quota, label, enforce_distinct_cats=False):
         added = []
         used_cats = set()
+        web_ingested = 0
         for pass_num in (1, 2):
             for cand in pool:
                 if len(added) >= quota:
                     break
                 if enforce_distinct_cats and pass_num == 1 and cand["category"] in used_cats:
                     continue
+                if cand.get("track") == "ai" and cand.get("category") == "web":
+                    if web_ingested >= 1 or not is_elite_web_candidate(cand):
+                        continue
                 ukeys = canonical_url_keys(cand.get("url"))
                 if cand.get("canonicalId"):
                     ukeys.append(cand["canonicalId"].lower())
@@ -2999,6 +3201,8 @@ def main():
                     seen_urls.add(k)
                 seen_titles.add(t)
                 used_cats.add(cand["category"])
+                if cand["category"] == "web":
+                    web_ingested += 1
                 if not cand_arch.startswith("unique:"):
                     today_archs.add(cand_arch)
                     recent_7d_arch[cand_arch] = recent_7d_arch.get(cand_arch, 0) + 1
