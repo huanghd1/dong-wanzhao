@@ -5,8 +5,8 @@
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2026-12-16T18:01:48+08:00",
-  "lastRunSummary": "2026-12-16 自动新增 14 部（顶尖 AI 12 部：含游戏 3 部 / Claude 4 部 · DeepSeek V4.1 Flash (1214) / GPT-6.3 Astra / Gemini 4 Neon / WebGPU / Three.js 3D，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 84 张）",
+  "lastUpdatedAt": "2026-12-16T18:14:13+08:00",
+  "lastRunSummary": "2026-12-16 自动新增 15 部（顶尖 AI 13 部：含游戏 1 部 / Claude 6 部 · Gemini 4 Neon / Kimi K3.1 Pro / GPT-6.2 Sol / Claude Opus 5.5，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -19,101 +19,13 @@
       "id": "dy-20261216-291",
       "key": "DY-291",
       "type": "daily",
-      "category": "render",
-      "routedViews": [
-        "daily",
-        "awards"
-      ],
-      "discoveredDate": "2026-12-16",
-      "title": "Characters",
-      "domain": "每日精选 / 3D 渲染 · BlenderArtists Hall of Fame",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "3D 渲染",
-        "Blender 殿堂",
-        "286 Likes"
-      ],
-      "essence": "Hi everyone! I want to post some of my artwork i did in blender last time. I switched to blender for around one year now. I really like blender especially for its modifiers like bevel workfl",
-      "dna": [
-        [
-          "工具与复刻工作流",
-          "Blender MCP / Claude Fable 5.2 × Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）"
-        ],
-        [
-          "实测视觉色板",
-          "中性光影层次 · 主底 #82868F / 深墨 #242025 / 辅色 #CAC9C7 / 辅色 #504F55 / 辅色 #323238"
-        ],
-        [
-          "3D 场景与建模结构",
-          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（286 Likes 殿堂高赞）"
-        ],
-        [
-          "渲染材质与布光层次",
-          "主光 + 边缘轮廓光 + 柔和环境补光三层布光，表面叠加微尺度纹理与物理高光衰减"
-        ]
-      ],
-      "notes": [
-        "3D 渲染必须建立清晰主光/轮廓光/环境补光三层布光，避免全局均匀亮光破坏立体纵深与空气透视",
-        "程序化资产（如 Geometry Nodes/散射群组）需加入微尺度随机扰动与表面磨损 Roughness 贴图，消除机械重复感",
-        "构图严格遵循三分法或等轴测呼吸留白，确保前景/中景/背景层次分明且聚焦核心主体"
-      ],
-      "notesLabel": "设计精髓 & 避坑",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Blender MCP / Claude Fable 5.2（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #82868F / 深墨 #242025 / 辅色 #CAC9C7 / 辅色 #504F55 / 辅色 #323238），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 通过 Blender MCP / bpy 脚本程序化建出主体几何与 1–2mm 真实硬表面倒角，拆分独立材质槽并烘焙法线/AO 贴图；\n  3. [质感去塑料打磨] 架设三点影棚光 + HDRI 环境反射 + ACES Filmic 色调映射，赋予真实 Roughness 微表面磨损与接触阴影，彻底杜绝塑料感；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【视觉与工艺标杆 · Characters】\n- 核心参考：Hi everyone! I want to post some of my artwork i did in blender last time. I switched to blender for around one year now. I really like blender especially for its modifiers like bevel workfl\n- 3D 场景与建模结构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（286 Likes 殿堂高赞）\n- 渲染材质与布光层次：主光 + 边缘轮廓光 + 柔和环境补光三层布光，表面叠加微尺度纹理与物理高光衰减\n- 镜头焦点与氛围：浅景深与空气透视聚焦视觉核心，确保暗部保留细节、高光不过曝\n- 参考原站：https://blenderartists.org/t/characters/1205934",
-      "sourceUrl": "https://blenderartists.org/t/characters/1205934",
-      "updatedAt": 1797415177161,
-      "refs": [
-        {
-          "title": "Characters · 动态全览展映",
-          "tag": "动态展映",
-          "src": "./assets/refs/daily-20261216-291-r1759-1.webp",
-          "caption": "由同一作品 5 张 BlenderArtists Hall of Fame 高清作品图合成的平滑推镜动态展映。"
-        },
-        {
-          "title": "Characters · 主视觉英雄视角",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-291-r1759-2.jpg",
-          "caption": "BlenderArtists Hall of Fame 精选主视觉，呈现作品整体体量、比例与光影氛围。"
-        },
-        {
-          "title": "Characters · 核心形态与立面视角",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-291-r1759-3.jpg",
-          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
-        },
-        {
-          "title": "Characters · 材质纹理与工艺细部",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-291-r1759-4.jpg",
-          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
-        },
-        {
-          "title": "Characters · 空间纵深与环境关系",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-291-r1759-5.jpg",
-          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
-        },
-        {
-          "title": "Characters · 多维视角与创作拆解",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-291-r1759-6.jpg",
-          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
-        }
-      ],
-      "archetype": "unique:render"
-    },
-    {
-      "id": "dy-20261216-292",
-      "key": "DY-292",
-      "type": "daily",
       "category": "industrial",
       "routedViews": [
         "daily",
         "awards"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "\"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview",
+      "title": "Asko packs clothes washing, drying, ironing and storing into 0.76 square metres",
       "domain": "每日精选 / 工业设计 · Dezeen Design",
       "status": "backlog",
       "priority": 1,
@@ -123,19 +35,19 @@
         "Dezeen",
         "单品精品"
       ],
-      "essence": "On his first trip to London since succeeding Tim Cook as Apple CEO, John Ternus sat down with Dezeen for an interview at the recently opened Apple Music Hall in Battersea Power Station. The post \"Ther",
+      "essence": "Swedish appliances brand Asko has developed a new laundry system that integrates all the stages of caring for clothes into one compact footprint. The post Asko packs clothes washing, drying, ironing a",
       "dna": [
         [
           "工具与复刻工作流",
-          "Blender MCP / Claude Fable 5.2 × WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI"
+          "Blender MCP / Claude Fable 5.2 × Blender 4.x (bpy/Cycles PBR) + Three.js 展板查看器（可选 HDRI 影棚与 70–100mm 长焦零畸变镜头）"
         ],
         [
           "实测视觉色板",
-          "中性光影层次 · 主底 #FAFAFC / 深墨 #240C0A / 核心强调 #86331B / 辅色 #B6BACB / 辅色 #7D9ECB"
+          "中性光影层次 · 主底 #A59587 / 高光/文字 #DCD9D5 / 核心强调 #BDA894 / 辅色 #1E1C19 / 辅色 #8C7C6E"
         ],
         [
           "工业造型与硬表面结构",
-          "WebAudio 实时声音合成 + 触感按键光影与声画帧级同步"
+          "3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动"
         ],
         [
           "PBR 材质与影棚布光",
@@ -148,328 +60,140 @@
         "主体底部必须保留细腻接触阴影（Contact Shadow），接缝、铭牌、按键与内部光学结构需建出真实几何细节"
       ],
       "notesLabel": "设计精髓 & 避坑",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Blender MCP / Claude Fable 5.2（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #FAFAFC / 深墨 #240C0A / 核心强调 #86331B / 辅色 #B6BACB / 辅色 #7D9ECB），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应；\n  3. [质感去塑料打磨] 界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【视觉与工艺标杆 · \"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview】\n- 核心参考：On his first trip to London since succeeding Tim Cook as Apple CEO, John Ternus sat down with Dezeen for an interview at the recently opened Apple Music Hall in Battersea Power Station. The post \"Ther\n- 工业造型与硬表面结构：WebAudio 实时声音合成 + 触感按键光影与声画帧级同步\n- PBR 材质与影棚布光：区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光\n- 展板四机位规范：70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底\n- 参考原站：https://www.dezeen.com/2026/12/15/no-end-in-sight-for-iphone-apple-ceo-dezeen-exclusive-interview/",
-      "sourceUrl": "https://www.dezeen.com/2026/12/15/no-end-in-sight-for-iphone-apple-ceo-dezeen-exclusive-interview/",
-      "updatedAt": 1797415176161,
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Blender MCP / Claude Fable 5.2（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Blender 4.x (bpy/Cycles PBR) + Three.js 展板查看器（可选 HDRI 影棚与 70–100mm 长焦零畸变镜头）\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #A59587 / 高光/文字 #DCD9D5 / 核心强调 #BDA894 / 辅色 #1E1C19 / 辅色 #8C7C6E），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 严格按真实工业/建筑尺度建模，做出分缝线、倒角、内部结构与自然材质过渡，避免低模圆润失真；\n  3. [质感去塑料打磨] 使用长焦机位 + 定向柔光/窄条反光板勾勒金属与玻璃高光渐变，保留细腻地面接触阴影与负空间呼吸感；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【视觉与工艺标杆 · Asko packs clothes washing, drying, ironing and storing into 0.76 square metres】\n- 核心参考：Swedish appliances brand Asko has developed a new laundry system that integrates all the stages of caring for clothes into one compact footprint. The post Asko packs clothes washing, drying, ironing a\n- 工业造型与硬表面结构：3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n- PBR 材质与影棚布光：区分金属拉丝/阳极氧化/Clearcoat 车漆/哑光塑胶独立 Roughness 通道，配窄条硬光勾勒轮廓高光\n- 展板四机位规范：70–100mm 等效长焦零畸变：前 3/4 英雄角 → 微距细节特写 → 侧视/正视剪影 → 接触阴影收底\n- 参考原站：https://www.dezeen.com/2026/12/16/asko-scandinavian-laundry-care/",
+      "sourceUrl": "https://www.dezeen.com/2026/12/16/asko-scandinavian-laundry-care/",
+      "updatedAt": 1797415929039,
       "refs": [
         {
-          "title": "\"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview · 动态全览展映",
+          "title": "Asko packs clothes washing, drying, ironing and storing into 0.76 square metres · 动态全览展映",
           "tag": "动态展映",
-          "src": "./assets/refs/daily-20261216-292-r1759-1.webp",
+          "src": "./assets/refs/daily-20261216-291-r1812-1.webp",
           "caption": "由同一作品 5 张 Dezeen Design 高清作品图合成的平滑推镜动态展映。"
         },
         {
-          "title": "\"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview · 主视觉英雄视角",
+          "title": "Asko packs clothes washing, drying, ironing and storing into 0.76 square metres · 主视觉英雄视角",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-292-r1759-2.jpg",
+          "src": "./assets/refs/daily-20261216-291-r1812-2.jpg",
           "caption": "Dezeen Design 精选主视觉，呈现作品整体体量、比例与光影氛围。"
         },
         {
-          "title": "\"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview · 核心形态与立面视角",
+          "title": "Asko packs clothes washing, drying, ironing and storing into 0.76 square metres · 核心形态与立面视角",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-292-r1759-3.jpg",
+          "src": "./assets/refs/daily-20261216-291-r1812-3.jpg",
           "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
         },
         {
-          "title": "\"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview · 材质纹理与工艺细部",
+          "title": "Asko packs clothes washing, drying, ironing and storing into 0.76 square metres · 材质纹理与工艺细部",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-292-r1759-4.jpg",
+          "src": "./assets/refs/daily-20261216-291-r1812-4.jpg",
           "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
         },
         {
-          "title": "\"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview · 空间纵深与环境关系",
+          "title": "Asko packs clothes washing, drying, ironing and storing into 0.76 square metres · 空间纵深与环境关系",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-292-r1759-5.jpg",
+          "src": "./assets/refs/daily-20261216-291-r1812-5.jpg",
           "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
         },
         {
-          "title": "\"There’s no end in sight for iPhone\" Apple CEO tells Dezeen in exclusive interview · 多维视角与创作拆解",
+          "title": "Asko packs clothes washing, drying, ironing and storing into 0.76 square metres · 多维视角与创作拆解",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-292-r1759-6.jpg",
+          "src": "./assets/refs/daily-20261216-291-r1812-6.jpg",
           "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
         }
       ],
       "archetype": "unique:industrial"
     },
     {
-      "id": "dy-20261216-293",
-      "key": "DY-293",
+      "id": "dy-20261216-292",
+      "key": "DY-292",
       "type": "daily",
-      "category": "game",
-      "modelFamily": "other",
-      "modelName": "DeepSeek V4.1 Flash (1214)",
+      "category": "render",
       "routedViews": [
         "daily",
-        "games",
-        "othermodel"
+        "awards"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "Cozy Isometric Farm Game",
-      "domain": "每日精选 / 游戏 · VibeFather",
+      "title": "UFO Chase",
+      "domain": "每日精选 / 3D 渲染 · BlenderArtists Hall of Fame",
       "status": "backlog",
       "priority": 1,
       "starred": false,
       "labels": [
-        "游戏",
-        "DeepSeek V4.1 Flash (1214)",
-        "VibeFather"
+        "3D 渲染",
+        "Blender 殿堂",
+        "270 Likes"
       ],
-      "essence": "Grow a tiny garden through gentle days, with every crop and coin saved in your browser.",
+      "essence": "Hello everyone, I’m super happy to present my last personal project ! Thumbail UFO_Chase_thumb 1706×1706 820 KB UFO_Chase 3840×1706 1.13 MB Wireframe UFO_Chase_Wire 3840×1706 1.27 MB Wirefra",
       "dna": [
         [
           "工具与复刻工作流",
-          "DeepSeek V4.1 Flash (1214) × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+          "Blender MCP / Claude Fable 5.2 × Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）"
         ],
         [
-          "核心色板",
-          "parchment #F6EFD8 / cream #FFF9EA / forest_ink #304032 / pine #2F5D50 / moss #6E9B61 / new_leaf #A8C686"
+          "实测视觉色板",
+          "中性光影层次 · 主底 #525553 / 高光/文字 #C4DACE / 辅色 #273936 / 辅色 #1A2324 / 辅色 #7A7A72"
         ],
         [
-          "字体体系",
-          "Fraunces（600/700） · Nunito Sans（400/600/700/800）"
+          "3D 场景与建模结构",
+          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（270 Likes 殿堂高赞）"
         ],
         [
-          "核心结构与交互",
-          "Build [BRAND], an original, self-contained isometric farming game set in [SETTING]. The playable farm is [FARM_NAME]. Use the three crop names in [CROPS] and call the soft cur"
+          "渲染材质与布光层次",
+          "主光 + 边缘轮廓光 + 柔和环境补光三层布光，表面叠加微尺度纹理与物理高光衰减"
         ]
       ],
       "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+        "3D 渲染必须建立清晰主光/轮廓光/环境补光三层布光，避免全局均匀亮光破坏立体纵深与空气透视",
+        "程序化资产（如 Geometry Nodes/散射群组）需加入微尺度随机扰动与表面磨损 Roughness 贴图，消除机械重复感",
+        "构图严格遵循三分法或等轴测呼吸留白，确保前景/中景/背景层次分明且聚焦核心主体"
       ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：DeepSeek V4.1 Flash (1214)（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（parchment #F6EFD8 / cream #FFF9EA / forest_ink #304032 / pine #2F5D50 / moss #6E9B61 / new_leaf #A8C686），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Cozy Isometric Farm Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], an original, self-contained isometric farming game set in [SETTING]. The playable farm is [FARM_NAME]. Use the three crop names in [CROPS] and call the soft currency [CURRENCY]. The first screen is the game itself, not a landing page: a code-drawn 6×6 SVG plot, four working tools, a seed shop, a player-controlled day cycle, and automatic local progress. Keep every string, crop definition, default value, notification, and label in src/content.ts. Rewrite all default-specific names, visual details, and copy when the variables change while preserving the mechanics and composition.\n\n- Audience: Casual players who want a calm two-minute farming session, and creators or developers who want an original browser game they can reskin without setting up a backend.\n- Goal: Make the complete till → plant → water → end day → harvest → buy seeds loop immediately playable with mouse, touch, or keyboard, then persist every meaningful state change locally so returning players can continue.\n- Tone: Warm, patient, lightly whimsical, and tactile. Use concise friendly instructions and satisfying visual feedback, never competitive pressure, real-money language, or childish mascot copy.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/cozy-isometric-farm-game",
-      "updatedAt": 1797415177161,
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Blender MCP / Claude Fable 5.2（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #525553 / 高光/文字 #C4DACE / 辅色 #273936 / 辅色 #1A2324 / 辅色 #7A7A72），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 通过 Blender MCP / bpy 脚本程序化建出主体几何与 1–2mm 真实硬表面倒角，拆分独立材质槽并烘焙法线/AO 贴图；\n  3. [质感去塑料打磨] 架设三点影棚光 + HDRI 环境反射 + ACES Filmic 色调映射，赋予真实 Roughness 微表面磨损与接触阴影，彻底杜绝塑料感；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【视觉与工艺标杆 · UFO Chase】\n- 核心参考：Hello everyone, I’m super happy to present my last personal project ! Thumbail UFO_Chase_thumb 1706×1706 820 KB UFO_Chase 3840×1706 1.13 MB Wireframe UFO_Chase_Wire 3840×1706 1.27 MB Wirefra\n- 3D 场景与建模结构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染（270 Likes 殿堂高赞）\n- 渲染材质与布光层次：主光 + 边缘轮廓光 + 柔和环境补光三层布光，表面叠加微尺度纹理与物理高光衰减\n- 镜头焦点与氛围：浅景深与空气透视聚焦视觉核心，确保暗部保留细节、高光不过曝\n- 参考原站：https://blenderartists.org/t/ufo-chase/1648126",
+      "sourceUrl": "https://blenderartists.org/t/ufo-chase/1648126",
+      "updatedAt": 1797415928039,
       "refs": [
         {
-          "title": "Cozy Isometric Farm Game · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-293-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+          "title": "UFO Chase · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20261216-292-r1812-1.webp",
+          "caption": "由同一作品 5 张 BlenderArtists Hall of Fame 高清作品图合成的平滑推镜动态展映。"
         },
         {
-          "title": "Cozy Isometric Farm Game · 首屏与主视觉",
+          "title": "UFO Chase · 主视觉英雄视角",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-293-r1759-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+          "src": "./assets/refs/daily-20261216-292-r1812-2.jpg",
+          "caption": "BlenderArtists Hall of Fame 精选主视觉，呈现作品整体体量、比例与光影氛围。"
         },
         {
-          "title": "Cozy Isometric Farm Game · 核心场景与版式",
+          "title": "UFO Chase · 核心形态与立面视角",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-293-r1759-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+          "src": "./assets/refs/daily-20261216-292-r1812-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
         },
         {
-          "title": "Cozy Isometric Farm Game · 实机交互与玩法",
+          "title": "UFO Chase · 材质纹理与工艺细部",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-293-r1759-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+          "src": "./assets/refs/daily-20261216-292-r1812-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
         },
         {
-          "title": "Cozy Isometric Farm Game · 光影动效与高潮",
+          "title": "UFO Chase · 空间纵深与环境关系",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-293-r1759-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+          "src": "./assets/refs/daily-20261216-292-r1812-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
         },
         {
-          "title": "Cozy Isometric Farm Game · 完整闭环与细节",
+          "title": "UFO Chase · 多维视角与创作拆解",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-293-r1759-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+          "src": "./assets/refs/daily-20261216-292-r1812-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
         }
       ],
-      "canonicalId": "vf:cozy-isometric-farm-game",
-      "archetype": "unique:game"
+      "archetype": "unique:render"
     },
     {
-      "id": "dy-20261216-294",
-      "key": "DY-294",
-      "type": "daily",
-      "category": "design",
-      "modelFamily": "other",
-      "modelName": "GPT-6.3 Astra",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-16",
-      "title": "Stop-Motion Clay Kitchen Studio",
-      "domain": "每日精选 / 设计 · VibeFather",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "设计",
-        "GPT-6.3 Astra",
-        "VibeFather"
-      ],
-      "essence": "Tactile Three.js matte-clay miniature kitchen stop-motion film studio with 12fps stepped cadence toggle, rising clay steam, foley audio.",
-      "dna": [
-        [
-          "工具与复刻工作流",
-          "GPT-6.3 Astra × WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI"
-        ],
-        [
-          "核心色板",
-          "studio_espresso #191512 / walnut_deck #251F1B / terracotta_glaze #E06A4B / lantern_honey #F5BE58 / matcha_sage #86A873 / bisque_cream #F7F1E7"
-        ],
-        [
-          "字体体系",
-          "Fraunces（500/600/700） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（400/500）"
-        ],
-        [
-          "核心结构与交互",
-          "Build an irresistibly charming, museum-miniature Three.js Stop-Motion Clay Kitchen Studio for [STUDIO_NAME], shooting '[SHORT_TITLE]' ('[CADENCE_LABEL]', '[AUDIO_LABEL]'). Sta"
-        ]
-      ],
-      "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GPT-6.3 Astra（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI\n- 视觉去塑料红线：严格遵循色板（studio_espresso #191512 / walnut_deck #251F1B / terracotta_glaze #E06A4B / lantern_honey #F5BE58 / matcha_sage #86A873 / bisque_cream #F7F1E7），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应；\n  3. [质感去塑料打磨] 界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Stop-Motion Clay Kitchen Studio\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild an irresistibly charming, museum-miniature Three.js Stop-Motion Clay Kitchen Studio for [STUDIO_NAME], shooting '[SHORT_TITLE]' ('[CADENCE_LABEL]', '[AUDIO_LABEL]'). Stage a cozy warm-lit tabletop miniature stop-motion film set (`#1D1815` warm studio dark backdrop framing a sunlit terracotta & cedar miniature ramen kitchen diorama on a dark walnut animation stage): (1) **Hand-Sculpted Procedural Matte Clay Diorama** — generate a procedural fingerprint & subtle clay-grain bump/roughness `CanvasTexture` applied across lovingly composed Three.js clay forms: warm hand-molded cedar counter, speckled ceramic ramen pot on a glowing ember burner, swirled golden clay noodles, halved soft-boiled egg with bright yolk, chopped green scallion rings, stacked bamboo dumpling steamer with lid wiggle, tiny porcelain sake & chili bottles, hanging warm translucent paper lanterns swaying gently, tiled bistro backsplash, and an expressive articulated miniature clay chef (rounded chef toque, rosy cheeks, whisk/ladle arm stirring and chopping on a clay board!); (2) **Authentic `12fps Stepped Stop-Motion` Cadence Switch** — toggle live between `12fps Claymation` (quantizing animation clock\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/stop-motion-clay-kitchen-studio",
-      "updatedAt": 1797415176161,
-      "refs": [
-        {
-          "title": "Stop-Motion Clay Kitchen Studio · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-294-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Stop-Motion Clay Kitchen Studio · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-294-r1759-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Stop-Motion Clay Kitchen Studio · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-294-r1759-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Stop-Motion Clay Kitchen Studio · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-294-r1759-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Stop-Motion Clay Kitchen Studio · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-294-r1759-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Stop-Motion Clay Kitchen Studio · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-294-r1759-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:stop-motion-clay-kitchen-studio",
-      "archetype": "unique:design"
-    },
-    {
-      "id": "dy-20261216-295",
-      "key": "DY-295",
-      "type": "daily",
-      "category": "design",
-      "modelFamily": "other",
-      "modelName": "DeepSeek V4.1 Flash (1214)",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-16",
-      "title": "Daily Tarot Reading Page",
-      "domain": "每日精选 / 设计 · VibeFather",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "设计",
-        "DeepSeek V4.1 Flash (1214)",
-        "VibeFather"
-      ],
-      "essence": "Shuffle an original deck, reveal a daily reading, and save a shareable card.",
-      "dna": [
-        [
-          "工具与复刻工作流",
-          "DeepSeek V4.1 Flash (1214) × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
-        ],
-        [
-          "核心色板",
-          "midnight_ink #0C0B12 / raised_aubergine #17131E / soft_plum #241A29 / parchment #F2E8D5 / muted_lavender #B9ACBE / antique_gold #D5B77D"
-        ],
-        [
-          "字体体系",
-          "Cormorant Garamond（500/600） · Manrope（400/500/600/700）"
-        ],
-        [
-          "核心结构与交互",
-          "Build a polished single-page tarot reading toy for the invented brand [BRAND], using the original six-card [DECK_NAME]. The default invitation is '[TAGLINE]' for [AUDIENCE], w"
-        ]
-      ],
-      "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：DeepSeek V4.1 Flash (1214)（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（midnight_ink #0C0B12 / raised_aubergine #17131E / soft_plum #241A29 / parchment #F2E8D5 / muted_lavender #B9ACBE / antique_gold #D5B77D），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Daily Tarot Reading Page\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a polished single-page tarot reading toy for the invented brand [BRAND], using the original six-card [DECK_NAME]. The default invitation is '[TAGLINE]' for [AUDIENCE], with reflections centered on [REFLECTION_FOCUS]. Visitors shuffle a tactile fan of card backs, reveal either a persistent daily card or a three-card past-present-future spread, read original upright or reversed interpretations, and download a canvas-rendered share image. This is an original symbolic deck, not a reproduction of a traditional or commercial tarot deck.\n\n- Audience: The primary audience is [AUDIENCE]: adults who enjoy beautiful interactive objects, journaling prompts, and a brief daily ritual. It also suits designers and creators adapting the format for affirmations, oracle cards, or creative reflection. No prior tarot knowledge is expected.\n- Goal: Get a first-time visitor from an intriguing visual deck to a complete, understandable reading in two deliberate actions. Make the daily card stable across reloads for the visitor's local day, make three-card readings freely repeatable, and provide a useful downloaded keepsake while keeping every interaction private and client-side.\n- Tone: Quiet, poe\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/daily-tarot-reading-page",
-      "updatedAt": 1797415175161,
-      "refs": [
-        {
-          "title": "Daily Tarot Reading Page · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-295-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Daily Tarot Reading Page · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-295-r1759-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Daily Tarot Reading Page · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-295-r1759-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Daily Tarot Reading Page · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-295-r1759-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Daily Tarot Reading Page · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-295-r1759-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Daily Tarot Reading Page · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-295-r1759-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:daily-tarot-reading-page",
-      "archetype": "card_deck"
-    },
-    {
-      "id": "dy-20261216-296",
-      "key": "DY-296",
+      "id": "dy-20261216-293",
+      "key": "DY-293",
       "type": "daily",
       "category": "design",
       "modelFamily": "other",
@@ -480,7 +204,7 @@
         "othermodel"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "Mechanical Split Flap Departure Board",
+      "title": "Guitar Chord Voicing & CAGED Lab",
       "domain": "每日精选 / 设计 · VibeFather",
       "status": "backlog",
       "priority": 2,
@@ -490,7 +214,7 @@
         "Gemini 4 Neon",
         "VibeFather"
       ],
-      "essence": "Tactile vintage 3D split-flap departure board with cascading hinged letter flips, procedural Web Audio clatter, and custom board composer.",
+      "essence": "Tactile interactive rosewood fretboard with Web Audio Karplus-Strong nylon/steel guitar strum playback, CAGED zones, and voicing library.",
       "dna": [
         [
           "工具与复刻工作流",
@@ -498,15 +222,15 @@
         ],
         [
           "核心色板",
-          "gallery_wall_warm_slate #141619 / anodized_chassis_black #0B0C0E / flap_tile_charcoal #1D2024 / transit_ivory_ink #F4F1E8 / signal_flap_amber #E8A229 / status_flap_crimson #D94032"
+          "spruce_soundboard_paper #F7F3EB / rosewood_fretboard #2A1D19 / root_terracotta #D44D27 / third_teal #1C7C7D / seventh_ochre #C88A1E / walnut_ink #1C1917"
         ],
         [
           "字体体系",
-          "Oswald（500/600/700） · Inter（400/500/600） · JetBrains Mono（400/500/600）"
+          "Fraunces（500/600/700） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（400/500/600）"
         ],
         [
           "核心结构与交互",
-          "A tactile vintage 3D mechanical split-flap departure and message board ([BRAND], initial preset '[DEFAULT_STATION]', housing finish '[DEFAULT_FRAME]'). Features realistic casc"
+          "A tactile interactive guitar chord voicing & CAGED fretboard laboratory ([BRAND], default '[DEFAULT_KEY]', '[TONE_MODE]', '[TAGLINE_NOTE]'). Pairs a daylight luthier-bench aes"
         ]
       ],
       "notes": [
@@ -515,182 +239,274 @@
         "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
       ],
       "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Gemini 4 Neon（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI\n- 视觉去塑料红线：严格遵循色板（gallery_wall_warm_slate #141619 / anodized_chassis_black #0B0C0E / flap_tile_charcoal #1D2024 / transit_ivory_ink #F4F1E8 / signal_flap_amber #E8A229 / status_flap_crimson #D94032），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应；\n  3. [质感去塑料打磨] 界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Mechanical Split Flap Departure Board\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA tactile vintage 3D mechanical split-flap departure and message board ([BRAND], initial preset '[DEFAULT_STATION]', housing finish '[DEFAULT_FRAME]'). Features realistic cascading 3D hinged character drum animations, procedural Web Audio mechanical flap clatter, 6 curated animated board themes, custom 6×22 board composer with color flaps, localStorage saved boards, and Fullscreen Kiosk mode.\n\n- Audience: Industrial design lovers, studios, cafes, creative technologists, and frontend enthusiasts looking for an iconic kinetic typography display.\n- Goal: Create an immediately hypnotic mechanical flip-board that makes visitors grin the moment they click a preset and hear/watch 132 hinged tiles cascade into place.\n- Tone: Midcentury European railway terminal hardware — milled dark aluminum bezel, precision split hinge gap, warm ivory condensed transit typography, and crisp anodized toggle switches.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/mechanical-split-flap-departure-board",
-      "updatedAt": 1797415174161,
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Gemini 4 Neon（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI\n- 视觉去塑料红线：严格遵循色板（spruce_soundboard_paper #F7F3EB / rosewood_fretboard #2A1D19 / root_terracotta #D44D27 / third_teal #1C7C7D / seventh_ochre #C88A1E / walnut_ink #1C1917），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应；\n  3. [质感去塑料打磨] 界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Guitar Chord Voicing & CAGED Lab\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA tactile interactive guitar chord voicing & CAGED fretboard laboratory ([BRAND], default '[DEFAULT_KEY]', '[TONE_MODE]', '[TAGLINE_NOTE]'). Pairs a daylight luthier-bench aesthetic with a playable 15-fret interactive SVG rosewood neck, native Web Audio Karplus-Strong guitar string synthesis (downstroke/upstroke/arpeggio), CAGED color-coded zone explorer, reverse fret-click chord identifier, and a playable localStorage Chord Progression Strip.\n\n- Audience: Guitarists, songwriters, music educators, jazz/neo-soul learners, and browser music-tool enthusiasts.\n- Goal: Make guitar harmony immediately audible and visual in a single clutter-free studio screen — click any chord or fret and hear lush plucked strings vibrate in real time.\n- Tone: Warm daylight acoustic luthier studio — spruce parchment surface, dark rosewood fingerboard realism, brass fret precision, and color-coded interval clarity.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/guitar-chord-voicing-caged-lab",
+      "updatedAt": 1797415929039,
       "refs": [
         {
-          "title": "Mechanical Split Flap Departure Board · 动态实机录屏",
+          "title": "Guitar Chord Voicing & CAGED Lab · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-296-r1759-1.webp",
+          "src": "./assets/refs/daily-20261216-293-r1812-1.webp",
           "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Mechanical Split Flap Departure Board · 首屏与主视觉",
+          "title": "Guitar Chord Voicing & CAGED Lab · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-296-r1759-2.jpg",
+          "src": "./assets/refs/daily-20261216-293-r1812-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Mechanical Split Flap Departure Board · 核心场景与版式",
+          "title": "Guitar Chord Voicing & CAGED Lab · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-296-r1759-3.jpg",
+          "src": "./assets/refs/daily-20261216-293-r1812-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Mechanical Split Flap Departure Board · 实机交互与玩法",
+          "title": "Guitar Chord Voicing & CAGED Lab · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-296-r1759-4.jpg",
+          "src": "./assets/refs/daily-20261216-293-r1812-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Mechanical Split Flap Departure Board · 光影动效与高潮",
+          "title": "Guitar Chord Voicing & CAGED Lab · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-296-r1759-5.jpg",
+          "src": "./assets/refs/daily-20261216-293-r1812-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Mechanical Split Flap Departure Board · 完整闭环与细节",
+          "title": "Guitar Chord Voicing & CAGED Lab · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-296-r1759-6.jpg",
+          "src": "./assets/refs/daily-20261216-293-r1812-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:mechanical-split-flap-departure-board",
-      "archetype": "unique:design"
+      "canonicalId": "vf:guitar-chord-voicing-caged-lab",
+      "archetype": "music_synth"
     },
     {
-      "id": "dy-20261216-297",
-      "key": "DY-297",
-      "type": "daily",
-      "category": "game",
-      "modelFamily": "other",
-      "modelName": "WebGPU / Three.js 3D",
-      "routedViews": [
-        "daily",
-        "games",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-16",
-      "title": "foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host",
-      "domain": "每日精选 / 游戏 · GitHub ★9240",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "WebGPU / Three.js 3D",
-        "GitHub ★9240"
-      ],
-      "essence": "GitHub 高星开源实机项目（★9240 · AlkaidLab/foundation-sunshine）：Sunshine fork: an enhanced sunshine, a self-hosted game streaming host for Moonlight with HDR10/HDR Vivid, virtual displays, advanced audio, optimized",
-      "dna": [
-        [
-          "工具与复刻工作流",
-          "WebGPU / Three.js 3D × WebGL2 / WebGPU + 自定义 GLSL/WGSL Fragment Shader + Three.js Post-Processing (ACES Filmic + Bloom 限幅)"
-        ],
-        [
-          "实测视觉色板",
-          "高明度明快 · 主底 #E5DEFE / 深墨 #020208 / 核心强调 #495180 / 辅色 #292533 / 辅色 #D5CFE6"
-        ],
-        [
-          "核心架构与交互",
-          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线"
-        ],
-        [
-          "字体与信息密度",
-          "等宽数据字体（tabular-nums）+ 1px 细线分层 + 明度阶梯替代重阴影卡片"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：WebGPU / Three.js 3D（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebGL2 / WebGPU + 自定义 GLSL/WGSL Fragment Shader + Three.js Post-Processing (ACES Filmic + Bloom 限幅)\n- 视觉去塑料红线：严格遵循色板（高明度明快 · 主底 #E5DEFE / 深墨 #020208 / 核心强调 #495180 / 辅色 #292533 / 辅色 #D5CFE6），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 手写全屏/网格自定义着色器（SDF 几何、物理光照 BRDF、折射/体积雾或流体步进），将关键光学参数暴露为实时调控面板；\n  3. [质感去塑料打磨] 启用 sRGB 线性工作流与 ACES Filmic ToneMapping，加入微噪点胶片颗粒与暗部细节保留，严禁过曝死白与廉价荧光塑料色；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【实现参考 · foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host】\n- 核心定位：GitHub 高星开源实机项目（★9240 · AlkaidLab/foundation-sunshine）：Sunshine fork: an enhanced sunshine, a self-hosted game streaming host for Moonlight with HDR10/HDR Vivid, virtual displays, advanced audio, optimized\n- 核心架构与交互：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线\n- 字体与信息密度：等宽数据字体（tabular-nums）+ 1px 细线分层 + 明度阶梯替代重阴影卡片\n- 体验闭环与性能：零多余装饰、操作即时反馈 ≤ 100ms，兼顾桌面高密度与移动端可读性",
-      "sourceUrl": "https://github.com/AlkaidLab/foundation-sunshine",
-      "updatedAt": 1797415173161,
-      "refs": [
-        {
-          "title": "foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host · 动态全览展映",
-          "tag": "动态展映",
-          "src": "./assets/refs/daily-20261216-297-r1759-1.webp",
-          "caption": "由同一作品 5 张 GitHub ★9240 高清作品图合成的平滑推镜动态展映。"
-        },
-        {
-          "title": "foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host · 主视觉英雄视角",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-297-r1759-2.jpg",
-          "caption": "GitHub ★9240 精选主视觉，呈现作品整体体量、比例与光影氛围。"
-        },
-        {
-          "title": "foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host · 核心形态与立面视角",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-297-r1759-3.jpg",
-          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
-        },
-        {
-          "title": "foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host · 材质纹理与工艺细部",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-297-r1759-4.jpg",
-          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
-        },
-        {
-          "title": "foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host · 空间纵深与环境关系",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-297-r1759-5.jpg",
-          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
-        },
-        {
-          "title": "foundation sunshine: Sunshine fork: an enhanced sunshine, a self-host · 多维视角与创作拆解",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-297-r1759-6.jpg",
-          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
-        }
-      ],
-      "canonicalId": "gh:alkaidlab/foundation-sunshine",
-      "archetype": "unique:game"
-    },
-    {
-      "id": "dy-20261216-298",
-      "key": "DY-298",
+      "id": "dy-20261216-294",
+      "key": "DY-294",
       "type": "daily",
       "category": "design",
       "modelFamily": "other",
-      "modelName": "Kimi K3.1",
+      "modelName": "Kimi K3.1 Pro",
       "routedViews": [
         "daily",
         "aiweb",
         "othermodel"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "Metal Gear Rube Goldberg Machine",
-      "domain": "每日精选 / 设计 · Skillry-Kimi K3.1",
+      "title": "Lo-fi Room Ambience Mixer",
+      "domain": "每日精选 / 设计 · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
         "设计",
-        "Kimi K3.1",
-        "Skillry-Kimi K3.1"
+        "Kimi K3.1 Pro",
+        "VibeFather"
       ],
-      "essence": "金属齿轮 Rube Goldberg 机械。 作者 @aiwithadb 实录：I gave Kimi K3.1 Pro High ONE prompt: Build a 24-second cinematic 3D Rube Goldberg machine. Realistic physics. Interlocking gears. Continuous camera m",
+      "essence": "Mix rain, fire, café murmur, vinyl, and birds in a cozy room that responds to every slider.",
       "dna": [
         [
           "工具与复刻工作流",
-          "Kimi K3.1 × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+          "Kimi K3.1 Pro × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "核心色板",
+          "night_ink #211C2A / panel_plum #2D2637 / dusk_wall #493C55 / muted_lavender #B9AAC2 / warm_cream #F6E9D2 / old_paper #DFC9A9"
+        ],
+        [
+          "字体体系",
+          "Fraunces Variable（600/700） · DM Sans Variable（400/500/600/700） · IBM Plex Mono（400/500）"
+        ],
+        [
+          "核心结构与交互",
+          "Build [BRAND], an original single-page ambience mixer set in [ROOM_NAME], [ROOM_SETTING]. The first screen is a rich hand-drawn SVG room with five independently controlled amb"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Kimi K3.1 Pro（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（night_ink #211C2A / panel_plum #2D2637 / dusk_wall #493C55 / muted_lavender #B9AAC2 / warm_cream #F6E9D2 / old_paper #DFC9A9），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Lo-fi Room Ambience Mixer\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], an original single-page ambience mixer set in [ROOM_NAME], [ROOM_SETTING]. The first screen is a rich hand-drawn SVG room with five independently controlled ambient channels: rain, café murmur, fireplace, vinyl crackle, and birds. Each slider changes both a bundled local audio loop and a corresponding part of the room. Include a focus timer whose default duration is [FOCUS_MINUTES] minutes, three presets, and named mixes saved in localStorage. The default invitation is '[ROOM_TAGLINE]'. Sound is opt-in; everything else works immediately without an account.\n\n- Audience: Creators, students, developers, designers, and anyone building a quiet focus space, an interactive portfolio piece, or a polished browser toy for people who enjoy customizable ambient sound.\n- Goal: Let visitors understand the experience within five seconds, shape a visible and audible atmosphere without instructions, start a focused work interval, and return to favorite mixes on the same device. Keep the room dominant and make every visible control perform a real local action.\n- Tone: Warm, unhurried, concise, and lightly poetic without becoming whimsical or vague. Use practical control labels and\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/lo-fi-room-ambience-mixer",
+      "updatedAt": 1797415928039,
+      "refs": [
+        {
+          "title": "Lo-fi Room Ambience Mixer · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261216-294-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Lo-fi Room Ambience Mixer · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261216-294-r1812-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Lo-fi Room Ambience Mixer · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261216-294-r1812-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Lo-fi Room Ambience Mixer · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261216-294-r1812-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Lo-fi Room Ambience Mixer · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261216-294-r1812-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Lo-fi Room Ambience Mixer · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261216-294-r1812-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:lo-fi-room-ambience-mixer",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261216-295",
+      "key": "DY-295",
+      "type": "daily",
+      "category": "product",
+      "modelFamily": "other",
+      "modelName": "GPT-6.2 Sol",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-16",
+      "title": "Team Wiki Workspace App",
+      "domain": "每日精选 / 产品 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "产品",
+        "GPT-6.2 Sol",
+        "VibeFather"
+      ],
+      "essence": "A block-based team wiki with slash commands, nested pages, table/board/calendar database views, and Markdown export.",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "GPT-6.2 Sol × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "核心色板",
+          "soft_white #FAF9F6 / warm_sidebar #F2EFE9 / charcoal_ink #2B2B2B / tangerine_accent #FF7A2F / pastel_sage #D8F3DC / pastel_sky #DBEAFE"
+        ],
+        [
+          "字体体系",
+          "Plus Jakarta Sans（600/700/800） · Inter（400/500/600） · JetBrains Mono（400/500）"
+        ],
+        [
+          "核心结构与交互",
+          "Build a block-based team wiki and lightweight database workspace app called [BRAND], seeded with the operating handbook and [CYCLE_NAME] of [STUDIO_NAME] (led by [LEAD_NAME])."
+        ]
+      ],
+      "notes": [
+        "首屏视觉锚点与核心 CTA 在 1 秒内建立清晰层次，严禁堆砌多余装饰徽章、重阴影卡片与廉价紫粉渐变",
+        "严格执行 2 套以内字体与模块化字阶（Type Scale），正文行宽控制在舒适阅读区间并保障高对比度",
+        "桌面端与移动端分别校验网格断点与触控热区，所有微交互动效必须克制且服务于状态反馈"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GPT-6.2 Sol（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（soft_white #FAF9F6 / warm_sidebar #F2EFE9 / charcoal_ink #2B2B2B / tangerine_accent #FF7A2F / pastel_sage #D8F3DC / pastel_sky #DBEAFE），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Team Wiki Workspace App\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a block-based team wiki and lightweight database workspace app called [BRAND], seeded with the operating handbook and [CYCLE_NAME] of [STUDIO_NAME] (led by [LEAD_NAME]). Supports a nested drag-reorderable sidebar page tree, Favorites, Trash, page templates, a '/' slash-command block editor with drag/keyboard reorder, Markdown shortcuts, text selection formatting/comments, an embedded Table/Board/Calendar database with filters and sorting, breadcrumbs, backlinks, Cmd+K search, Export to Markdown, and full localStorage persistence with Undo/Redo.\n\n- Audience: Small product teams, design studios, engineering leads, and founders building an internal wiki or project handbook.\n- Goal: Deliver an immediately rich, inhabited workspace opening straight to a full roadmap document with a custom geometric cover banner, interactive checklists, callouts, backlinks, and live multi-view database.\n- Tone: Warm, organized, studio-crafted clarity—concrete deliverables, owners, and sprint milestones with zero corporate jargon.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/team-wiki-workspace-app",
+      "updatedAt": 1797415927039,
+      "refs": [
+        {
+          "title": "Team Wiki Workspace App · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261216-295-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Team Wiki Workspace App · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261216-295-r1812-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Team Wiki Workspace App · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261216-295-r1812-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Team Wiki Workspace App · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261216-295-r1812-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Team Wiki Workspace App · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261216-295-r1812-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Team Wiki Workspace App · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261216-295-r1812-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:team-wiki-workspace-app",
+      "archetype": "unique:product"
+    },
+    {
+      "id": "dy-20261216-296",
+      "key": "DY-296",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.5",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-16",
+      "title": "\"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no",
+      "domain": "每日精选 / 设计 · Skillry-Claude Opus 5.5",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Opus 5.5",
+        "Skillry-Claude Opus 5.5"
+      ],
+      "essence": "Build \"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no build step) with translucent gummy-candy dice that behave like real soft bodies. Render with raw WebGPU",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.5 × WebGL2 / WebGPU + 自定义 GLSL/WGSL Fragment Shader + Three.js Post-Processing (ACES Filmic + Bloom 限幅)"
         ],
         [
           "实测视觉色板",
-          "暗场高对比 · 主底 #070B14 / 高光/文字 #CAD1D2 / 核心强调 #697F8D / 辅色 #282E35 / 辅色 #A4ABAA"
+          "高明度明快 · 主底 #F1E0C6 / 深墨 #8F71A2 / 核心强调 #B7D898 / 辅色 #F0EFEC / 辅色 #DDCDB6"
         ],
         [
           "原版 Prompt 精要",
-          "Build a 24-second cinematic 3D Rube Goldberg machine. Realistic physics. Interlocking gears. Continuous camera movement. Hollywood-level rendering. Final MP4 export."
+          "Build \"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no build step) with translucent gummy-candy dice that behave like real soft bodies. Render with raw W"
         ],
         [
           "渲染与交互架构",
-          "建筑材质诚实表达、自然采光路径与体量比例秩序；硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝"
+          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动"
         ]
       ],
       "notes": [
@@ -699,145 +515,53 @@
         "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Kimi K3.1（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #070B14 / 高光/文字 #CAD1D2 / 核心强调 #697F8D / 辅色 #282E35 / 辅色 #A4ABAA），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Kimi K3.1 · @aiwithadb）】\nBuild a 24-second cinematic 3D Rube Goldberg machine.\n\nRealistic physics.\nInterlocking gears.\nContinuous camera movement.\nHollywood-level rendering.\nFinal MP4 export.\n\n【复刻实现细则 · 金属齿轮 Rube Goldberg 机械】\n- 原作者技术说明（@aiwithadb）：I gave Kimi K3.1 Pro High ONE prompt: Build a 24-second cinematic 3D Rube Goldberg machine. Realistic physics. Interlocking gears. Continuous camera movement. Hollywood-level rendering. Final MP4 export. No follow-up prompts. No manual edits. Here's the result\n- 实测色板规范：暗场高对比 · 主底 #070B14 / 高光/文字 #CAD1D2 / 核心强调 #697F8D / 辅色 #282E35 / 辅色 #A4ABAA\n- 推荐技术架构：建筑材质诚实表达、自然采光路径与体量比例秩序；硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
-      "sourceUrl": "https://skillry.dev/ai-videos/kimi-k3-1/aiwithadb-820399",
-      "updatedAt": 1797415172161,
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebGL2 / WebGPU + 自定义 GLSL/WGSL Fragment Shader + Three.js Post-Processing (ACES Filmic + Bloom 限幅)\n- 视觉去塑料红线：严格遵循色板（高明度明快 · 主底 #F1E0C6 / 深墨 #8F71A2 / 核心强调 #B7D898 / 辅色 #F0EFEC / 辅色 #DDCDB6），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 手写全屏/网格自定义着色器（SDF 几何、物理光照 BRDF、折射/体积雾或流体步进），将关键光学参数暴露为实时调控面板；\n  3. [质感去塑料打磨] 启用 sRGB 线性工作流与 ACES Filmic ToneMapping，加入微噪点胶片颗粒与暗部细节保留，严禁过曝死白与廉价荧光塑料色；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @SpacyApps）】\nBuild \"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no build step) with translucent gummy-candy dice that behave like real soft bodies. Render with raw WebGPU (WGSL shaders, no three.js). If WebGPU is unavailable, show a clean fallback card that\n\n【复刻实现细则 · \"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no】\n- 实测色板规范：高明度明快 · 主底 #F1E0C6 / 深墨 #8F71A2 / 核心强调 #B7D898 / 辅色 #F0EFEC / 辅色 #DDCDB6\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/spacyapps-157886",
+      "updatedAt": 1797415926039,
       "refs": [
         {
-          "title": "Metal Gear Rube Goldberg Machine · 动态实机录屏",
+          "title": "\"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-298-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 1080×1920 · Skillry-Kimi K3.1），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261216-296-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 640×414 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Metal Gear Rube Goldberg Machine · 首屏与主视觉",
+          "title": "\"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-298-r1759-2.jpg",
+          "src": "./assets/refs/daily-20261216-296-r1812-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Metal Gear Rube Goldberg Machine · 核心场景与版式",
+          "title": "\"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-298-r1759-3.jpg",
+          "src": "./assets/refs/daily-20261216-296-r1812-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Metal Gear Rube Goldberg Machine · 实机交互与玩法",
+          "title": "\"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-298-r1759-4.jpg",
+          "src": "./assets/refs/daily-20261216-296-r1812-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Metal Gear Rube Goldberg Machine · 光影动效与高潮",
+          "title": "\"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-298-r1759-5.jpg",
+          "src": "./assets/refs/daily-20261216-296-r1812-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Metal Gear Rube Goldberg Machine · 完整闭环与细节",
+          "title": "\"Jelly Dice\": a single self-contained HTML file (all JS/CSS inline, no · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-298-r1759-6.jpg",
+          "src": "./assets/refs/daily-20261216-296-r1812-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:aiwithadb-820399",
-      "archetype": "product_cnc_robot"
-    },
-    {
-      "id": "dy-20261216-299",
-      "key": "DY-299",
-      "type": "daily",
-      "category": "design",
-      "modelFamily": "other",
-      "modelName": "DeepSeek V4.1 Flash (1214)",
-      "routedViews": [
-        "daily",
-        "aiweb",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-16",
-      "title": "Fireworks Show Maker",
-      "domain": "每日精选 / 设计 · VibeFather",
-      "status": "backlog",
-      "priority": 2,
-      "starred": false,
-      "labels": [
-        "设计",
-        "DeepSeek V4.1 Flash (1214)",
-        "VibeFather"
-      ],
-      "essence": "Compose, preview, and share a luminous fireworks show above an original city skyline.",
-      "dna": [
-        [
-          "工具与复刻工作流",
-          "DeepSeek V4.1 Flash (1214) × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
-        ],
-        [
-          "核心色板",
-          "midnight #080B14 / panel #101624 / raised #171F31 / line #293249 / ink #F4F6FC / muted #99A5BC"
-        ],
-        [
-          "字体体系",
-          "Sora（500/600/700） · Inter（400/500/600） · IBM Plex Mono（400/500）"
-        ],
-        [
-          "核心结构与交互",
-          "Build an original single-page fireworks composition tool for [BRAND], defaulting to Nightloom Studio. The opening view is a polished editor surrounding a live Canvas 2D waterf"
-        ]
-      ],
-      "notes": [
-        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
-        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
-        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：DeepSeek V4.1 Flash (1214)（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（midnight #080B14 / panel #101624 / raised #171F31 / line #293249 / ink #F4F6FC / muted #99A5BC），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Fireworks Show Maker\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild an original single-page fireworks composition tool for [BRAND], defaulting to Nightloom Studio. The opening view is a polished editor surrounding a live Canvas 2D waterfront performance for [SHOW_TITLE] above the fictional [CITY_NAME] skyline. Visitors arrange shell type, color, timing, track, and burst position, then play the sequence with synchronized synthesized sound and share it in a URL hash.\n\n- Audience: Write the interface and any helper copy for [AUDIENCE], by default celebration designers and creative coders. It should feel approachable to a first-time visitor while retaining the precision of a compact timeline editor.\n- Goal: Let a visitor understand the scene immediately, edit the supplied starter show without instructions or sign-in, preview a reproducible performance with sound, and copy a link that restores the same show entirely on the client.\n- Tone: Nocturnal, precise, and quietly festive: a pro-tool interface with luminous color rather than a cartoon arcade. Use concise US English, concrete control labels, and no marketing sections.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/fireworks-show-maker",
-      "updatedAt": 1797415171161,
-      "refs": [
-        {
-          "title": "Fireworks Show Maker · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-299-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Fireworks Show Maker · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-299-r1759-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Fireworks Show Maker · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-299-r1759-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Fireworks Show Maker · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-299-r1759-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Fireworks Show Maker · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-299-r1759-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Fireworks Show Maker · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-299-r1759-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:fireworks-show-maker",
+      "canonicalId": "skillry:spacyapps-157886",
       "archetype": "unique:design"
     },
     {
-      "id": "dy-20261216-300",
-      "key": "DY-300",
+      "id": "dy-20261216-297",
+      "key": "DY-297",
       "type": "daily",
       "category": "app",
       "modelFamily": "claude",
@@ -848,7 +572,7 @@
         "fable"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "Camera lens in interactive 3D, in one HTML file with Three",
+      "title": "Human heart in interactive 3D, in one HTML file with Three",
       "domain": "每日精选 / App · Skillry-Claude Opus 5.5",
       "status": "backlog",
       "priority": 2,
@@ -858,7 +582,7 @@
         "Claude Opus 5.5",
         "Skillry-Claude Opus 5.5"
       ],
-      "essence": "Build me a camera lens in interactive 3D, in one HTML file with Three.js. Make it look real: a big black pro zoom lens with its glass front, the rubber focus and zoom rings, the re",
+      "essence": "Build me a human heart in interactive 3D, in one HTML file with Three.js. Make it look real: the deep red muscle with the red arteries and blue veins on top, and inside it the part",
       "dna": [
         [
           "工具与复刻工作流",
@@ -866,15 +590,15 @@
         ],
         [
           "实测视觉色板",
-          "暗场高对比 · 主底 #141823 / 高光/文字 #AEB1B8 / 辅色 #4B5155"
+          "暗场高对比 · 主底 #170707 / 高光/文字 #9E486C / 核心强调 #8C2026 / 辅色 #580D0D"
         ],
         [
           "原版 Prompt 精要",
-          "Build me a camera lens in interactive 3D, in one HTML file with Three.js. Make it look real: a big black pro zoom lens with its glass front, the rubber focus and zoom rings, t"
+          "Build me a human heart in interactive 3D, in one HTML file with Three.js. Make it look real: the deep red muscle with the red arteries and blue veins on top, and inside it the"
         ],
         [
           "渲染与交互架构",
-          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝"
+          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
         ]
       ],
       "notes": [
@@ -883,53 +607,53 @@
         "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #141823 / 高光/文字 #AEB1B8 / 辅色 #4B5155），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @aichrislee）】\nBuild me a camera lens in interactive 3D, in one HTML file with Three.js.\n\nMake it look real: a big black pro zoom lens with its glass front, the rubber focus and zoom rings, the red stripe and the white numbers, and inside it the parts you never get to see. The stack of glass elements in their groups, the aperture blades that open and close, the focus motor, the image stabilizer, the zoom cams, and the gold contacts on the mount. Cut it open down the side so I can see the glass inside, with light passing through it as colored beams that bend and meet on the camera sensor behind it. The apertu…\n\n【复刻实现细则 · Camera lens in interactive 3D, in one HTML file with Three】\n- 实测色板规范：暗场高对比 · 主底 #141823 / 高光/文字 #AEB1B8 / 辅色 #4B5155\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；硬表面工业倒角公差、金属拉丝/阳极氧化 PBR 与精密结构分缝\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/aichrislee-408244",
-      "updatedAt": 1797415170161,
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #170707 / 高光/文字 #9E486C / 核心强调 #8C2026 / 辅色 #580D0D），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @aichrislee）】\nBuild me a human heart in interactive 3D, in one HTML file with Three.js.\n\nMake it look real: the deep red muscle with the red arteries and blue veins on top, and inside it the parts you never get to see. The four chambers, the four valves, the aorta and the pulmonary artery, the veins bringing blood back, and the wiring that sets the beat. The heart beats about once a second, the valves open and close in time, and the blood flows through it, blue going in and red going out. I can drag to orbit around it and scroll to zoom.\n\nAdd an Explode button. When I press it, every part slides apart with…\n\n【复刻实现细则 · Human heart in interactive 3D, in one HTML file with Three】\n- 实测色板规范：暗场高对比 · 主底 #170707 / 高光/文字 #9E486C / 核心强调 #8C2026 / 辅色 #580D0D\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/aichrislee-378670",
+      "updatedAt": 1797415925039,
       "refs": [
         {
-          "title": "Camera lens in interactive 3D, in one HTML file with Three · 动态实机录屏",
+          "title": "Human heart in interactive 3D, in one HTML file with Three · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-300-r1759-1.webp",
+          "src": "./assets/refs/daily-20261216-297-r1812-1.webp",
           "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Camera lens in interactive 3D, in one HTML file with Three · 首屏与主视觉",
+          "title": "Human heart in interactive 3D, in one HTML file with Three · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-300-r1759-2.jpg",
+          "src": "./assets/refs/daily-20261216-297-r1812-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Camera lens in interactive 3D, in one HTML file with Three · 核心场景与版式",
+          "title": "Human heart in interactive 3D, in one HTML file with Three · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-300-r1759-3.jpg",
+          "src": "./assets/refs/daily-20261216-297-r1812-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Camera lens in interactive 3D, in one HTML file with Three · 实机交互与玩法",
+          "title": "Human heart in interactive 3D, in one HTML file with Three · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-300-r1759-4.jpg",
+          "src": "./assets/refs/daily-20261216-297-r1812-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Camera lens in interactive 3D, in one HTML file with Three · 光影动效与高潮",
+          "title": "Human heart in interactive 3D, in one HTML file with Three · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-300-r1759-5.jpg",
+          "src": "./assets/refs/daily-20261216-297-r1812-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Camera lens in interactive 3D, in one HTML file with Three · 完整闭环与细节",
+          "title": "Human heart in interactive 3D, in one HTML file with Three · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-300-r1759-6.jpg",
+          "src": "./assets/refs/daily-20261216-297-r1812-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:aichrislee-408244",
+      "canonicalId": "skillry:aichrislee-378670",
       "archetype": "unique:app"
     },
     {
-      "id": "dy-20261216-301",
-      "key": "DY-301",
+      "id": "dy-20261216-298",
+      "key": "DY-298",
       "type": "daily",
       "category": "design",
       "modelFamily": "claude",
@@ -940,33 +664,33 @@
         "fable"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "Stained Glass Christmas Cathedral",
-      "domain": "每日精选 / 设计 · VibeFather",
+      "title": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と",
+      "domain": "每日精选 / 设计 · Skillry-Claude Opus 5.5",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
         "设计",
         "Claude Opus 5.5",
-        "VibeFather"
+        "Skillry-Claude Opus 5.5"
       ],
-      "essence": "Interactive GLSL Gothic stained-glass Christmas rose window with sweeping volumetric god-rays, clickable blessing petals, organ chords.",
+      "essence": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と Fable 5.1）と作りました。編集ソフトは使っていません。 技術構成 ・Remotion 4（React 19 / TypeScript）：全体。1920×1080・30fps ・three.js（React ",
       "dna": [
         [
           "工具与复刻工作流",
-          "Claude Opus 5.5 × WebGL2 / WebGPU + 自定义 GLSL/WGSL Fragment Shader + Three.js Post-Processing (ACES Filmic + Bloom 限幅)"
+          "Claude Opus 5.5 × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
         ],
         [
-          "核心色板",
-          "sanctuary_obsidian #08070C / tracery_slate #15131E / cathedral_ruby #CE203D / luminous_cobalt #255BE3 / gilded_amber #EBB03E / vellum_cream #F5EFE3"
+          "实测视觉色板",
+          "暗场高对比 · 主底 #0C1117 / 高光/文字 #C5DDDD / 核心强调 #79B9BB / 辅色 #9CCDCD / 辅色 #639095"
         ],
         [
-          "字体体系",
-          "Cinzel Decorative（400/700） · Lora（400/500/600） · JetBrains Mono（400/500）"
+          "原版 Prompt 精要",
+          "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と Fable 5.1）と作りました。編集ソフトは使っていません。 技術構成 ・Remotion 4（React 19 / TypeScript）：全体。1920×1080・30fps ・three.js（R"
         ],
         [
-          "核心结构与交互",
-          "Build an awe-inspiring **Interactive GLSL Gothic Stained-Glass Christmas Rose Window & Sanctuary Greeting** by [SANCTUM_NAME] dedicated to [RECIPIENT_NAME] from [SENDER_NAME] "
+          "渲染与交互架构",
+          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动"
         ]
       ],
       "notes": [
@@ -974,50 +698,326 @@
         "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
         "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
       ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebGL2 / WebGPU + 自定义 GLSL/WGSL Fragment Shader + Three.js Post-Processing (ACES Filmic + Bloom 限幅)\n- 视觉去塑料红线：严格遵循色板（sanctuary_obsidian #08070C / tracery_slate #15131E / cathedral_ruby #CE203D / luminous_cobalt #255BE3 / gilded_amber #EBB03E / vellum_cream #F5EFE3），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 手写全屏/网格自定义着色器（SDF 几何、物理光照 BRDF、折射/体积雾或流体步进），将关键光学参数暴露为实时调控面板；\n  3. [质感去塑料打磨] 启用 sRGB 线性工作流与 ACES Filmic ToneMapping，加入微噪点胶片颗粒与暗部细节保留，严禁过曝死白与廉价荧光塑料色；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Stained Glass Christmas Cathedral\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild an awe-inspiring **Interactive GLSL Gothic Stained-Glass Christmas Rose Window & Sanctuary Greeting** by [SANCTUM_NAME] dedicated to [RECIPIENT_NAME] from [SENDER_NAME] ('[BLESSING_TITLE]'). Styled with cathedral-grade solemn splendor (`#08070B` vaulted sanctuary stone obsidian, `#14121C` carved tracery charcoal, `#C81D3A` stained ruby glass, `#1D4ED8` luminous cobalt glass, `#E6A832` glowing amber gold, `#1E8A5B` jewel emerald, `#F5EFE4` warm vellum parchment ink), craft a tour-de-force WebGL2/GLSL & Web Audio experience: (1) **Procedural 12-Fold Gothic Rose Window with Custom GLSL Antique Glass Shader** — crisp radial stone tracery, beveled dark lead-came geometry, seeded hand-blown glass texture variations (ripples, subtle thickness falloff, luminous bloom), 12 interactive outer trefoil petals + 12 inner lancets + customizable **Central Medallion** (`Star of Winter`, `Holly Wreath`, `Peace Dove`, `Celestial Harp`), all lit from behind by a dynamic **Volumetric God-Ray Shader Pass** casting colored ruby/cobalt/gold light beams diagonally into the misty nave air with slowly drifting illuminated dust motes; (2) **Live Sun-to-Moon Elevation Slider & Flickering Voti\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/stained-glass-christmas-cathedral",
-      "updatedAt": 1797415169161,
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #0C1117 / 高光/文字 #C5DDDD / 核心强调 #79B9BB / 辅色 #9CCDCD / 辅色 #639095），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @DengenT）】\nCardilife 1.3 をリリースしました。\nあわせて紹介動画を作りました（56秒）。\n\n動画は Claude Code（Opus 5.5 と Fable 5.1）と作りました。編集ソフトは使っていません。\n\n技術構成\n・Remotion 4（React 19 / TypeScript）：全体。1920×1080・30fps\n・three.js（React Three Fiber / @remotion/three）：冒頭の 3D\n・Python（標準ライブラリのみ）：音楽の合成\n\n日本語版と英語版は、同じコードから props で切り替えて書き出しています。\n\nhttps://apps.apple.com/jp/app/cardilife/id6802896176\n\n#ClaudeCode #Remotion #threejs\n\n【复刻实现细则 · Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と】\n- 实测色板规范：暗场高对比 · 主底 #0C1117 / 高光/文字 #C5DDDD / 核心强调 #79B9BB / 辅色 #9CCDCD / 辅色 #639095\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线；3D 单品实时选配器：拖拽旋转、材质切换与价格零延迟联动\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/dengent-412996",
+      "updatedAt": 1797415924039,
       "refs": [
         {
-          "title": "Stained Glass Christmas Cathedral · 动态实机录屏",
+          "title": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-301-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261216-298-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Stained Glass Christmas Cathedral · 首屏与主视觉",
+          "title": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-301-r1759-2.jpg",
+          "src": "./assets/refs/daily-20261216-298-r1812-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Stained Glass Christmas Cathedral · 核心场景与版式",
+          "title": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-301-r1759-3.jpg",
+          "src": "./assets/refs/daily-20261216-298-r1812-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Stained Glass Christmas Cathedral · 实机交互与玩法",
+          "title": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-301-r1759-4.jpg",
+          "src": "./assets/refs/daily-20261216-298-r1812-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Stained Glass Christmas Cathedral · 光影动效与高潮",
+          "title": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-301-r1759-5.jpg",
+          "src": "./assets/refs/daily-20261216-298-r1812-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Stained Glass Christmas Cathedral · 完整闭环与细节",
+          "title": "Cardilife 1.3 をリリースしました。 あわせて紹介動画を作りました（56秒）。 動画は Claude Code（Opus 5.5 と · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-301-r1759-6.jpg",
+          "src": "./assets/refs/daily-20261216-298-r1812-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:stained-glass-christmas-cathedral",
+      "canonicalId": "skillry:dengent-412996",
       "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261216-299",
+      "key": "DY-299",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.5",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-16",
+      "title": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R",
+      "domain": "每日精选 / 设计 · Skillry-Claude Opus 5.5",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Opus 5.5",
+        "Skillry-Claude Opus 5.5"
+      ],
+      "essence": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → Remotion＋Three.jsで3D化🕊 鳩さん、鳩フェスのオープニング作ってみたよ！フォントがダサ可愛いでしょww @hatolaborvol2",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.5 × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #66356E / 高光/文字 #B6A8C9 / 核心强调 #422E66 / 辅色 #796593 / 辅色 #302152"
+        ],
+        [
+          "原版 Prompt 精要",
+          "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → Remotion＋Three.jsで3D化🕊 鳩さん、鳩フェスのオープニング作ってみたよ！フォントがダサ可愛いでしょww @hatolaborvol2"
+        ],
+        [
+          "渲染与交互架构",
+          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #66356E / 高光/文字 #B6A8C9 / 核心强调 #422E66 / 辅色 #796593 / 辅色 #302152），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @aijipusi75693）】\nOpus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → Remotion＋Three.jsで3D化🕊\n鳩さん、鳩フェスのオープニング作ってみたよ！フォントがダサ可愛いでしょww　@hatolaborvol2\n\n【复刻实现细则 · Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R】\n- 实测色板规范：中性光影层次 · 主底 #66356E / 高光/文字 #B6A8C9 / 核心强调 #422E66 / 辅色 #796593 / 辅色 #302152\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/aijipusi75693-284735",
+      "updatedAt": 1797415923039,
+      "refs": [
+        {
+          "title": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261216-299-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261216-299-r1812-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261216-299-r1812-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261216-299-r1812-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261216-299-r1812-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Opus5.5が作ってくれたよ！動画生成無し！AEなし！全部コード。Sunoの曲 → Claudeで歌詞を1文字ずつ自動タイミング合わせ → R · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261216-299-r1812-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:aijipusi75693-284735",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20261216-300",
+      "key": "DY-300",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "GLM-5.4",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-16",
+      "title": "Podcast & Audio Player App",
+      "domain": "每日精选 / App · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "GLM-5.4",
+        "VibeFather"
+      ],
+      "essence": "Midnight plum responsive podcast PWA with Web Audio playback, chapters, and drag queue.",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "GLM-5.4 × WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI"
+        ],
+        [
+          "核心色板",
+          "midnight_plum #120F1D / elevated_plum #1C172B / warm_lilac #A78BFA / coral_pink #F472B6 / soft_ivory #F8F7FC / muted_lavender #9F96B8"
+        ],
+        [
+          "字体体系",
+          "Space Grotesk（500/600/700） · Plus Jakarta Sans（400/500/600/700） · JetBrains Mono（400/500/600）"
+        ],
+        [
+          "核心结构与交互",
+          "A rich midnight-plum responsive mobile-first podcast & audio listening PWA ([BRAND]) for [LISTENER_NAME], featuring [FEATURED_SHOW] and real synthesized Web Audio demo playbac"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GLM-5.4（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI\n- 视觉去塑料红线：严格遵循色板（midnight_plum #120F1D / elevated_plum #1C172B / warm_lilac #A78BFA / coral_pink #F472B6 / soft_ivory #F8F7FC / muted_lavender #9F96B8），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应；\n  3. [质感去塑料打磨] 界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Podcast & Audio Player App\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nA rich midnight-plum responsive mobile-first podcast & audio listening PWA ([BRAND]) for [LISTENER_NAME], featuring [FEATURED_SHOW] and real synthesized Web Audio demo playback. Mobile (<768px) uses a 4-tab bottom bar (Listen Now, Library, Discover, Queue) + persistent bottom mini-player + expandable Now Playing sheet; desktop adapts into a left sidebar + content canvas + persistent Up Next queue panel. No fake phone frame.\n\n- Audience: Podcast listeners, audio storytellers, and independent media teams launching a web-based listening companion across phones and desktops.\n- Goal: Deliver genuine interactive audio playback, chapter jumping, queue reordering, and show discovery with zero external audio files or backend dependencies.\n- Tone: Warm, nocturnal, tactile, studio-crafted editorial audio.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/podcast-audio-player-app",
+      "updatedAt": 1797415922039,
+      "refs": [
+        {
+          "title": "Podcast & Audio Player App · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261216-300-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Podcast & Audio Player App · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261216-300-r1812-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Podcast & Audio Player App · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261216-300-r1812-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Podcast & Audio Player App · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261216-300-r1812-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Podcast & Audio Player App · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261216-300-r1812-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Podcast & Audio Player App · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261216-300-r1812-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:podcast-audio-player-app",
+      "archetype": "unique:app"
+    },
+    {
+      "id": "dy-20261216-301",
+      "key": "DY-301",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.5",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2026-12-16",
+      "title": "//Like most of you// I asked opus 5",
+      "domain": "每日精选 / App · Skillry-Claude Opus 5.5",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Opus 5.5",
+        "Skillry-Claude Opus 5.5"
+      ],
+      "essence": "//Like most of you// I asked opus 5.5 (medium) to generate animation to explain \"Tree as an ecosystem\" with AUDIO - no fancy prompts just oneliner prompt - and it created this",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.5 × WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI"
+        ],
+        [
+          "实测视觉色板",
+          "高明度明快 · 主底 #B4D5DF / 深墨 #544B3D / 核心强调 #70AC55 / 辅色 #C9E2ED / 辅色 #4E8E42"
+        ],
+        [
+          "原版 Prompt 精要",
+          "//Like most of you// I asked opus 5.5 (medium) to generate animation to explain \"Tree as an ecosystem\" with AUDIO - no fancy prompts just oneliner prompt - and it created this"
+        ],
+        [
+          "渲染与交互架构",
+          "WebAudio 实时声音合成 + 触感按键光影与声画帧级同步"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI\n- 视觉去塑料红线：严格遵循色板（高明度明快 · 主底 #B4D5DF / 深墨 #544B3D / 核心强调 #70AC55 / 辅色 #C9E2ED / 辅色 #4E8E42），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应；\n  3. [质感去塑料打磨] 界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @hunzai）】\n//Like most of you//  I asked opus 5.5 (medium) to generate animation to explain \"Tree as an ecosystem\" with AUDIO - no fancy prompts just oneliner prompt - and it created this\n\n【复刻实现细则 · //Like most of you// I asked opus 5】\n- 实测色板规范：高明度明快 · 主底 #B4D5DF / 深墨 #544B3D / 核心强调 #70AC55 / 辅色 #C9E2ED / 辅色 #4E8E42\n- 推荐技术架构：WebAudio 实时声音合成 + 触感按键光影与声画帧级同步\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/hunzai-842605",
+      "updatedAt": 1797415921039,
+      "refs": [
+        {
+          "title": "//Like most of you// I asked opus 5 · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261216-301-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "//Like most of you// I asked opus 5 · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261216-301-r1812-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "//Like most of you// I asked opus 5 · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261216-301-r1812-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "//Like most of you// I asked opus 5 · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261216-301-r1812-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "//Like most of you// I asked opus 5 · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261216-301-r1812-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "//Like most of you// I asked opus 5 · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261216-301-r1812-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:hunzai-842605",
+      "archetype": "unique:app"
     },
     {
       "id": "dy-20261216-302",
@@ -1032,7 +1032,7 @@
         "fable"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "Fully working 1857 Napoleon load field cannon in 3D using procedural Three",
+      "title": "Claude code (opus 5",
       "domain": "每日精选 / 设计 · Skillry-Claude Opus 5.5",
       "status": "backlog",
       "priority": 2,
@@ -1042,23 +1042,23 @@
         "Claude Opus 5.5",
         "Skillry-Claude Opus 5.5"
       ],
-      "essence": "Build a fully working 1857 Napoleon load field cannon in 3D using procedural Three.js WebGPU and TSL shaders. No Blender, no 3D assets, no textures. Include technical drawings as l",
+      "essence": "claude code (opus 5.5) made the product film for taxtello, my bookkeeping app every frame is code: react + remotion, 0 after effects the soundtrack is code too, synthesized in pyth",
       "dna": [
         [
           "工具与复刻工作流",
-          "Claude Opus 5.5 × Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）"
+          "Claude Opus 5.5 × WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI"
         ],
         [
           "实测视觉色板",
-          "中性光影层次 · 主底 #C6B89A / 深墨 #311F17 / 核心强调 #A99372 / 辅色 #B1A589 / 辅色 #5C4330"
+          "暗场高对比 · 主底 #E7E5DC / 辅色 #191C29 / 辅色 #0C0D14 / 辅色 #333240 / 辅色 #8E8E91"
         ],
         [
           "原版 Prompt 精要",
-          "Build a fully working 1857 Napoleon load field cannon in 3D using procedural Three.js WebGPU and TSL shaders. No Blender, no 3D assets, no textures. Include technical drawings"
+          "claude code (opus 5.5) made the product film for taxtello, my bookkeeping app every frame is code: react + remotion, 0 after effects the soundtrack is code too, synthesized in"
         ],
         [
           "渲染与交互架构",
-          "Three.js / WebGL 实时 3D 场景与自定义 Shader 管线"
+          "WebAudio 实时声音合成 + 触感按键光影与声画帧级同步；清晰网格分栏与渐进式信息披露（L0→L1→L2）"
         ]
       ],
       "notes": [
@@ -1067,182 +1067,90 @@
         "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
       ],
       "notesLabel": "可迁移要点 & 避坑",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #C6B89A / 深墨 #311F17 / 核心强调 #A99372 / 辅色 #B1A589 / 辅色 #5C4330），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 通过 Blender MCP / bpy 脚本程序化建出主体几何与 1–2mm 真实硬表面倒角，拆分独立材质槽并烘焙法线/AO 贴图；\n  3. [质感去塑料打磨] 架设三点影棚光 + HDRI 环境反射 + ACES Filmic 色调映射，赋予真实 Roughness 微表面磨损与接触阴影，彻底杜绝塑料感；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @thebuggeddev）】\nBuild a fully working 1857 Napoleon load field cannon in 3D using procedural Three.js WebGPU and TSL shaders. No Blender, no 3D assets, no textures. Include technical drawings as live orthographic renders showing elevation, pressure, trajectory, and firing changes in real time.\n\n【复刻实现细则 · Fully working 1857 Napoleon load field cannon in 3D using procedural Three】\n- 实测色板规范：中性光影层次 · 主底 #C6B89A / 深墨 #311F17 / 核心强调 #A99372 / 辅色 #B1A589 / 辅色 #5C4330\n- 推荐技术架构：Three.js / WebGL 实时 3D 场景与自定义 Shader 管线\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
-      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/thebuggeddev-482912",
-      "updatedAt": 1797415168161,
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.5（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：WebAudio API (AudioWorklet/Oscillator/AnalyserNode) + Canvas/WebGL 60fps 声画同步渲染 + 触感拟物 UI\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #E7E5DC / 辅色 #191C29 / 辅色 #0C0D14 / 辅色 #333240 / 辅色 #8E8E91），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 构建低延迟音频图（振荡器/滤波器/包络/FFT 频谱），把旋钮、推子与键盘触控直接绑定至 AudioParam 零卡顿响应；\n  3. [质感去塑料打磨] 界面采用拉丝金属/哑光硬件面板微质感 + 1px 精密刻度线 + 等宽读数（tabular-nums），杜绝花哨渐变塑料面板；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版实测 Prompt（Claude Opus 5.5 · @daniel_haida）】\nclaude code (opus 5.5) made the product film for taxtello, my bookkeeping app\n\nevery frame is code: react + remotion, 0 after effects\nthe soundtrack is code too, synthesized in python from sine waves and noise\n\n1 prompt and 2 rounds of feedback\n\nfull prompt below, steal it ↓\n\nYou are the senior motion designer, product designer and Remotion engineer for Taxtello.\n\nYour task is to create a genuinely premium, Apple-level product film for Taxtello.\n\nThis is NOT a generic SaaS explainer.\nThis is NOT a feature walkthrough.\nThis is NOT a startup template animation.\n\nI want a maximum 15-second brand/…\n\n【复刻实现细则 · Claude code (opus 5】\n- 实测色板规范：暗场高对比 · 主底 #E7E5DC / 辅色 #191C29 / 辅色 #0C0D14 / 辅色 #333240 / 辅色 #8E8E91\n- 推荐技术架构：WebAudio 实时声音合成 + 触感按键光影与声画帧级同步；清晰网格分栏与渐进式信息披露（L0→L1→L2）\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/daniel-haida-636937",
+      "updatedAt": 1797415920039,
       "refs": [
         {
-          "title": "Fully working 1857 Napoleon load field cannon in 3D using procedural Three · 动态实机录屏",
+          "title": "Claude code (opus 5 · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-302-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 640×418 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
+          "src": "./assets/refs/daily-20261216-302-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 640×360 · Skillry-Claude Opus 5.5），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "Fully working 1857 Napoleon load field cannon in 3D using procedural Three · 首屏与主视觉",
+          "title": "Claude code (opus 5 · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-302-r1759-2.jpg",
+          "src": "./assets/refs/daily-20261216-302-r1812-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "Fully working 1857 Napoleon load field cannon in 3D using procedural Three · 核心场景与版式",
+          "title": "Claude code (opus 5 · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-302-r1759-3.jpg",
+          "src": "./assets/refs/daily-20261216-302-r1812-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "Fully working 1857 Napoleon load field cannon in 3D using procedural Three · 实机交互与玩法",
+          "title": "Claude code (opus 5 · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-302-r1759-4.jpg",
+          "src": "./assets/refs/daily-20261216-302-r1812-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "Fully working 1857 Napoleon load field cannon in 3D using procedural Three · 光影动效与高潮",
+          "title": "Claude code (opus 5 · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-302-r1759-5.jpg",
+          "src": "./assets/refs/daily-20261216-302-r1812-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "Fully working 1857 Napoleon load field cannon in 3D using procedural Three · 完整闭环与细节",
+          "title": "Claude code (opus 5 · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-302-r1759-6.jpg",
+          "src": "./assets/refs/daily-20261216-302-r1812-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "skillry:thebuggeddev-482912",
+      "canonicalId": "skillry:daniel-haida-636937",
       "archetype": "unique:design"
     },
     {
       "id": "dy-20261216-303",
       "key": "DY-303",
       "type": "daily",
-      "category": "game",
-      "modelFamily": "other",
-      "modelName": "DeepSeek V4.1 Flash (1214)",
-      "routedViews": [
-        "daily",
-        "games",
-        "othermodel"
-      ],
-      "discoveredDate": "2026-12-16",
-      "title": "Typing Speed Race Game",
-      "domain": "每日精选 / 游戏 · VibeFather",
-      "status": "backlog",
-      "priority": 1,
-      "starred": false,
-      "labels": [
-        "游戏",
-        "DeepSeek V4.1 Flash (1214)",
-        "VibeFather"
-      ],
-      "essence": "Race a ghost car with every keystroke, track live WPM, and beat your personal best.",
-      "dna": [
-        [
-          "工具与复刻工作流",
-          "DeepSeek V4.1 Flash (1214) × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
-        ],
-        [
-          "核心色板",
-          "night_ink #080B18 / track_blue #111A33 / electric_cyan #37E6F5 / signal_coral #FF536B / lap_gold #FFC857 / pit_white #F4F7FF"
-        ],
-        [
-          "字体体系",
-          "Chakra Petch（500/600/700） · IBM Plex Mono（400/500/600）"
-        ],
-        [
-          "核心结构与交互",
-          "Build a complete single-page typing race for [BRAND], using the tagline [TAGLINE], the original passage collection [PASSAGE_PACK], and a deterministic ghost named [GHOST_NAME]"
-        ]
-      ],
-      "notes": [
-        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
-        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
-        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
-      ],
-      "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：DeepSeek V4.1 Flash (1214)（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（night_ink #080B18 / track_blue #111A33 / electric_cyan #37E6F5 / signal_coral #FF536B / lap_gold #FFC857 / pit_white #F4F7FF），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Typing Speed Race Game\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a complete single-page typing race for [BRAND], using the tagline [TAGLINE], the original passage collection [PASSAGE_PACK], and a deterministic ghost named [GHOST_NAME]. The visitor types passages to move a cyan car against the ghost, with live WPM and accuracy, explicit error states, three difficulty levels, local personal-best history, and a downloadable results card. Put all variable values, UI copy, difficulty definitions, and passages in src/content.ts. The default copy below is exact; when variables change, rewrite every passage and content-dependent label to fit the new values while preserving the layout, interaction model, and visual system.\n\n- Audience: Students, typing learners, educators running short classroom challenges, developers taking a keyboard break, and casual players who want an immediate skill-based game without signing in.\n- Goal: Let a visitor understand and start a race from the first screen, receive accurate and responsive typing feedback, finish a complete run, and retain a trustworthy local record and portable result card. Every control must work with static files at desktop and mobile sizes.\n- Tone: Focused, energetic, and precise, like a friend\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/typing-speed-race-game",
-      "updatedAt": 1797415167161,
-      "refs": [
-        {
-          "title": "Typing Speed Race Game · 动态实机录屏",
-          "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-303-r1759-1.webp",
-          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
-        },
-        {
-          "title": "Typing Speed Race Game · 首屏与主视觉",
-          "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-303-r1759-2.jpg",
-          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
-        },
-        {
-          "title": "Typing Speed Race Game · 核心场景与版式",
-          "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-303-r1759-3.jpg",
-          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
-        },
-        {
-          "title": "Typing Speed Race Game · 实机交互与玩法",
-          "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-303-r1759-4.jpg",
-          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
-        },
-        {
-          "title": "Typing Speed Race Game · 光影动效与高潮",
-          "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-303-r1759-5.jpg",
-          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
-        },
-        {
-          "title": "Typing Speed Race Game · 完整闭环与细节",
-          "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-303-r1759-6.jpg",
-          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
-        }
-      ],
-      "canonicalId": "vf:typing-speed-race-game",
-      "archetype": "render_vehicle"
-    },
-    {
-      "id": "dy-20261216-304",
-      "key": "DY-304",
-      "type": "daily",
       "category": "app",
-      "modelFamily": "claude",
-      "modelName": "Claude Fable 5.2",
+      "modelFamily": "other",
+      "modelName": "GPT-6.2 Sol",
       "routedViews": [
         "daily",
         "products",
-        "fable"
+        "othermodel"
       ],
       "discoveredDate": "2026-12-16",
-      "title": "3D Floorplan & Interior Studio",
+      "title": "Weather Forecast App",
       "domain": "每日精选 / App · VibeFather",
       "status": "backlog",
       "priority": 2,
       "starred": false,
       "labels": [
         "App",
-        "Claude Fable 5.2",
+        "GPT-6.2 Sol",
         "VibeFather"
       ],
-      "essence": "Dual-synchronized 2D CAD floorplan editor and Three.js 3D interior walkthrough studio with solar shadows, BOM and SVG/PNG export.",
+      "essence": "Atmospheric weather app with live animated Canvas sky scenes, 10-day bars, AQI, wind compass, radar timeline, and 6 cities.",
       "dna": [
         [
           "工具与复刻工作流",
-          "Claude Fable 5.2 × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+          "GPT-6.2 Sol × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
         ],
         [
           "核心色板",
-          "drafting_vellum #F5F2EB / warm_linen_panel #EDE8DE / architectural_ink #181715 / studio_bronze #A06B3B / blueprint_slate #2A4359 / hairline_stone #D6CFC1"
+          "daytime_sky_top #6EC1FF / daytime_sky_horizon #DDF1FF / deep_sky_ink #0F2033 / muted_slate_ink #334E68 / solar_amber #F59E0B / storm_slate #1C2738"
         ],
         [
           "字体体系",
-          "Cormorant Garamond（500/600） · Plus Jakarta Sans（400/500/600） · JetBrains Mono（400/500）"
+          "Plus Jakarta Sans（600/700/800） · Inter（400/500/600） · JetBrains Mono（400/500/600）"
         ],
         [
           "核心结构与交互",
-          "An architectural-grade dual-mode 2D CAD Floorplan & Three.js 3D Interior Walkthrough Studio for [BRAND] showcasing '[PROJECT_TITLE]' ([UNIT_SYSTEM], [CURRENCY]). Framed in war"
+          "Build [BRAND], a refined atmospheric weather forecast web app whose full-viewport background is an animated HTML5 Canvas scene that dynamically matches seven weather condition"
         ]
       ],
       "notes": [
@@ -1251,49 +1159,233 @@
         "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
       ],
       "notesLabel": "复刻红线 DON'T",
-      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Fable 5.2（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（drafting_vellum #F5F2EB / warm_linen_panel #EDE8DE / architectural_ink #181715 / studio_bronze #A06B3B / blueprint_slate #2A4359 / hairline_stone #D6CFC1），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# 3D Floorplan & Interior Studio\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nAn architectural-grade dual-mode 2D CAD Floorplan & Three.js 3D Interior Walkthrough Studio for [BRAND] showcasing '[PROJECT_TITLE]' ([UNIT_SYSTEM], [CURRENCY]). Framed in warm architectural drafting paper, charcoal ink, brushed bronze, and sunlit timber accents, it lets users switch seamlessly between Split View (2D Plan + 3D Cutaway side-by-side on desktop), Full 3D Walkthrough, and Full 2D Blueprint Drafting. Users drag, snap, rotate, duplicate, and delete 24 procedural furniture & fixture items (sofas, dining tables, kitchen islands, beds, desks, shelving, rugs, indoor trees, pendant lamps, doors, windows), adjust wall/floor finishes across 4 curated material schemes (Nordic Oak, Milan Travertine, Kyoto Hinoki, Raw Concrete), scrub solar hour (07:00–20:00) to see real cast directional shadows sweep across the room, inspect live floor area and itemized BOM budget, and export crisp offline 2D SVG blueprints, 3D PNG renders, JSON project files, and printable spec sheets.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
-      "sourceUrl": "https://vibefather.ai/templates/3d-floorplan-interior-studio",
-      "updatedAt": 1797415166161,
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GPT-6.2 Sol（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（daytime_sky_top #6EC1FF / daytime_sky_horizon #DDF1FF / deep_sky_ink #0F2033 / muted_slate_ink #334E68 / solar_amber #F59E0B / storm_slate #1C2738），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Weather Forecast App\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild [BRAND], a refined atmospheric weather forecast web app whose full-viewport background is an animated HTML5 Canvas scene that dynamically matches seven weather conditions (Sunny, Cloudy, Rain, Snow, Fog, Thunderstorm, and Clear Night with Stars). All weather data for six seeded cities lives behind a single clean weatherAdapter.ts file ready to connect to any real weather API.\n\n- Audience: Everyday travelers, commuters, outdoor planners, and frontend developers looking for an atmospheric weather dashboard starter with real data-visualization widgets.\n- Goal: Open directly into the live daytime sky forecast (#6EC1FF to #DDF1FF with deep #0F2033 ink) with immediate access to all 7 animated weather scenes, 6 seeded cities, °C/°F switching, hourly and 10-day forecasts, telemetry dials, and a scrubbable radar map.\n- Tone: Crisp Nordic atmospheric instrument: luminous sky gradients, translucent frosted cards with WCAG AA contrast in both daytime sky and nocturnal storm themes, and exact tabular numerals.\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/weather-forecast-app",
+      "updatedAt": 1797415919039,
       "refs": [
         {
-          "title": "3D Floorplan & Interior Studio · 动态实机录屏",
+          "title": "Weather Forecast App · 动态实机录屏",
           "tag": "动态录屏",
-          "src": "./assets/refs/daily-20261216-304-r1759-1.webp",
+          "src": "./assets/refs/daily-20261216-303-r1812-1.webp",
           "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
         },
         {
-          "title": "3D Floorplan & Interior Studio · 首屏与主视觉",
+          "title": "Weather Forecast App · 首屏与主视觉",
           "tag": "作品图 1",
-          "src": "./assets/refs/daily-20261216-304-r1759-2.jpg",
+          "src": "./assets/refs/daily-20261216-303-r1812-2.jpg",
           "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
         },
         {
-          "title": "3D Floorplan & Interior Studio · 核心场景与版式",
+          "title": "Weather Forecast App · 核心场景与版式",
           "tag": "作品图 2",
-          "src": "./assets/refs/daily-20261216-304-r1759-3.jpg",
+          "src": "./assets/refs/daily-20261216-303-r1812-3.jpg",
           "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
         },
         {
-          "title": "3D Floorplan & Interior Studio · 实机交互与玩法",
+          "title": "Weather Forecast App · 实机交互与玩法",
           "tag": "作品图 3",
-          "src": "./assets/refs/daily-20261216-304-r1759-4.jpg",
+          "src": "./assets/refs/daily-20261216-303-r1812-4.jpg",
           "caption": "核心交互状态切换、控件细节与实时反馈画面。"
         },
         {
-          "title": "3D Floorplan & Interior Studio · 光影动效与高潮",
+          "title": "Weather Forecast App · 光影动效与高潮",
           "tag": "作品图 4",
-          "src": "./assets/refs/daily-20261216-304-r1759-5.jpg",
+          "src": "./assets/refs/daily-20261216-303-r1812-5.jpg",
           "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
         },
         {
-          "title": "3D Floorplan & Interior Studio · 完整闭环与细节",
+          "title": "Weather Forecast App · 完整闭环与细节",
           "tag": "作品图 5",
-          "src": "./assets/refs/daily-20261216-304-r1759-6.jpg",
+          "src": "./assets/refs/daily-20261216-303-r1812-6.jpg",
           "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
         }
       ],
-      "canonicalId": "vf:3d-floorplan-interior-studio",
+      "canonicalId": "vf:weather-forecast-app",
+      "archetype": "weather_clock"
+    },
+    {
+      "id": "dy-20261216-304",
+      "key": "DY-304",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "other",
+      "modelName": "DeepSeek V4.1 Flash (1214)",
+      "routedViews": [
+        "daily",
+        "products",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-16",
+      "title": "Personal Budget Dashboard",
+      "domain": "每日精选 / App · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "DeepSeek V4.1 Flash (1214)",
+        "VibeFather"
+      ],
+      "essence": "Track spending, search transactions, and adjust goals in a warm budget workspace saved in your browser.",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "DeepSeek V4.1 Flash (1214) × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "核心色板",
+          "canvas #F3F0E7 / panel #FFFDF8 / forest #183B32 / forest_soft #DCE8DF / ink #202722 / muted #626D65"
+        ],
+        [
+          "字体体系",
+          "Fraunces Variable（500/600） · Inter Variable（400/500/600/700） · IBM Plex Mono（400/500）"
+        ],
+        [
+          "核心结构与交互",
+          "Build an original, complete personal budget app branded [BRAND] for [OWNER_NAME], whose sample plan concerns [BUDGET_CONTEXT]. Use a monthly overview with a category donut and"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：DeepSeek V4.1 Flash (1214)（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（canvas #F3F0E7 / panel #FFFDF8 / forest #183B32 / forest_soft #DCE8DF / ink #202722 / muted #626D65），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# Personal Budget Dashboard\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild an original, complete personal budget app branded [BRAND] for [OWNER_NAME], whose sample plan concerns [BUDGET_CONTEXT]. Use a monthly overview with a category donut and daily spending chart, a searchable and filterable transaction ledger, editable budget goals with progress bars, and an accessible add-transaction dialog. Seed believable fixed data for [SAMPLE_MONTH], format amounts with [CURRENCY], and persist transactions and targets in localStorage. The polished application workspace is the first-screen visual anchor; do not add a marketing hero.\n\n- Audience: Individuals, students, households, and freelancers who want to understand a monthly plan and practice a complete budgeting workflow without signing up, linking financial accounts, or sending personal data to a service.\n- Goal: Let a visitor understand the sample month at a glance, find any transaction, adjust a category target, add an income or expense, and see every dependent figure and chart update correctly before and after a reload.\n- Tone: Calm, precise, encouraging, and nonjudgmental. Use short practical labels and plain helper text. Never shame overspending, promise savings, provide financial advice, or imp\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/personal-budget-dashboard",
+      "updatedAt": 1797415918039,
+      "refs": [
+        {
+          "title": "Personal Budget Dashboard · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261216-304-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Personal Budget Dashboard · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261216-304-r1812-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Personal Budget Dashboard · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261216-304-r1812-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Personal Budget Dashboard · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261216-304-r1812-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Personal Budget Dashboard · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261216-304-r1812-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Personal Budget Dashboard · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261216-304-r1812-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:personal-budget-dashboard",
       "archetype": "dashboard_saas"
+    },
+    {
+      "id": "dy-20261216-305",
+      "key": "DY-305",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "other",
+      "modelName": "Kimi K3.1",
+      "routedViews": [
+        "daily",
+        "games",
+        "othermodel"
+      ],
+      "discoveredDate": "2026-12-16",
+      "title": "Playable 3D Endless Runner",
+      "domain": "每日精选 / 游戏 · Skillry-Kimi K3.1",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Kimi K3.1",
+        "Skillry-Kimi K3.1"
+      ],
+      "essence": "可玩的 3D 无尽跑酷。 作者 @eandualem 实录：Same challenge. New model. A playable 3D runner 🎮 This time, I asked Kimi K3.1 to build an endless runner. No subagents. No other models. About an hou",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Kimi K3.1 × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        ],
+        [
+          "实测视觉色板",
+          "暗场高对比 · 主底 #171F1E / 高光/文字 #AEB09F / 核心强调 #786452 / 辅色 #314140 / 辅色 #43534E"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@eandualem：Same challenge. New model. A playable 3D runner 🎮 This time, I asked Kimi K3.1 to build an endless runner. No subagents. No other models. About an hour to build"
+        ],
+        [
+          "渲染与交互架构",
+          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Kimi K3.1（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #171F1E / 高光/文字 #AEB09F / 核心强调 #786452 / 辅色 #314140 / 辅色 #43534E），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · 可玩的 3D 无尽跑酷】\n- 原作者技术说明（@eandualem）：Same challenge. New model. A playable 3D runner 🎮 This time, I asked Kimi K3.1 to build an endless runner. No subagents. No other models. About an hour to build and test it. Then I asked it to record its own gameplay demo. This is what came back 👇\n- 实测色板规范：暗场高对比 · 主底 #171F1E / 高光/文字 #AEB09F / 核心强调 #786452 / 辅色 #314140 / 辅色 #43534E\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/kimi-k3-1/eandualem-141759",
+      "updatedAt": 1797415917039,
+      "refs": [
+        {
+          "title": "Playable 3D Endless Runner · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20261216-305-r1812-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Kimi K3.1），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Playable 3D Endless Runner · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20261216-305-r1812-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Playable 3D Endless Runner · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20261216-305-r1812-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Playable 3D Endless Runner · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20261216-305-r1812-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Playable 3D Endless Runner · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20261216-305-r1812-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Playable 3D Endless Runner · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20261216-305-r1812-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:eandualem-141759",
+      "archetype": "platformer_runner"
     },
     {
       "id": "dy-20261215-276",
