@@ -132,6 +132,7 @@ GENERIC_AI_BAN_RE = re.compile(
     r"falling\s+sand|neon\s+3d\s+chess|flappy\s+bird|tic[- ]?tac[- ]?toe|minesweeper|sudoku|wordle|"
     r"memory\s+match|focus\s+timer|habit\s+(?:companion|tracker)|pomodoro|todo\s+app|todo\s+list|"
     r"docs\s+site|word\s+puzzle|music\s+streaming\s+app|kanban\s+(?:project\s+)?board|"
+    r"personal\s+budget|budget\s+dashboard|expense\s+tracker|weather\s+forecast\s+app|podcast\s+&\s+audio\s+player|team\s+wiki\s+workspace|"
     r"local\s+ai\s+app|chat\s+app|chatbot|inference\s+engine\s+for\s+agents|open[- ]?webui|\bollama\b|\bwebui\b|"
     r"calculator\s+app|weather\s+card|clicker\s+game|idle\s+game|logo\s+reveal|lip[- ]?synced|"
     r"music\s+video|software\s+engineering\s+takeover|sticker\s+sign|"
@@ -1048,13 +1049,13 @@ def _derive_concise_title_from_prompt(prompt_text, slug=""):
     txt = re.sub(r"<[^>]+>", " ", prompt_text or "")
     txt = re.sub(r"\s+", " ", txt).strip().strip('"').strip("'")
     # Reject raw system-instruction prompts or first-person Twitter commentary
-    if not txt or len(txt) < 16 or re.match(
-        r"^(?:ask me|you are|system|role:|instructions?:|i\s+(?:guess|have|just|was|am|'ve|'m|think|tried)|we\s+|so\s+i\s+|finally\s+|today\s+|check\s+out\s+|here'?s\s+my\s+|just\s+|ok\s+|wow\s+|this\s+is\s+crazy|(?:claude\s+)?(?:opus|fable|sonnet|gpt|gemini|deepseek)\s+\d)",
+    if not txt or len(txt) < 16 or re.search(r"[\u3040-\u30ff\uac00-\ud7af]", txt[:120]) or re.match(
+        r"^(?://|ask me|you are|system|role:|instructions?:|i\s+(?:guess|have|just|was|am|'ve|'m|think|tried|asked)|we\s+|so\s+i\s+|finally\s+|today\s+|check\s+out\s+|here'?s\s+my\s+|just\s+|ok\s+|wow\s+|this\s+is\s+crazy|(?:claude\s+)?(?:code\b|opus|fable|sonnet|gpt|gemini|deepseek)\s*[\d(])",
         txt,
         re.I,
     ):
         return ""
-    if "@" in txt[:80] or "http" in txt[:80]:
+    if "@" in txt[:80] or "http" in txt[:80] or "//" in txt[:40]:
         return ""
     # Strip polite lead-ins like "Build me ", "Create a ", "Make a ", "I want you to build "
     cleaned = re.sub(
@@ -1063,11 +1064,17 @@ def _derive_concise_title_from_prompt(prompt_text, slug=""):
         txt,
         flags=re.I,
     ).strip()
-    first = re.split(r"[.!?\n;]|(?:\s+where\s+the\s+players\s+)|(?:\s+that\s+lets\s+you\s+)|(?:\s+using\s+only\s+)", cleaned, maxsplit=1)[0].strip(" ,:-")
+    first = re.split(
+        r"(?<!\d)\.(?!\d|js\b)|[!?\n;]|(?:\s+where\s+the\s+players\s+)|(?:\s+that\s+lets\s+you\s+)|(?:\s+using\s+only\s+)",
+        cleaned,
+        maxsplit=1,
+    )[0].strip(" ,:-")
     if len(first) < 14:
         first = cleaned[:72]
     if len(first) > 76:
         first = first[:76].rsplit(" ", 1)[0].strip(" ,:-")
+    if first.count("(") != first.count(")"):
+        first = re.sub(r"\s*\([^)]*$", "", first).strip(" ,:-")
     if len(first.split()) < 3 or len(first) < 14:
         return ""
     return first[0].upper() + first[1:]
@@ -1135,6 +1142,7 @@ def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family, 
                         "techTags": tech_tags,
                         "videoKey": video_key,
                         "mp4Url": mp4_url,
+                        "previewMp4Url": f"https://media.skillry.dev/{preview_key.lstrip('/')}" if preview_key else "",
                         "posterUrl": poster_url,
                         "demoUrl": str(obj.get("demoUrl") or "").strip(),
                         "postedAt": str(obj.get("postedAt") or obj.get("addedAt") or "").strip(),
@@ -1167,6 +1175,7 @@ def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family, 
         post_text = _extract_js_str_field(chunk, "postText")
         cat_raw = _extract_js_str_field(chunk, "category")
         video_key = _extract_js_str_field(chunk, "videoKey")
+        preview_key = _extract_js_str_field(chunk, "previewKey")
         demo_url = _extract_js_str_field(chunk, "demoUrl")
         posted_at = _extract_js_str_field(chunk, "postedAt") or _extract_js_str_field(chunk, "addedAt")
         remake_mp4 = _extract_js_str_field(chunk, "remakePreviewUrl")
@@ -1189,8 +1198,11 @@ def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family, 
             tech_tags = re.findall(r'"([^"]{1,32})"', m_tags.group(1))
 
         mp4_url = ""
+        preview_mp4_url = f"https://media.skillry.dev/{preview_key.lstrip('/')}" if preview_key else ""
         if video_key:
             mp4_url = f"https://media.skillry.dev/{video_key.lstrip('/')}"
+        elif preview_mp4_url:
+            mp4_url = preview_mp4_url
         elif remake_mp4 or orig_mp4:
             mp4_url = remake_mp4 or orig_mp4
         if not mp4_url:
@@ -1225,6 +1237,7 @@ def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family, 
             "techTags": tech_tags,
             "videoKey": video_key,
             "mp4Url": mp4_url,
+            "previewMp4Url": preview_mp4_url,
             "posterUrl": poster_url,
             "demoUrl": demo_url,
             "postedAt": posted_at,
@@ -1575,6 +1588,7 @@ def save_ai_6_refs(prefix, cand, max_webp_kb=240):
     title = cand.get("title", "精选 AI 作品")
     source = cand.get("source", "AI Showcase")
     mp4_url = (cand.get("mp4Url") or "").strip()
+    preview_mp4_url = (cand.get("previewMp4Url") or "").strip()
     webp_url = (cand.get("animatedWebp") or "").strip()
 
     # For Claude Fable 5.2 (skillry.dev), upgrade from tiny 416x234 README webp to real 1080p HD MP4!
@@ -1584,24 +1598,33 @@ def save_ai_6_refs(prefix, cand, max_webp_kb=240):
     frames, durations, nat_size = None, None, (0, 0)
     raw_webp = None
 
-    if mp4_url and get_ffmpeg_bin():
-        try:
-            mp4_bytes = fetch_bytes(mp4_url, timeout=36, retries=1, max_bytes=42 * 1024 * 1024)
-            # Auto-detect animated GIF/WebP served from extensionless URLs (e.g. GitHub user-attachments)
-            if mp4_bytes[:6] in (b"GIF87a", b"GIF89a") or (mp4_bytes[:4] == b"RIFF" and mp4_bytes[8:12] == b"WEBP"):
-                with Image.open(io.BytesIO(mp4_bytes)) as im:
-                    n_fr = getattr(im, "n_frames", 1)
-                    if n_fr >= 5:
-                        frames, durations = [], []
-                        for fi in range(n_fr):
-                            im.seek(fi)
-                            frames.append(im.convert("RGB").copy())
-                            durations.append(int(im.info.get("duration", 95) or 95))
-                        nat_size = frames[0].size
-            else:
-                frames, durations, nat_size = decode_mp4_frames(mp4_bytes, num_frames=22, max_w=1200)
-        except Exception as e:
-            print(f"    [INFO] MP4 upgrade fallback for {title[:32]}: {e}", file=sys.stderr, flush=True)
+    mp4_attempts = []
+    if mp4_url:
+        mp4_attempts.append((mp4_url, 45, 95 * 1024 * 1024))
+    if preview_mp4_url and preview_mp4_url != mp4_url:
+        mp4_attempts.append((preview_mp4_url, 22, 24 * 1024 * 1024))
+
+    if mp4_attempts and get_ffmpeg_bin():
+        for try_url, try_to, try_max in mp4_attempts:
+            try:
+                mp4_bytes = fetch_bytes(try_url, timeout=try_to, retries=1, max_bytes=try_max)
+                # Auto-detect animated GIF/WebP served from extensionless URLs (e.g. GitHub user-attachments)
+                if mp4_bytes[:6] in (b"GIF87a", b"GIF89a") or (mp4_bytes[:4] == b"RIFF" and mp4_bytes[8:12] == b"WEBP"):
+                    with Image.open(io.BytesIO(mp4_bytes)) as im:
+                        n_fr = getattr(im, "n_frames", 1)
+                        if n_fr >= 5:
+                            frames, durations = [], []
+                            for fi in range(n_fr):
+                                im.seek(fi)
+                                frames.append(im.convert("RGB").copy())
+                                durations.append(int(im.info.get("duration", 95) or 95))
+                            nat_size = frames[0].size
+                else:
+                    frames, durations, nat_size = decode_mp4_frames(mp4_bytes, num_frames=22, max_w=1200)
+                if frames is not None:
+                    break
+            except Exception as e:
+                print(f"    [INFO] MP4 fallback ({try_url.rsplit('/', 1)[-1][:26]}) for {title[:32]}: {e}", file=sys.stderr, flush=True)
 
     if frames is None and webp_url:
         try:
@@ -1937,10 +1960,10 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
 
 
 RAW_TWEET_TITLE_RE = re.compile(
-    r"^(?:i'?m\b|i\s+(?:just|made|built|asked|tried|love|hate|can'?t|had)\b|we\s+(?:just|made|built)\b|"
+    r"(?:[\u3040-\u30ff\uac00-\ud7af]|^//|^\"?claude\s+code\b|^(?:i'?m\b|i\s+(?:just|made|built|asked|tried|love|hate|can'?t|had)\b|we\s+(?:just|made|built)\b|"
     r"tried\s+|always\s+|this\s+is\s+|what\s+if\s+|vibe\s+coding\b|just\s+(?:built|made|asked|tried)\b|"
     r"my\s+first\b|look\s+at\b|check\s+out\b|here'?s\s+(?:my|a)\b|so\s+much\s+fun\b|holy\s+shit\b|"
-    r"(?:(?:claude\s+)?(?:opus|fable|sonnet|claude|gemini|gpt|kimi|deepseek)\s+\d[\d.]*\s+(?:is|just|built|made|created)\b))",
+    r"(?:(?:claude\s+)?(?:opus|fable|sonnet|claude|gemini|gpt|kimi|deepseek)\s*\d[\d.]*\s*(?:is|just|built|made|created)\b)))",
     re.I,
 )
 
@@ -2113,6 +2136,7 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             "title": rec["title"],
             "url": rec["pageUrl"],
             "mp4Url": rec["mp4Url"],
+            "previewMp4Url": rec.get("previewMp4Url", ""),
             "animatedWebp": "",
             "modelFamily": rec["modelFamily"],
             "modelName": rec["modelName"],
