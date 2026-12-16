@@ -151,8 +151,8 @@ LISTICLE_RE = re.compile(
     r"looking\s+back\s+at|\d+\s+years\s+of\b|activism|retrospective|obituary|dies\s+at|passes\s+away|"
     r"star\s+in\s+first\s+major\s+redesign|institutional\s+european|announces\s+plans|wins\s+competition|"
     r"telescope\s+unveils|year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
-    r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|selects\s+\d+|"
-    r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:[a-z-]+\s+){0,2}(?:best|new|projects|buildings|houses|"
+    r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|selects\s+\d+|weirdest|wildest|"
+    r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:[a-z-]+\s+){0,5}(?:best|new|projects|buildings|houses|"
     r"designs|products|chairs|lamps|gadgets|novelty|ways|things|tips|trends|works|picks|ideas|books))(?:\b|$)",
     re.I,
 )
@@ -1885,9 +1885,9 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
         m_stack = re.search(r'"stack":"([^"]*)"', chunk)
         stack = m_stack.group(1) if m_stack else ""
 
-        # Parse real nested "model":{"slug":"...","name":"..."} strictly inside THIS card's slice
+        # Parse real nested "model":{"slug":"...","name":"..."} strictly inside THIS card's slice (prefer explicit /models/<slug> authority)
         m_mod_obj = re.search(r'"model":\{[^}]*"name":"([^"]{2,48})"', chunk)
-        model_raw = decode_json_escapes(m_mod_obj.group(1).strip()) if m_mod_obj else default_model_name
+        model_raw = default_model_name or (decode_json_escapes(m_mod_obj.group(1).strip()) if m_mod_obj else "")
         if not model_raw:
             m_mod_str = re.search(r'"modelName":"([^"]{2,48})"', chunk)
             model_raw = decode_json_escapes(m_mod_str.group(1).strip()) if m_mod_str else ""
@@ -1945,33 +1945,12 @@ RAW_TWEET_TITLE_RE = re.compile(
 
 
 def parse_vibefather_live_pages(max_pages=8):
-    """Scan latest pages + game/3D/interactive facets + ALL Claude + ALL DeepSeek + top frontier model pages."""
+    """Scan dedicated Claude/DeepSeek/frontier model pages FIRST (so exact model attribution is never stolen by generic /templates pages), then facets & latest pages."""
     results = []
     seen_slugs = set()
     live_models, _ = fetch_vibefather_live_models()
 
-    # 1. Latest template pages across all models
-    for page_num in range(1, max_pages + 1):
-        url = "https://vibefather.ai/templates" if page_num == 1 else f"https://vibefather.ai/templates?page={page_num}"
-        raw = fetch_text(url, timeout=16)
-        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
-        if not raw:
-            break
-
-    # 2. High-craft game / 3D / interactive tool facets (skip brochure landing-page lists)
-    facet_urls = [
-        "https://vibefather.ai/templates?type=game",
-        "https://vibefather.ai/templates?type=game&page=2",
-        "https://vibefather.ai/templates?type=interactive",
-        "https://vibefather.ai/templates?type=tactile-ui",
-        "https://vibefather.ai/templates?type=toy",
-        "https://vibefather.ai/templates?type=web-app",
-    ]
-    for furl in facet_urls:
-        raw = fetch_text(furl, timeout=16)
-        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
-
-    # 3. Scan ALL Claude-family models, ALL DeepSeek models (1214 / V4.1 / future), and top 6 newest other frontier models (GPT-6.3 Astra first!)
+    # 1. Dedicated model pages FIRST: ALL Claude (Fable 5.2 / future Claude 5.6+ first), ALL DeepSeek (1214 / V4.1 / future), and top 6 other frontier models (GPT-6.3 Astra first!)
     claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c][:6]
     deepseek_models = [(sl, nm) for sl, nm, _ in live_models if "deepseek" in sl or "deepseek" in nm.lower()][:4]
     other_newest = [
@@ -1998,6 +1977,27 @@ def parse_vibefather_live_pages(max_pages=8):
     for sl, nm in other_newest:
         raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
         results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
+
+    # 2. High-craft game / 3D / interactive tool facets (skip brochure landing-page lists)
+    facet_urls = [
+        "https://vibefather.ai/templates?type=game",
+        "https://vibefather.ai/templates?type=game&page=2",
+        "https://vibefather.ai/templates?type=interactive",
+        "https://vibefather.ai/templates?type=tactile-ui",
+        "https://vibefather.ai/templates?type=toy",
+        "https://vibefather.ai/templates?type=web-app",
+    ]
+    for furl in facet_urls:
+        raw = fetch_text(furl, timeout=16)
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
+
+    # 3. Latest template pages across all models (catches any remaining unindexed works)
+    for page_num in range(1, max_pages + 1):
+        url = "https://vibefather.ai/templates" if page_num == 1 else f"https://vibefather.ai/templates?page={page_num}"
+        raw = fetch_text(url, timeout=16)
+        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs))
+        if not raw:
+            break
 
     return results
 
@@ -2461,6 +2461,8 @@ def discover_codrops_3d_candidates(seen_urls, seen_titles):
         link = (item.findtext("link") or "").strip()
         desc = clean_plain_text(item.findtext("description") or "", 180)
         if not link or not title or not is_single_work_title(title):
+            continue
+        if re.search(r"\b(?:interview|collective\s*#|roundup|inspiration|on\s+memory|case\s+study\s*:|meet\s+the)\b", f"{title} {desc}", re.I):
             continue
         if any(k in seen_urls for k in canonical_url_keys(link)) or title.lower() in seen_titles:
             continue
