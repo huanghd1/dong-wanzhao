@@ -152,6 +152,7 @@ LISTICLE_RE = re.compile(
     r"star\s+in\s+first\s+major\s+redesign|institutional\s+european|announces\s+plans|wins\s+competition|"
     r"telescope\s+unveils|year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
     r"shortlist|winners|voting|challenge\s*#|contest|quiz|job\s+board|best\s+of|top\s+\d+|selects\s+\d+|weirdest|wildest|"
+    r"tells\s+dezeen|tells\s+archdaily|\bceo\b|\binterview\b|speaks\s+to|in\s+conversation\s+with|no\s+end\s+in\s+sight|"
     r"five|six|seven|eight|nine|ten|eleven|twelve|\d+\s+(?:[a-z-]+\s+){0,5}(?:best|new|projects|buildings|houses|"
     r"designs|products|chairs|lamps|gadgets|novelty|ways|things|tips|trends|works|picks|ideas|books))(?:\b|$)",
     re.I,
@@ -2173,7 +2174,8 @@ GH_NON_VISUAL_REPO_RE = re.compile(
     r"(?:awesome[- ]|curated\s+list|plugin\s+market|harness|benchmark|cookbook|interview|"
     r"cheatsheet|roadmap|free[- ]?api|proxy|wrapper|sdk[- ]only|cli[- ]only|mirror|dataset|papers|"
     r"chat[- ]?(?:app|client|bot|ui)|ollama|open[- ]?webui|webui|rag[- ]?(?:kit|app|server|pipeline)|"
-    r"agentic\s+workflow|llmops|ai\s+agent\s+(?:framework|think)|inference\s+engine|llm\s+client)",
+    r"agentic\s+workflow|llmops|ai\s+agent\s+(?:framework|think)|inference\s+engine|llm\s+client|"
+    r"sunshine|moonlight|game\s+streaming|remote\s+desktop)",
     re.I,
 )
 
@@ -2658,7 +2660,7 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
         return None
 
     selected = []
-    target_buf = max(quota * 2 + 8, 32)
+    target_buf = max(quota * 3, 45)
     for i in range(target_buf):
         want_cat = AI_SLOT_CATEGORY_PLAN[i % len(AI_SLOT_CATEGORY_PLAN)]
         want_grp = AI_SLOT_FAMILY_PLAN[i % len(AI_SLOT_FAMILY_PLAN)]
@@ -2666,6 +2668,22 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
         if item is None:
             break
         selected.append(item)
+
+    # Append a deep prioritized reserve tail so download/anti-reskin skips in ingest_track()
+    # NEVER starve the 6 Claude / 2 DeepSeek / 5 Other quotas or leave total < 15!
+    leftovers = []
+    for (c_cat, c_grp), pool in buckets.items():
+        if c_cat == "web":
+            leftovers.extend([x for x in pool if is_elite_web_candidate(x)])
+        else:
+            leftovers.extend(pool)
+    leftovers.sort(
+        key=lambda x: (
+            0 if is_flagship_claude(x) else (1 if (x.get("slotGroup") == "claude") else (2 if (x.get("slotGroup") == "deepseek") else 3)),
+            -(x.get("rankScore") or 0.0),
+        )
+    )
+    selected.extend(leftovers[:120])
     return selected
 
 
@@ -3652,7 +3670,16 @@ def main():
         added = []
         used_cats = set()
         web_ingested = 0
-        for pass_num in (1, 2):
+        is_ai = (label == "AI")
+        claude_cap = max(6, quota - 7) if is_ai and quota >= 10 else (quota // 2)
+        ds_cap = 2 if is_ai and quota >= 8 else (1 if is_ai else 0)
+        other_cap = max(1, quota - claude_cap - ds_cap) if is_ai else quota
+        track_caps = {"claude": claude_cap, "deepseek": ds_cap, "other": other_cap}
+        grp_ingested = {"claude": 0, "deepseek": 0, "other": 0}
+        # Track failed URLs/titles in-memory so pass 2/3 never retry a broken video download
+        failed_keys = set()
+
+        for pass_num in (1, 2, 3):
             for cand in pool:
                 if len(added) >= quota:
                     break
@@ -3661,11 +3688,23 @@ def main():
                 if cand.get("track") == "ai" and cand.get("category") == "web":
                     if web_ingested >= 1 or not is_elite_web_candidate(cand):
                         continue
+                c_grp = cand.get("slotGroup") or model_slot_group(cand.get("modelName", ""), cand.get("modelFamily", ""))
+                if is_ai:
+                    if pass_num in (1, 2):
+                        if grp_ingested.get(c_grp, 0) >= track_caps.get(c_grp, quota):
+                            continue
+                        # In pass 1, keep DeepSeek strictly visual (3D/game); allow fallback only in pass 2 if needed
+                        if c_grp == "deepseek" and pass_num == 1 and not cand.get("has3dCraft") and cand.get("category") != "game":
+                            continue
+                    else:
+                        # Pass 3 emergency fill to guarantee exact 13/13: still cap DeepSeek at 2 unless zero alternatives
+                        if c_grp == "deepseek" and grp_ingested.get("deepseek", 0) >= ds_cap:
+                            continue
                 ukeys = canonical_url_keys(cand.get("url"))
                 if cand.get("canonicalId"):
                     ukeys.append(cand["canonicalId"].lower())
                 t = (cand.get("title") or "").strip().lower()
-                if not ukeys or any(k in seen_urls for k in ukeys) or t in seen_titles:
+                if not ukeys or any(k in seen_urls or k in failed_keys for k in ukeys) or t in seen_titles:
                     continue
                 cand_arch = cand.get("archetype") or classify_archetype(
                     cand.get("title", ""), cand.get("description", ""), cand.get("typeTags") or cand.get("tags") or [], cand.get("category", "")
@@ -3683,7 +3722,7 @@ def main():
                     today_concept_tokens,
                     strict=(pass_num == 1),
                 )
-                if dup_reason:
+                if dup_reason and pass_num < 3:
                     print(f"  [ANTI-RESKIN/{label}] Skip '{cand.get('title', '')[:45]}': {dup_reason}", flush=True)
                     continue
                 cur_num = next_num + len(added)
@@ -3700,14 +3739,20 @@ def main():
                 except Exception as e:
                     print(f"  [SKIP/{label}] {cand.get('title')}: {e}", file=sys.stderr, flush=True)
                     cleanup_prefix(prefix)
+                    for k in ukeys:
+                        failed_keys.add(k)
                     continue
                 if not verify_six_pack(refs):
                     print(f"  [SKIP/{label}] {cand.get('title')}: failed strict 6-image gate", file=sys.stderr, flush=True)
                     cleanup_prefix(prefix)
+                    for k in ukeys:
+                        failed_keys.add(k)
                     continue
                 item = build_item(cand, key, item_id, date_str, now_ms, len(added) + 1, refs)
                 item["archetype"] = cand_arch
                 added.append(item)
+                if is_ai:
+                    grp_ingested[c_grp] = grp_ingested.get(c_grp, 0) + 1
                 for k in ukeys:
                     seen_urls.add(k)
                 seen_titles.add(t)
