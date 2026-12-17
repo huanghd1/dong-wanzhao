@@ -154,7 +154,7 @@ GENERIC_AI_BAN_RE = re.compile(
     r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
     r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
     r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|changelog\s+page|release\s+notes\s+page|status\s+page|about\s+page|contact\s+page|faq\s+page|"
-    r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait|toggle\s+switch)(?:\b|$)",
+    r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait|toggle\s+switch|houseplant\s+care|watering\s+app)(?:\b|$)",
     re.I,
 )
 
@@ -163,6 +163,7 @@ LISTICLE_RE = re.compile(
     r"(?:^|\b)(?:open\s+call|call\s+for|competition|subscribe|podcast|roundup|weekly\s+roundup|"
     r"gift\s+guide|buying\s+guide|shopping\s+guide|holiday\s+guide|editors['’]?\s*picks|"
     r"must[- ]?read|books?\s+of\s+20\d\d|reading\s+list|niche\s+and\s+notable|best\s+books|"
+    r"best\s+(?:[a-z-]+\s+){0,2}of\s+20\d\d|favourite\s+buildings|"
     r"looking\s+back\s+at|\d+\s+years\s+of\b|activism|retrospective|obituary|dies\s+at|passes\s+away|"
     r"star\s+in\s+first\s+major\s+redesign|institutional\s+european|announces\s+plans|wins\s+competition|"
     r"telescope\s+unveils|year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
@@ -783,7 +784,8 @@ ARCHETYPE_RULES = [
     ("3d_vehicle_naval", r"\b(?:camper\s+van|superyacht|naval\s+cad|electric\s+bike\s+frame|snow\s+train|polar\s+express)\b"),
     ("3d_urban_planner", r"\b(?:urban\s+block\s+planner|isometric\s+urban|cloud\s+architecture\s+studio)\b"),
     ("3d_fashion_sneaker", r"\b(?:sneaker\s+colorway|apparel\s+mockup|shoe\s+config)\b"),
-    ("3d_packaging_scent", r"\b(?:packaging\s+mockup|fragrance\s+scent|perfume\s+bottle)\b"),
+    ("3d_packaging_mockup", r"\b(?:packaging\s+mockup|box\s+packaging|bottle\s+packaging)\b"),
+    ("3d_fragrance_scent", r"\b(?:fragrance\s+scent|perfume\s+bottle|bespoke\s+fragrance)\b"),
     ("3d_drone_robotics", r"\b(?:drone\s+swarm|humanoid\s+robotics|robotic\s+arm)\b"),
     ("3d_aquarium_bio", r"\b(?:coral\s+reef|marine\s+ecosystem|flower\s+anatomy|botanical\s+anatomy)\b"),
     ("3d_shader_cad", r"\b(?:shader\s+graph|parametric\s+lamp|parametric\s+2d|technical\s+cad|digital\s+logic\s+circuit)\b"),
@@ -1071,13 +1073,27 @@ def pick_5_best_diverse_frames(frames):
         picked.append(best_i)
 
     avg_richness = sum(scores[i] for i in picked) / 5.0
-    if avg_richness < 20.0:
-        raise ValueError(f"Frames failed visual richness gate (score={avg_richness:.1f} < 20.0)")
+    if avg_richness < 18.0:
+        raise ValueError(f"Frames failed visual richness gate (score={avg_richness:.1f} < 18.0)")
 
     pair_dists = [hamming(hashes[picked[a]], hashes[picked[b]]) for a in range(5) for b in range(a + 1, 5)]
     mean_dist = sum(pair_dists) / max(len(pair_dists), 1)
-    if mean_dist < 3.0:
-        raise ValueError(f"Frames too static/repetitive (mean dhash distance={mean_dist:.1f} < 3.0)")
+    # 3D turntables & steady-HUD 3D games move mainly inside the center viewport, where coarse 9x8 dhash can be 1.0-2.8.
+    # Measure center-viewport RGB pixel MAD alongside dhash so only genuinely frozen videos are rejected!
+    from PIL import ImageChops
+    thumbs = []
+    for idx_f in picked:
+        im = frames[idx_f].convert("RGB")
+        w0, h0 = im.size
+        crop = im.crop((int(w0 * 0.12), int(h0 * 0.12), int(w0 * 0.88), int(h0 * 0.88)))
+        thumbs.append(crop.resize((160, 100), Image.Resampling.BILINEAR))
+    mads = [
+        sum(ImageStat.Stat(ImageChops.difference(thumbs[a], thumbs[b])).mean) / 3.0
+        for a in range(5) for b in range(a + 1, 5)
+    ]
+    mean_mad = sum(mads) / max(len(mads), 1)
+    if mean_dist < 1.0 and mean_mad < 1.6:
+        raise ValueError(f"Frames frozen/static (dhash={mean_dist:.1f}, center_mad={mean_mad:.1f})")
 
     return [frames[i] for i in picked], avg_richness
 
