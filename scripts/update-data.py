@@ -108,8 +108,20 @@ ELITE_3D_CRAFT_RE = re.compile(
     r"volumetric|caustic|fluid|cloth|physics|kinematic|robotic|tactical|hud|cockpit|flight|"
     r"open\s+world|driving|racing|shooter|fps|roguelike|dungeon|mech|space|orbital|planet|"
     r"globe|topographic|terrain|configurator|sculpt|claymation|architecture|cathedral|museum|"
-    r"synth|audio|fft|sequencer|timeline|lighting|lut|grading|pcb|circuit|hinge|engine|mechanical|"
-    r"optics|mirror|rainy|storm|papercraft|origami|diorama|voxel|isometric|procedural)",
+    r"synth|audio|fft|sequencer|lighting|lut|grading|pcb|circuit|hinge|(?:game|3d|physics|render|voxel|jet|turbine|steam|rocket)\s+engine|mechanical|"
+    r"optics|mirror|rainy|storm|papercraft|origami|diorama|voxel|isometric|procedural|cutaway|turntable|superyacht|naval\s+cad)",
+    re.I,
+)
+
+# Hard ban on AI video-generation / short film / motion-clip / audiogram / model-vs-model comparison videos
+VIDEO_GEN_BAN_RE = re.compile(
+    r"(?:short\s+film|full\s+film|entire\s+video|anime\s+short|one\s+shot,\s*no\s+cuts|podcast\s+animations?|"
+    r"audiogram|caption\s+studio|kinetic\s+type|kinetic\s+caption|video\s+maker|video\s+generator|text[- ]to[- ]video|"
+    r"ai\s+video\s+generat|music\s+video|lyric\s+video|movie\s+trailer|course\s+trailer|launch\s+film|product\s+film|"
+    r"promo\s+film|intro\s+video|explainer\s+video|birthday\s+film|\bremotion\b|\bsora\b|\bveo\s*\d|\brunway\s+gen|"
+    r"\bkling\b|\bseedance\b|\bpika\s+labs|\bhailuo\b|\bluma\s+dream|\bsuno\b|"
+    r"\b(?:kimi|opus|claude|fable|gpt|gemini|deepseek|minimax|glm)\s+vs\.?\s+(?:kimi|opus|claude|fable|gpt|gemini|deepseek|minimax|glm)\b|"
+    r"one[- ]?shotted\s+this\s+entire\s+video|generate\s+\d+\s+\w*\s*animations?)",
     re.I,
 )
 
@@ -133,6 +145,8 @@ GENERIC_AI_BAN_RE = re.compile(
     r"memory\s+match|focus\s+timer|habit\s+(?:companion|tracker)|pomodoro|todo\s+app|todo\s+list|"
     r"docs\s+site|word\s+puzzle|music\s+streaming\s+app|kanban\s+(?:project\s+)?board|"
     r"personal\s+budget|budget\s+dashboard|expense\s+tracker|weather\s+forecast\s+app|podcast\s+&\s+audio\s+player|team\s+wiki\s+workspace|"
+    r"webhook\s+inspector|replay\s+console|control\s+plane\s+for\s+autonomous|manage\s+agents|help\s+desk\s+ticketing|"
+    r"conditional\s+form|b2b\s+interactive\s+proposal|startup\s+financial\s+runway|usage\s+billing|movie\s+rating\s+community|retirement\s+monte\s+carlo|"
     r"local\s+ai\s+app|chat\s+app|chatbot|inference\s+engine\s+for\s+agents|open[- ]?webui|\bollama\b|\bwebui\b|"
     r"calculator\s+app|weather\s+card|clicker\s+game|idle\s+game|logo\s+reveal|lip[- ]?synced|"
     r"music\s+video|software\s+engineering\s+takeover|sticker\s+sign|"
@@ -140,7 +154,7 @@ GENERIC_AI_BAN_RE = re.compile(
     r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
     r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
     r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|changelog\s+page|release\s+notes\s+page|status\s+page|about\s+page|contact\s+page|faq\s+page|"
-    r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait)(?:\b|$)",
+    r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait|toggle\s+switch)(?:\b|$)",
     re.I,
 )
 
@@ -531,61 +545,200 @@ def model_slot_group(model_name, model_family=""):
     return "other"
 
 
+def _vendor_family(model_name):
+    nm = (model_name or "").lower()
+    if re.search(r"claude|fable|opus|sonnet|haiku|mythos|anthropic", nm):
+        return "claude"
+    if re.search(r"\bgpt\b|astra|\bsol\b", nm):
+        return "gpt"
+    if "gemini" in nm:
+        return "gemini"
+    if "deepseek" in nm:
+        return "deepseek"
+    if "minimax" in nm:
+        return "minimax"
+    if re.search(r"\bglm\b", nm):
+        return "glm"
+    if "kimi" in nm:
+        return "kimi"
+    if "grok" in nm:
+        return "grok"
+    if "qwen" in nm:
+        return "qwen"
+    if re.search(r"webgpu|three\.js|webgl", nm):
+        return "webgpu3d"
+    return ""
+
+
+def _model_version_tuple(model_name):
+    """Extract comparable numeric (major, minor) version tuple from any model name (e.g. Opus 5.6 -> (5, 6), GPT-6.3 -> (6, 3))."""
+    nm = (model_name or "").lower()
+    m = re.search(r"(?:v|k|m|gpt-?|glm-?|gemini\s*|grok\s*|opus\s*|sonnet\s*|fable\s*|haiku\s*|mythos\s*|claude\s*)(\d+)(?:\.(\d+))?", nm)
+    if m:
+        return (int(m.group(1)), int(m.group(2) or 0))
+    m2 = re.search(r"(\d+)\.(\d+)", nm)
+    if m2:
+        return (int(m2.group(1)), int(m2.group(2)))
+    return (0, 0)
+
+
+def _norm_model_slug(model_name):
+    s = re.sub(r"[^a-z0-9]+", "-", (model_name or "").lower()).strip("-")
+    return re.sub(r"-1214$", "", s)
+
+
+def get_current_live_claude_flagship(live_models=None):
+    """Dynamically return the #1 newest live Claude display name (e.g. Claude Fable 5.2 today; Claude Opus 5.6 / Claude 6 automatically when released)."""
+    if live_models is None:
+        live_models, _ = fetch_vibefather_live_models()
+    for _sl, nm, is_c in (live_models or []):
+        if is_c:
+            return nm
+    return "Claude Fable 5.2"
+
+
+def is_dynamic_claude_flagship(model_name, live_models=None):
+    """Return True if model_name is the #1 newest live Claude OR a brand-new unreleased-on-VF Claude leap (e.g. Opus 5.6 / Sonnet 5.6 / Fable 5.3 / Claude 6+)."""
+    if _vendor_family(model_name) != "claude":
+        return False
+    nm = (model_name or "").lower()
+    if live_models is None:
+        live_models, _ = fetch_vibefather_live_models()
+    live_claude = [(sl, name) for sl, name, is_c in (live_models or []) if is_c]
+    # Any brand-new Claude version leap (Opus 5.6+, Sonnet 5.6+, Fable 5.3+, Claude 6+) ALWAYS takes supreme flagship!
+    ver = _model_version_tuple(nm)
+    if re.search(r"(?:claude|opus|sonnet|mythos)\s*(?:5\.[6-9]|[6-9])|fable\s*(?:5\.[3-9]|[6-9])", nm):
+        # If live_claude has an even newer version, require matching or beating it
+        max_live_ver = max((_model_version_tuple(n) for _, n in live_claude), default=(5, 5))
+        if ver >= max_live_ver:
+            return True
+    if live_claude:
+        top_sl, top_nm = live_claude[0]
+        slug_norm = _norm_model_slug(nm)
+        if slug_norm == top_sl or top_nm.lower() in nm or top_sl in slug_norm:
+            return True
+        return False
+    return bool(re.search(r"fable\s*5\.[2-9]|claude\s*5\.[6-9]|opus\s*5\.[6-9]|claude\s*[6-9]", nm))
+
+
+def is_obsolete_model(model_name, live_models=None):
+    """
+    Dynamically reject previous-generation / obsolete models across EVERY vendor family
+    (e.g. Claude Opus 5.5 / Sonnet 5.5, GPT-6.2/6.1/6.0, Gemini 4 Argon, old Kimi K3.1, GLM-5.3)
+    while automatically welcoming ANY future release (Claude Opus 5.6, Claude 6, GPT-6.4, DeepSeek V4.2+)!
+    """
+    nm = (model_name or "").lower().strip()
+    if not nm:
+        return False
+    vendor = _vendor_family(nm)
+    if not vendor or vendor == "webgpu3d":
+        return False
+
+    # Explicit legacy/obsolete signatures from older generations
+    if vendor == "gemini" and ("argon" in nm or re.search(r"gemini\s*[123]\b", nm)):
+        return True
+    if vendor == "kimi" and "k3.1" in nm and "pro" not in nm and not re.search(r"k3\.[2-9]|k[4-9]", nm):
+        return True
+    if vendor == "gpt" and re.search(r"gpt-?(?:[345]\b|6\s+astra\b|6\.[012]\b)", nm):
+        return True
+    if vendor == "glm" and re.search(r"glm-?(?:[34]\b|5\.[0-3]\b)", nm):
+        return True
+    if vendor == "deepseek" and re.search(r"deepseek\s*(?:v[123]\b|r1\b|coder\s*v[12])", nm):
+        return True
+    if vendor == "claude" and re.search(r"(?:opus|sonnet|haiku)\s*(?:[34]\b|5\.[0-5]\b)|claude\s*(?:[34]\b|5\.[01]\b)", nm):
+        return True
+
+    if live_models is None:
+        live_models, _ = fetch_vibefather_live_models()
+    if not live_models:
+        return False
+
+    slug_norm = _norm_model_slug(nm)
+    ver = _model_version_tuple(nm)
+    fam_entries = [(sl, name) for sl, name, _ in live_models if _vendor_family(name) == vendor]
+    if not fam_entries:
+        return False
+
+    # If model's version is strictly newer than every live entry in its vendor family (brand-new launch day!), NEVER obsolete!
+    max_live_ver = max((_model_version_tuple(n) for _, n in fam_entries), default=(0, 0))
+    if ver > max_live_ver:
+        return False
+
+    # Keep only the newest live leader(s) per vendor:
+    # - gemini keeps top 2 siblings (e.g. Carbon + Neon)
+    # - claude keeps top 1 live flagship (or top 2 if #1 is a brand-new post-Fable-5.2 launch like Opus 5.6 so day-1 transition is smooth)
+    # - all other vendors keep strictly the #1 newest live generation
+    allow_k = 2 if vendor == "gemini" else 1
+    if vendor == "claude" and len(fam_entries) >= 2 and "fable-5-2" not in fam_entries[0][0]:
+        allow_k = 2
+    allowed_slugs = {sl for sl, _ in fam_entries[:allow_k]}
+    allowed_names = {name.lower() for _, name in fam_entries[:allow_k]}
+
+    if slug_norm in allowed_slugs or any(an in nm or sl in slug_norm for sl, an in zip(allowed_slugs, allowed_names)):
+        return False
+    # If this model is explicitly listed in fam_entries AFTER the top allow_k, it is superseded!
+    if any(slug_norm == sl or name.lower() in nm for sl, name in fam_entries[allow_k:]):
+        return True
+    return False
+
+
 def model_freshness_score(model_name, live_model_ranks=None, posted_at=""):
     """
-    Score models by REAL upstream release order (live_model_ranks from vibefather.ai/models)
-    + actual work post date (posted_at) + frontier version boost (GPT-6.3, Claude 5.6+, DeepSeek 1214/V4.2+, future!).
+    Dynamically score models by REAL upstream release order (vibefather.ai/models live rank)
+    + semantic version leap detection (so future Claude Opus 5.6 / Claude 6 / GPT-6.4 / DeepSeek V4.2+ auto-lead!)
+    + actual work post recency.
     """
     score = 0.0
     nm = (model_name or "").lower()
-    slug_norm = re.sub(r"[^a-z0-9]+", "-", nm).strip("-")
-    slug_base = re.sub(r"-1214$", "", slug_norm)
+    slug_norm = _norm_model_slug(nm)
+    live_models, ranks_live = fetch_vibefather_live_models()
+    ranks = live_model_ranks if live_model_ranks is not None else ranks_live
 
     # 1. Real live release order from vibefather.ai/models (index 0 = newest released model!)
-    ranks = live_model_ranks or {}
     if slug_norm in ranks:
-        score += max(4.0, 44.0 - ranks[slug_norm] * 2.0)
-    elif slug_base in ranks:
-        score += max(4.0, 44.0 - ranks[slug_base] * 2.0)
+        score += max(4.0, 46.0 - ranks[slug_norm] * 2.0)
     else:
         for rk_slug, rk_idx in ranks.items():
             if rk_slug in slug_norm or slug_norm in rk_slug:
-                score += max(4.0, 40.0 - rk_idx * 2.0)
+                score += max(4.0, 42.0 - rk_idx * 2.0)
                 break
         else:
-            if re.search(r"claude\s*5\.[6-9]|claude\s*[6-9]|fable\s*[5-9]", nm):
-                score += 42.0
-            elif re.search(r"gpt-?6\.[3-9]|gpt-?[7-9]", nm):
+            vendor = _vendor_family(nm)
+            if vendor == "claude" and is_dynamic_claude_flagship(model_name, live_models):
+                score += 46.0
+            elif vendor == "gpt":
                 score += 44.0
-            elif re.search(r"deepseek.*(?:1214|v4\.[1-9]|v[5-9]|r[2-9])", nm):
+            elif vendor == "deepseek":
                 score += 40.0
-            elif "opus" in nm or "sonnet" in nm:
-                score += 26.0
-            elif any(k in nm for k in ("minimax", "glm-5.4", "gpt-6.2", "gemini 4")):
+            elif vendor in ("minimax", "glm", "gemini", "kimi", "grok"):
                 score += 34.0
             else:
-                score += 14.0
+                score += 18.0
 
-    # Extra frontier leap boost: Claude Fable 5.2 is current #1 Claude flagship (+18), future Claude 5.6+/6+ (+24), GPT-6.3+ (+16), DeepSeek 1214+ (+16)
-    if re.search(r"claude\s*5\.[6-9]|claude\s*[6-9]|fable\s*5\.[3-9]|fable\s*[6-9]", nm):
-        score += 24.0
-    elif re.search(r"fable\s*5\.2|fable\s*5", nm):
+    # 2. Dynamic flagship & next-gen version leap boost (NEVER hardcoded to Fable 5.2 forever!)
+    if _vendor_family(nm) == "claude":
+        if re.search(r"(?:claude|opus|sonnet|mythos)\s*(?:5\.[6-9]|[6-9])|fable\s*(?:5\.[3-9]|[6-9])", nm):
+            score += 34.0
+        elif is_dynamic_claude_flagship(model_name, live_models):
+            score += 22.0
+    elif re.search(r"gpt-?(?:6\.[4-9]|[7-9])", nm):
+        score += 28.0
+    elif re.search(r"gpt-?6\.3", nm):
         score += 18.0
-    if re.search(r"gpt-?6\.[3-9]|gpt-?[7-9]", nm):
-        score += 16.0
-    if re.search(r"deepseek.*(?:1214|v4\.[1-9]|v[5-9]|r[2-9])", nm):
-        score += 16.0
+    elif re.search(r"deepseek.*(?:v4\.[2-9]|v[5-9]|r[2-9])", nm):
+        score += 28.0
+    elif re.search(r"deepseek.*(?:1214|v4\.1)", nm):
+        score += 18.0
 
-    # 2. Actual post recency (YYYY-MM-DD -> smooth recency bonus so newer showcases auto-lead)
+    # 3. Actual post recency (YYYY-MM-DD -> smooth recency bonus so newer showcases auto-lead)
     m_dt = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(posted_at or ""))
     if m_dt:
         y, mo, da = int(m_dt.group(1)), int(m_dt.group(2)), int(m_dt.group(3))
-        # Relative days since 2026-01-01, capped cleanly
         days = (y - 2026) * 365 + (mo - 1) * 30 + da
         score += max(-10.0, min(60.0, days * 0.08))
 
     if "multi-model" in nm or "gemini / gpt" in nm:
-        score -= 15.0
+        score -= 18.0
     return score
 
 
@@ -625,6 +778,15 @@ ARCHETYPE_RULES = [
     ("resume_cv", r"\b(?:resume|cv|curriculum\s+vitae)\b"),
     ("slide_deck", r"\b(?:deck|keynote|slides?|presentation)\b"),
     ("launch_promo", r"\b(?:launch\s+video|launch\s+film|launch\s+page|product\s+video|motion\s+spot|promo|commercial|trailer|announcement)\b"),
+    ("3d_cutaway_mech", r"\b(?:cutaway|jet\s+engine|turbine|espresso\s+machine|camera\s+lens|turbofan|internal\s+combustion)\b"),
+    ("3d_interior_arch", r"\b(?:floorplan|kitchen\s+cabinetry|interior\s+studio|villa\s+sun[- ]?path|architectural\s+villa)\b"),
+    ("3d_vehicle_naval", r"\b(?:camper\s+van|superyacht|naval\s+cad|electric\s+bike\s+frame|snow\s+train|polar\s+express)\b"),
+    ("3d_urban_planner", r"\b(?:urban\s+block\s+planner|isometric\s+urban|cloud\s+architecture\s+studio)\b"),
+    ("3d_fashion_sneaker", r"\b(?:sneaker\s+colorway|apparel\s+mockup|shoe\s+config)\b"),
+    ("3d_packaging_scent", r"\b(?:packaging\s+mockup|fragrance\s+scent|perfume\s+bottle)\b"),
+    ("3d_drone_robotics", r"\b(?:drone\s+swarm|humanoid\s+robotics|robotic\s+arm)\b"),
+    ("3d_aquarium_bio", r"\b(?:coral\s+reef|marine\s+ecosystem|flower\s+anatomy|botanical\s+anatomy)\b"),
+    ("3d_shader_cad", r"\b(?:shader\s+graph|parametric\s+lamp|parametric\s+2d|technical\s+cad|digital\s+logic\s+circuit)\b"),
     ("science_lab", r"\b(?:orrery|cymatics|chladni|acoustic\s+plate|physics\s+lab|science\s+lab|wave\s+lab|optics\s+lab)\b"),
     ("science_explainer", r"\b(?:explainer|how\s+the\s+[\w\s]+works|water\s+cycle|anatomy|periodic\s+table|why\s+the\s+sky)\b"),
     ("dev_console", r"\b(?:webhook|webhook\s+inspector|http\s+inspector|replay\s+console|api\s+(?:client|tester|debug|console)|http\s+client|sql\s+editor|log\s+viewer)\b"),
@@ -1271,8 +1433,9 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
         return _SKILLRY_CATALOG
 
     catalog = {}
+    live_models, _ = fetch_vibefather_live_models()
     routes = ["fable5-2", "gpt-astra-6-3"]
-    skip_non_model = set(SKILLRY_NON_MODEL_ROUTES) | {"ai-motion-graphics", "manus-2-launch-video", "product-launch-video", "fable-5-5"}
+    skip_non_model = set(SKILLRY_NON_MODEL_ROUTES) | {"ai-motion-graphics", "manus-2-launch-video", "product-launch-video", "fable-5-5", "opus-5-5", "sonnet-5-5", "gemini-4-argon", "kimi-k3-1"}
     if discover_all_routes:
         hub_html = fetch_text("https://skillry.dev/ai-videos", timeout=16)
         if hub_html:
@@ -1283,9 +1446,6 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                     continue
                 if rtl not in routes:
                     routes.append(rtl)
-        for must_rt in ("fable5-2", "gpt-astra-6-3", "gemini-4-argon", "kimi-k3-1", "opus-5-5"):
-            if must_rt not in routes:
-                routes.append(must_rt)
 
     for rt in routes[:12]:
         try:
@@ -1296,6 +1456,12 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
             page_title = m_t.group(1) if m_t else ""
             model_name = _skillry_route_to_model_name(rt, page_title)
             model_family, model_name = infer_model_info(model_name, "", f"{rt} {page_title}")
+            if is_obsolete_model(model_name, live_models):
+                print(
+                    f"    [skillry] /ai-videos/{rt:16s} -> skipped obsolete model ({model_name})",
+                    flush=True,
+                )
+                continue
 
             m_js = re.search(r"/assets/[a-z0-9_-]*videos-data-[A-Za-z0-9_-]+\.js", page_html, re.I)
             recs = []
@@ -1304,7 +1470,7 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                 js_txt = fetch_text(f"https://skillry.dev{m_js.group(0)}", timeout=22)
                 if js_txt:
                     recs = _parse_skillry_records_from_text(js_txt, rt, model_name, model_family, ssr_elite_only=False)
-            elif '{slug:"' in page_html and model_family == "claude":
+            elif '{slug:"' in page_html and model_family == "claude" and is_dynamic_claude_flagship(model_name, live_models):
                 mode = "elite-ssr"
                 recs = _parse_skillry_records_from_text(page_html, rt, model_name, model_family, ssr_elite_only=True)
             else:
@@ -1960,7 +2126,9 @@ def _parse_vibefather_cards_from_html(raw_html, seen_slugs, default_model_name="
 
 
 RAW_TWEET_TITLE_RE = re.compile(
-    r"(?:[\u3040-\u30ff\uac00-\ud7af]|^//|^\"?claude\s+code\b|^(?:i'?m\b|i\s+(?:just|made|built|asked|tried|love|hate|can'?t|had)\b|we\s+(?:just|made|built)\b|"
+    r"(?:[\u3040-\u30ff\uac00-\ud7af\U0001F300-\U0001FAFF\u2600-\u27BF]|最近用|做了一堆|整活|\bhh\b|^//|^\"?claude\s+code\b|"
+    r"^(?:i'?m\b|i\s+(?:just|made|built|asked|tried|used|love|hate|can'?t|had)\b|we\s+(?:just|made|built)\b|"
+    r"testing\s+out\b|one\s+prompt\.|show\s+me\s+the\s+next\b|"
     r"tried\s+|always\s+|this\s+is\s+|what\s+if\s+|vibe\s+coding\b|just\s+(?:built|made|asked|tried)\b|"
     r"my\s+first\b|look\s+at\b|check\s+out\b|here'?s\s+(?:my|a)\b|so\s+much\s+fun\b|holy\s+shit\b|"
     r"(?:(?:claude\s+)?(?:opus|fable|sonnet|claude|gemini|gpt|kimi|deepseek)\s*\d[\d.]*\s*(?:is|just|built|made|created)\b)))",
@@ -1969,21 +2137,24 @@ RAW_TWEET_TITLE_RE = re.compile(
 
 
 def parse_vibefather_live_pages(max_pages=8):
-    """Scan dedicated Claude/DeepSeek/frontier model pages FIRST (so exact model attribution is never stolen by generic /templates pages), then facets & latest pages."""
+    """Scan ONLY newest non-obsolete dedicated Claude/DeepSeek/frontier model pages FIRST (auto-tracking Opus 5.6 / Claude 6 / GPT-6.4 / DeepSeek V4.2+), then facets & latest pages."""
     results = []
     seen_slugs = set()
     live_models, _ = fetch_vibefather_live_models()
 
-    # 1. Dedicated model pages FIRST: ALL Claude (Fable 5.2 / future Claude 5.6+ first), ALL DeepSeek (1214 / V4.1 / future), and top 6 other frontier models (GPT-6.3 Astra first!)
-    claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c][:6]
-    deepseek_models = [(sl, nm) for sl, nm, _ in live_models if "deepseek" in sl or "deepseek" in nm.lower()][:4]
+    # 1. Dedicated model pages FIRST — strictly skip obsolete generations across every vendor!
+    claude_models = [(sl, nm) for sl, nm, is_c in live_models if is_c and not is_obsolete_model(nm, live_models)][:3]
+    deepseek_models = [
+        (sl, nm) for sl, nm, _ in live_models
+        if ("deepseek" in sl or "deepseek" in nm.lower()) and not is_obsolete_model(nm, live_models)
+    ][:2]
     other_newest = [
         (sl, nm) for sl, nm, is_c in live_models
-        if not is_c and "deepseek" not in sl and "deepseek" not in nm.lower()
-    ][:6]
+        if not is_c and "deepseek" not in sl and "deepseek" not in nm.lower() and not is_obsolete_model(nm, live_models)
+    ][:8]
 
     for sl, nm in claude_models:
-        for pno in (1, 2):
+        for pno in (1, 2, 3):
             u = f"https://vibefather.ai/models/{sl}" if pno == 1 else f"https://vibefather.ai/models/{sl}?page={pno}"
             raw = fetch_text(u, timeout=16)
             got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="claude")
@@ -1991,7 +2162,7 @@ def parse_vibefather_live_pages(max_pages=8):
             if len(got) < 12:
                 break
     for sl, nm in deepseek_models:
-        for pno in (1, 2):
+        for pno in (1, 2, 3):
             u = f"https://vibefather.ai/models/{sl}" if pno == 1 else f"https://vibefather.ai/models/{sl}?page={pno}"
             raw = fetch_text(u, timeout=16)
             got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other")
@@ -1999,8 +2170,13 @@ def parse_vibefather_live_pages(max_pages=8):
             if len(got) < 12:
                 break
     for sl, nm in other_newest:
-        raw = fetch_text(f"https://vibefather.ai/models/{sl}", timeout=16)
-        results.extend(_parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other"))
+        for pno in (1, 2):
+            u = f"https://vibefather.ai/models/{sl}" if pno == 1 else f"https://vibefather.ai/models/{sl}?page={pno}"
+            raw = fetch_text(u, timeout=16)
+            got = _parse_vibefather_cards_from_html(raw, seen_slugs, default_model_name=nm, default_model_family="other")
+            results.extend(got)
+            if len(got) < 12:
+                break
 
     # 2. High-craft game / 3D / interactive tool facets (skip brochure landing-page lists)
     facet_urls = [
@@ -2047,8 +2223,9 @@ def is_elite_web_candidate(cand):
 def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
     candidates = []
     added = set()
+    live_models, live_ranks_fetched = fetch_vibefather_live_models()
     if live_model_ranks is None:
-        _, live_model_ranks = fetch_vibefather_live_models()
+        live_model_ranks = live_ranks_fetched
 
     def push(c):
         ukeys = canonical_url_keys(c.get("url"))
@@ -2062,10 +2239,14 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             return
         if any(k in seen_urls or k in added for k in ukeys) or t in seen_titles:
             return
-        if GENERIC_AI_BAN_RE.search(f"{raw_title} {c.get('description','')}"):
+        # Hard-reject obsolete previous-generation models (Opus 5.5, Sonnet 5.5, GPT-6.2/6.1, Gemini 4 Argon, old Kimi K3.1, GLM-5.3)
+        if is_obsolete_model(c.get("modelName", ""), live_models):
+            return
+        full_text = f"{raw_title} {c.get('description','')}"
+        if GENERIC_AI_BAN_RE.search(full_text) or VIDEO_GEN_BAN_RE.search(full_text):
             return
         arch = classify_archetype(raw_title, c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
-        if arch in ("launch_promo", "resume_cv", "slide_deck", "portfolio"):
+        if arch in ("launch_promo", "resume_cv", "slide_deck", "portfolio", "dev_console"):
             return
 
         # Strict web quality gate: if a candidate is a website/landing page, it MUST pass elite 3D/Shader aesthetic bar!
@@ -2104,15 +2285,17 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             added.add(k)
         candidates.append(c)
 
-    # 1. Dynamic Multi-Model Curated Skillry.dev Discovery (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Argon, Kimi K3.1, AND future curated models!)
+    # 1. Dynamic Multi-Model Curated Skillry.dev Discovery (ONLY latest non-obsolete models + ONLY interactive/3D/game builds, ZERO AI video/film clips!)
     skillry_all = fetch_skillry_all_catalogs(discover_all_routes=True)
     sk_pushed = 0
     for rec in skillry_all.values():
         cat_raw = (rec.get("category") or "").lower()
-        if cat_raw in ("promo", "commercial", "ad"):
+        if cat_raw in ("promo", "commercial", "ad", "motion", "film", "video", "animation", "music-video", "trailer", "short-film", "cinematic", "explainer"):
             continue
-        cls_blob = f"{rec['title']} {rec.get('titleZh','')} {' '.join(rec.get('techTags') or [])}"
-        if cat_raw in ("3d", "motion", "film", "animation") and not re.search(
+        cls_blob = f"{rec['title']} {rec.get('titleZh','')} {rec.get('postText','')[:160]} {' '.join(rec.get('techTags') or [])}"
+        if VIDEO_GEN_BAN_RE.search(cls_blob):
+            continue
+        if cat_raw == "3d" and not re.search(
             r"\b(?:game|fps|shooter|rpg|racing|playable|simulator|arcade|puzzle|platformer|website|landing|app|dashboard|configurator|editor|synth)\b",
             cls_blob,
             re.I,
@@ -2199,6 +2382,8 @@ GH_NON_VISUAL_REPO_RE = re.compile(
     r"cheatsheet|roadmap|free[- ]?api|proxy|wrapper|sdk[- ]only|cli[- ]only|mirror|dataset|papers|"
     r"chat[- ]?(?:app|client|bot|ui)|ollama|open[- ]?webui|webui|rag[- ]?(?:kit|app|server|pipeline)|"
     r"agentic\s+workflow|llmops|ai\s+agent\s+(?:framework|think)|inference\s+engine|llm\s+client|"
+    r"control\s+plane|software\s+engineering|manage\s+agents|orchestrat|agent\s+manager|coding\s+agent|"
+    r"autonomous\s+software|dispatch|remotion|text[- ]to[- ]video|video\s+generat|menu\s+bar|coding\s+quota|usage\s+monitor|"
     r"sunshine|moonlight|game\s+streaming|remote\s+desktop)",
     re.I,
 )
@@ -2280,17 +2465,18 @@ def _extract_github_readme_media(readme_txt, full_name, branch):
 
 
 def discover_github_ai_3d_candidates(seen_urls, seen_titles):
-    """Real-time global GitHub Search for high-star Claude Fable 5.2+/MCP, DeepSeek 1214+, and WebGPU/Three.js 3D & game projects with real demo media."""
+    """Real-time global GitHub Search for high-star latest Claude/MCP, DeepSeek 1214+, and WebGPU/Three.js 3D & game projects with real demo media."""
     out = []
     seen_repos = set()
+    live_claude_name = get_current_live_claude_flagship()
     queries = [
-        # 1. Latest Claude Fable 5.2 / Claude Code / Blender & Godot MCP 3D & Game showcases
-        ("claude", "Claude Fable 5.2", "stars", 'claude (threejs OR webgl OR "blender mcp" OR "godot mcp" OR shader OR "3d game") stars:>25'),
-        ("claude", "Claude Fable 5.2", "updated", '"claude" (threejs OR webgl OR "3d game" OR blender OR shader) stars:>15'),
-        # 2. Latest DeepSeek (1214 / V4 / R1) 3D, Game, Shader & Interactive visual showcases
+        # 1. Latest Claude (Fable 5.2 today; Opus 5.6 / Claude 6+ automatically!) / Blender & Godot MCP / Three.js 3D & Game showcases
+        ("claude", live_claude_name, "stars", 'claude (threejs OR webgl OR "blender mcp" OR "godot mcp" OR shader OR "3d game") stars:>25'),
+        ("claude", live_claude_name, "updated", '"claude" (threejs OR webgpu OR "3d game" OR "blender mcp" OR shader) stars:>12 pushed:>2026-06-01'),
+        # 2. Latest DeepSeek (1214 / V4.1+ / future V4.2+) 3D, Game, Shader & Interactive visual showcases
         ("deepseek", "DeepSeek V4.1 Flash (1214)", "updated", 'deepseek (threejs OR webgl OR 3d OR game OR shader OR physics) stars:>12'),
         ("deepseek", "DeepSeek V4.1 Flash (1214)", "stars", 'deepseek (game OR 3d OR threejs OR webgl OR canvas OR simulator) stars:>20'),
-        # 3. Global frontier WebGPU / Three.js / GPT-6.3 3D games & engines
+        # 3. Global frontier WebGPU / Three.js / GPT-6.3+ 3D games & engines
         ("other", "WebGPU / Three.js 3D", "updated", '(threejs OR webgpu) (game OR shader OR raytracing OR physics) stars:>80 pushed:>2026-06-01'),
     ]
 
@@ -2312,9 +2498,9 @@ def discover_github_ai_3d_candidates(seen_urls, seen_titles):
             if any(k in seen_urls for k in canonical_url_keys(html_url)):
                 continue
             blob = f"{fn} {desc} {' '.join(topics)}"
-            if GH_NON_VISUAL_REPO_RE.search(blob) or GENERIC_AI_BAN_RE.search(blob):
+            if GH_NON_VISUAL_REPO_RE.search(blob) or GENERIC_AI_BAN_RE.search(blob) or VIDEO_GEN_BAN_RE.search(blob):
                 continue
-            # Require genuine 3D / WebGL / Shader / Blender / Game craft signal (block generic SaaS/RAG repos)
+            # Require genuine 3D / WebGL / Shader / Blender / Game craft signal (block generic SaaS/RAG/dispatch repos)
             if not ELITE_3D_CRAFT_RE.search(blob):
                 continue
             seen_repos.add(fn)
@@ -2339,14 +2525,14 @@ def discover_github_ai_3d_candidates(seen_urls, seen_titles):
             fam, mname = infer_model_info("", "claude" if grp == "claude" else "other", f"{desc} {readme[:600]}")
             if grp == "claude":
                 fam = "claude"
-                if mname in ("Claude Series", "Multi-Model AI") or ("claude" not in mname.lower() and "fable" not in mname.lower()):
+                if mname in ("Claude Series", "Multi-Model AI") or is_obsolete_model(mname) or ("claude" not in mname.lower() and "fable" not in mname.lower()):
                     mname = default_model
             elif grp == "deepseek":
                 fam = "other"
-                if "deepseek" not in mname.lower():
+                if "deepseek" not in mname.lower() or is_obsolete_model(mname):
                     mname = default_model
             else:
-                if mname in ("Multi-Model AI", "Claude Series"):
+                if mname in ("Multi-Model AI", "Claude Series") or is_obsolete_model(mname):
                     mname = default_model
 
             cat = guess_ai_category(f"{pretty_title} {desc} {' '.join(topics)}", type_tags=topics)
@@ -2402,6 +2588,9 @@ def discover_threejs_showcase_candidates(seen_urls, seen_titles):
         tid = t.get("id")
         raw_title = re.sub(r":[a-z0-9_+-]+:", "", (t.get("title") or "")).strip()
         if not raw_title or len(raw_title) < 6 or not is_single_work_title(raw_title):
+            continue
+        created_pre = (t.get("created_at") or "")[:10]
+        if created_pre and created_pre < "2025-01-01":
             continue
         url = f"https://discourse.threejs.org/t/{t.get('slug', 'showcase')}/{tid}"
         if any(k in seen_urls for k in canonical_url_keys(url)) or raw_title.lower() in seen_titles:
@@ -2559,12 +2748,10 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
     other_model_counts = {}
     web_picked = [0]
 
+    live_models, _ = fetch_vibefather_live_models()
+
     def is_flagship_claude(c):
-        return bool(re.search(
-            r"fable\s*5\.[2-9]|fable\s*[6-9]|claude\s*5\.[6-9]|claude\s*[6-9]|opus\s*5\.[6-9]|opus\s*[6-9]|sonnet\s*5\.[6-9]|sonnet\s*[6-9]",
-            str(c.get("modelName") or ""),
-            re.I,
-        ))
+        return is_dynamic_claude_flagship(str(c.get("modelName") or ""), live_models)
 
     def pop_diverse(pool, grp, strict=True, allow_web=False, flagship_only=False):
         for idx, c in enumerate(pool):
