@@ -154,7 +154,9 @@ GENERIC_AI_BAN_RE = re.compile(
     r"blog\s+and\s+portfolio|developer\s+portfolio|minimal\s+portfolio|creative\s+portfolio|"
     r"launch\s+video|product\s+video|promo\s+video|motion\s+spot|commercial\s+film|ad\s+film|travel\s+ad|\bad\s+for\b|"
     r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|changelog\s+page|release\s+notes\s+page|status\s+page|about\s+page|contact\s+page|faq\s+page|"
-    r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait|toggle\s+switch|houseplant\s+care|watering\s+app)(?:\b|$)",
+    r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait|toggle\s+switch|houseplant\s+care|watering\s+app|"
+    r"mockup\s+studio|color\s+ramp|sleeve\s+label|vinyl\s+record\s+sleeve|pop[- ]?up\s+paper|letterpress\s+card|"
+    r"holiday\s+tree|gift\s+atelier|espresso\s+machine\s+atelier|lever\s+espresso|physics\s+ai\s+toolkit|pinneapple|19-shot\s+film)(?:\b|$)",
     re.I,
 )
 
@@ -163,7 +165,7 @@ LISTICLE_RE = re.compile(
     r"(?:^|\b)(?:open\s+call|call\s+for|competition|subscribe|podcast|roundup|weekly\s+roundup|"
     r"gift\s+guide|buying\s+guide|shopping\s+guide|holiday\s+guide|editors['’]?\s*picks|"
     r"must[- ]?read|books?\s+of\s+20\d\d|reading\s+list|niche\s+and\s+notable|best\s+books|"
-    r"best\s+(?:[a-z-]+\s+){0,2}of\s+20\d\d|favourite\s+buildings|"
+    r"best\s+(?:[a-z-]+\s+){0,2}of\s+20\d\d|favourite\s+buildings|homelessness|youth\s+centre|charity|exhibition\s+stresses|"
     r"looking\s+back\s+at|\d+\s+years\s+of\b|activism|retrospective|obituary|dies\s+at|passes\s+away|"
     r"star\s+in\s+first\s+major\s+redesign|institutional\s+european|announces\s+plans|wins\s+competition|"
     r"telescope\s+unveils|year\s+in\s+review|highlights\s+from|most\s+popular|curated\s+list|this\s+week|colou?r\s+of\s+the\s+year|"
@@ -2272,7 +2274,9 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             c["category"] = "web"
 
         craft_blob = f"{raw_title} {c.get('description', '')} {' '.join(c.get('typeTags') or [])} {' '.join(c.get('effectTags') or [])}"
-        has_3d_craft = bool(ELITE_3D_CRAFT_RE.search(craft_blob))
+        src_name = str(c.get("source") or "")
+        is_curated_viral = src_name.startswith("Skillry-") or src_name in ("Fable5.2-Showcase", "Three.js Showcase", "Codrops 3D")
+        has_3d_craft = bool(ELITE_3D_CRAFT_RE.search(craft_blob)) or is_curated_viral
         has_workflow_tools = bool(re.search(
             r"blender\s*mcp|three\.?js|webgl|webgpu|glsl|shader|ray\s*trac|pbr|kinematic|synth|audio|physics|procedural|cad|configurator",
             craft_blob,
@@ -2285,12 +2289,11 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         c["has3dCraft"] = has_3d_craft
 
         fresh = model_freshness_score(c.get("modelName", ""), live_model_ranks, c.get("postedAt", ""))
-        src_name = str(c.get("source") or "")
         quality_bonus = (
-            (18.0 if has_3d_craft else -6.0)
-            + (14.0 if c.get("category") == "game" else 0.0)
-            + (10.0 if has_workflow_tools else 0.0)
-            + (14.0 if src_name in ("Three.js Showcase", "Codrops 3D") else 0.0)
+            (16.0 if has_3d_craft else 0.0)
+            + (24.0 if is_curated_viral else 0.0)
+            + (12.0 if c.get("category") == "game" else 0.0)
+            + (8.0 if has_workflow_tools else 0.0)
             + (8.0 if c.get("popular") else 0.0)
             + (6.0 if c.get("hasVerbatimPrompt") else 0.0)
             + (4.0 if c.get("mp4Url") else 0.0)
@@ -2784,9 +2787,9 @@ def select_balanced_ai(candidates, quota, recent_7d_arch=None, recent_150_tokens
             c_toks = c.get("conceptTokens") or concept_tokens(c.get("title", ""), c.get("description", ""))
             mname = (c.get("modelName") or "").lower()
             if grp == "other":
-                # Allow up to 2 for the brand-new flagship (e.g. GPT-6.3 Astra), 1 for older other models in strict pass
+                # Allow up to 4 for the brand-new #1 frontier flagship (e.g. GPT-6.3 Astra / future GPT-6.4+) so top curated aesthetic works shine
                 is_flagship_other = bool(re.search(r"gpt-?6\.[3-9]|gpt-?[7-9]", mname))
-                other_cap = (2 if is_flagship_other else 1) if strict else 2
+                other_cap = (4 if is_flagship_other else 2) if strict else 5
                 if other_model_counts.get(mname, 0) >= other_cap:
                     continue
             reason = is_reskin_duplicate(
