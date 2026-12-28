@@ -156,7 +156,10 @@ GENERIC_AI_BAN_RE = re.compile(
     r"waitlist\s+page|pricing\s+page|coming\s+soon|login\s+page|404\s+page|changelog\s+page|release\s+notes\s+page|status\s+page|about\s+page|contact\s+page|faq\s+page|"
     r"says\s+goodbye\s+to\s+opus|birthday\s+film|egg\s+timer|painting\s+a\s+portrait|toggle\s+switch|houseplant\s+care|watering\s+app|"
     r"mockup\s+studio|color\s+ramp|sleeve\s+label|vinyl\s+record\s+sleeve|pop[- ]?up\s+paper|letterpress\s+card|"
-    r"holiday\s+tree|gift\s+atelier|espresso\s+machine\s+atelier|lever\s+espresso|physics\s+ai\s+toolkit|pinneapple|19-shot\s+film)(?:\b|$)",
+    r"holiday\s+tree|gift\s+atelier|espresso\s+machine\s+atelier|lever\s+espresso|physics\s+ai\s+toolkit|pinneapple|19-shot\s+film|"
+    r"cap\s+table|dilution\s+modeler|net\s+worth\s+tracker|personal\s+wealth|academic\s+research\s+paper|"
+    r"wardrobe\s+outfit|audiobook\s+chapter|smart\s+home\s+app|serverless\s+edge\s+database|cloud\s+platform|"
+    r"lifestyle\s+notes|mobile\s+app\b|tracker\s+app\b|g502\s+hub|logitech\s+g502|drop\s+store|console\s+specimen)(?:\b|$)",
     re.I,
 )
 
@@ -309,7 +312,11 @@ def save_feed(feed):
 
 
 def canonical_url_keys(url):
-    u = (url or "").split("?")[0].rstrip("/").lower()
+    raw_l = (url or "").strip().lower()
+    m_sv = re.search(r"(https?://[^?#]*skillry\.dev/ai-videos/([^/?#]+))\?[^#]*\bvideo=([a-z0-9_-]+)", raw_l)
+    if m_sv:
+        return [f"{m_sv.group(1)}?video={m_sv.group(3)}", f"skillry:{m_sv.group(2)}:v{m_sv.group(3)}"]
+    u = raw_l.split("?")[0].rstrip("/")
     keys = [u] if u else []
     if "sketchfab.com/" in u:
         m = re.search(r"([0-9a-f]{32})$", u)
@@ -1213,7 +1220,7 @@ def _skillry_route_to_model_name(route, page_title=""):
     # Extract model name from <title> like "Gemini 4 Argon videos: ..." or "Claude 6 videos: ..."
     m = re.match(r"([A-Za-z0-9 ._-]{3,36}?)\s+videos\b", clean_plain_text(page_title, 90), re.I)
     if m:
-        nm = m.group(1).strip()
+        nm = re.sub(r"^(?:awesome|best|top)\s+", "", m.group(1).strip(), flags=re.I).strip()
         if re.match(r"^(?:opus|sonnet|haiku|fable|mythos)\b", nm, re.I):
             nm = "Claude " + nm
         return nm
@@ -1437,13 +1444,109 @@ def _parse_skillry_records_from_text(blob_txt, route, model_name, model_family, 
     return recs
 
 
+def _parse_skillry_v2_main_bundle(main_js, page_html, route, model_name, model_family):
+    """
+    Decode Skillry v2 X-viral model catalogs embedded in /assets/main-*.js
+    (e.g. Claude Opus 5.6: 254 X showcases with en/zh/cat/author/post/quote/prompt/media -> w1280.mp4 / w1920.mp4,
+    and any future Claude 6 / Opus 5.7 / GPT-6.4 routes using the same architecture!).
+    """
+    if not main_js or not page_html:
+        return []
+    hashes = list(dict.fromkeys(re.findall(rf"{re.escape(route)}/([a-z0-9]{{8,24}})/cover\.webp", page_html, re.I)))
+    arr = None
+    for h_tok in hashes[:6]:
+        pos = main_js.find(h_tok)
+        if pos < 0:
+            continue
+        st = main_js.rfind("JSON.parse(", 0, pos)
+        if st < 0 or pos - st > 350000:
+            continue
+        q = main_js[st + 11]
+        if q not in ("`", '"', "'"):
+            continue
+        p = st + 12
+        n_len = len(main_js)
+        buf = []
+        while p < n_len:
+            ch = main_js[p]
+            if ch == "\\" and p + 1 < n_len:
+                nx = main_js[p + 1]
+                buf.append(nx if nx in ("\\", q, "$") else ("\\" + nx))
+                p += 2
+                continue
+            if ch == q:
+                break
+            buf.append(ch)
+            p += 1
+        try:
+            cand_arr = json.loads("".join(buf))
+            if isinstance(cand_arr, list) and cand_arr and isinstance(cand_arr[0], dict) and cand_arr[0].get("media"):
+                arr = cand_arr
+                break
+        except Exception:
+            continue
+    if not arr:
+        return []
+
+    m_up = re.search(r'"uploadDate":"(20\d\d-\d\d-\d\d)', page_html)
+    upload_dt = m_up.group(1) if m_up else today_dash()
+    cat_map = {
+        "games": "game",
+        "game": "game",
+        "3d": "3d",
+        "science": "interactive",
+        "products": "interactive",
+        "product": "interactive",
+        "interactive": "interactive",
+        "stories": "motion",
+        "motion": "motion",
+    }
+    recs = []
+    for obj in arr:
+        if not isinstance(obj, dict):
+            continue
+        media = str(obj.get("media") or "").strip()
+        en = str(obj.get("en") or "").strip()
+        zh = str(obj.get("zh") or "").strip()
+        wid = str(obj.get("id") or media[:10]).strip()
+        if not media or not en:
+            continue
+        cat_orig = str(obj.get("cat") or "").strip().lower()
+        cat_mapped = cat_map.get(cat_orig, cat_orig or "interactive")
+        slug = f"{route}-{wid}-{media[:8]}"
+        post_url = str(obj.get("post") or "").strip()
+        recs.append({
+            "slug": slug,
+            "route": route,
+            "modelName": model_name,
+            "modelFamily": model_family,
+            "title": en,
+            "titleZh": zh,
+            "authorHandle": str(obj.get("author") or "").strip(),
+            "postUrl": post_url,
+            "postText": str(obj.get("quote") or "").strip(),
+            "category": cat_mapped,
+            "techTags": [t for t in (obj.get("cat"), obj.get("skillName"), "X Viral Showcase") if t][:4],
+            "videoKey": f"{route}/{media}/w1280.mp4",
+            "mp4Url": f"https://media.skillry.dev/{route}/{media}/w1280.mp4",
+            "previewMp4Url": f"https://media.skillry.dev/{route}/{media}/w1920.mp4",
+            "posterUrl": f"https://media.skillry.dev/{route}/{media}/cover.webp",
+            "demoUrl": post_url,
+            "postedAt": upload_dt,
+            "promptText": str(obj.get("prompt") or "").strip(),
+            "pageUrl": f"https://skillry.dev/ai-videos/{route}?video={wid}",
+            "width": int(obj.get("width") or 1920),
+            "height": int(obj.get("height") or 1080),
+            "durationSeconds": float(obj.get("seconds") or 15),
+        })
+    return recs
+
+
 def fetch_skillry_all_catalogs(discover_all_routes=True):
     """
-    Dynamically discover curated model showcase routes on skillry.dev/ai-videos
-    that ship an editorial *-videos-data-*.js bundle (e.g. Claude Fable 5.2,
-    Gemini 4 Argon, Kimi K3.1, and any future curated model showcase).
-    Intentionally skips uncurated raw-tweet SSR dumps (such as opus-5-5, whose
-    clean curated works are pulled from VibeFather /models/claude-opus-5-5 instead).
+    Dynamically discover curated X-viral model showcase routes on skillry.dev/ai-videos
+    supporting BOTH legacy *-videos-data-*.js bundles AND modern Skillry v2 main-*.js embedded catalogs
+    (e.g. Claude Opus 5.6, GPT-6.3 Astra, Claude Fable 5.2, and any future Claude 6 / GPT-6.4 releases).
     Returns dict[slug_lower -> record].
     """
     global _SKILLRY_CATALOG
@@ -1452,7 +1555,7 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
 
     catalog = {}
     live_models, _ = fetch_vibefather_live_models()
-    routes = ["fable5-2", "gpt-astra-6-3"]
+    routes = ["opus-5-6", "gpt-astra-6-3", "fable5-2"]
     skip_non_model = set(SKILLRY_NON_MODEL_ROUTES) | {"ai-motion-graphics", "manus-2-launch-video", "product-launch-video", "fable-5-5", "opus-5-5", "sonnet-5-5", "gemini-4-argon", "kimi-k3-1"}
     if discover_all_routes:
         hub_html = fetch_text("https://skillry.dev/ai-videos", timeout=16)
@@ -1465,6 +1568,7 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                 if rtl not in routes:
                     routes.append(rtl)
 
+    main_js_cache = {}
     for rt in routes[:12]:
         try:
             page_html = fetch_text(f"https://skillry.dev/ai-videos/{rt}", timeout=18)
@@ -1488,10 +1592,19 @@ def fetch_skillry_all_catalogs(discover_all_routes=True):
                 js_txt = fetch_text(f"https://skillry.dev{m_js.group(0)}", timeout=22)
                 if js_txt:
                     recs = _parse_skillry_records_from_text(js_txt, rt, model_name, model_family, ssr_elite_only=False)
-            elif '{slug:"' in page_html and model_family == "claude" and is_dynamic_claude_flagship(model_name, live_models):
+            if not recs:
+                m_main = re.search(r"/assets/main-[A-Za-z0-9_-]+\.js", page_html, re.I)
+                if m_main:
+                    mp = m_main.group(0)
+                    if mp not in main_js_cache:
+                        main_js_cache[mp] = fetch_text(f"https://skillry.dev{mp}", timeout=26)
+                    recs = _parse_skillry_v2_main_bundle(main_js_cache[mp], page_html, rt, model_name, model_family)
+                    if recs:
+                        mode = "v2-main"
+            if not recs and '{slug:"' in page_html and model_family == "claude" and is_dynamic_claude_flagship(model_name, live_models):
                 mode = "elite-ssr"
                 recs = _parse_skillry_records_from_text(page_html, rt, model_name, model_family, ssr_elite_only=True)
-            else:
+            if not recs:
                 print(
                     f"    [skillry] /ai-videos/{rt:16s} -> skipped (no curated editorial bundle)",
                     flush=True,
@@ -2220,20 +2333,28 @@ def parse_vibefather_live_pages(max_pages=8):
     return results
 
 
-def is_web_like_title(title, cat=""):
+def is_web_like_title(title, cat="", type_tags=None):
     t = (title or "").lower()
     if cat == "web":
         return True
-    return bool(re.search(r"\b(?:website|landing\s+page|homepage|booking\s+page|festival\s+page|storefront)\b", t))
+    tl = {str(x).lower() for x in (type_tags or [])}
+    if tl & {"landing page", "company site", "saas", "marketing", "e-commerce", "website", "homepage", "storefront"}:
+        return True
+    return bool(re.search(r"\b(?:website|landing\s+page|homepage|booking\s+page|festival\s+page|storefront|cloud\s+platform|drop\s+store|atelier)\b", t))
 
 
 def is_elite_web_candidate(cand):
-    """Strict gate for the AT MOST 1 allowed web work/day: must show genuine 3D/WebGL/Shader/Spatial craft (zero generic brochure sites)."""
+    """Strict gate for the AT MOST 1 allowed web work/day: must show genuine 3D/WebGL/Shader/Spatial craft (0 if none meets the bar!)."""
     blob = f"{cand.get('title', '')} {' '.join(cand.get('typeTags') or [])} {' '.join(cand.get('effectTags') or [])}"
     if not ELITE_3D_CRAFT_RE.search(blob):
         return False
-    # Still block mundane retail/hospitality/booking themes even if labeled 3D
-    if re.search(r"\b(?:winery|vineyard|ski\s+resort|booking|scheduler|job\s+board|recipe|podcast|ticketing|hotel|restaurant|cafe|shop|store|agency|directory)\b", blob, re.I):
+    # Block mundane retail/hospitality/booking/SaaS/finance themes even if labeled 3D
+    if re.search(
+        r"\b(?:winery|vineyard|ski\s+resort|booking|scheduler|job\s+board|recipe|podcast|ticketing|hotel|restaurant|"
+        r"cafe|shop|store|agency|directory|saas|cloud\s+platform|database|finance|wealth|cap\s+table|specimen|atelier)\b",
+        blob,
+        re.I,
+    ):
         return False
     return True
 
@@ -2264,19 +2385,23 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         if GENERIC_AI_BAN_RE.search(full_text) or VIDEO_GEN_BAN_RE.search(full_text):
             return
         arch = classify_archetype(raw_title, c.get("description", ""), c.get("typeTags") or [], c.get("category", ""))
-        if arch in ("launch_promo", "resume_cv", "slide_deck", "portfolio", "dev_console"):
+        if arch in ("launch_promo", "resume_cv", "slide_deck", "portfolio", "dev_console", "dashboard_saas", "ecommerce_shop", "agency_landing"):
             return
 
-        # Strict web quality gate: if a candidate is a website/landing page, it MUST pass elite 3D/Shader aesthetic bar!
-        if is_web_like_title(raw_title, c.get("category", "")):
+        # Strict web quality gate: ANY website/SaaS/landing page MUST pass elite 3D/Shader bar and share the hard web <= 1 cap!
+        if is_web_like_title(raw_title, c.get("category", ""), c.get("typeTags")):
             if not is_elite_web_candidate(c):
                 return
             c["category"] = "web"
 
         craft_blob = f"{raw_title} {c.get('description', '')} {' '.join(c.get('typeTags') or [])} {' '.join(c.get('effectTags') or [])}"
         src_name = str(c.get("source") or "")
-        is_curated_viral = src_name.startswith("Skillry-") or src_name in ("Fable5.2-Showcase", "Three.js Showcase", "Codrops 3D")
+        is_x_viral = src_name.startswith("Skillry-") or src_name == "Fable5.2-Showcase"
+        is_curated_viral = is_x_viral or src_name in ("Three.js Showcase", "Codrops 3D")
         has_3d_craft = bool(ELITE_3D_CRAFT_RE.search(craft_blob)) or is_curated_viral
+        # VibeFather non-game templates MUST have genuine visual/3D/Shader/Audio/Physics craft — NEVER mundane CRUD/UI screens!
+        if src_name == "VibeFather" and c.get("category") != "game" and not ELITE_3D_CRAFT_RE.search(craft_blob):
+            return
         has_workflow_tools = bool(re.search(
             r"blender\s*mcp|three\.?js|webgl|webgpu|glsl|shader|ray\s*trac|pbr|kinematic|synth|audio|physics|procedural|cad|configurator",
             craft_blob,
@@ -2291,7 +2416,7 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         fresh = model_freshness_score(c.get("modelName", ""), live_model_ranks, c.get("postedAt", ""))
         quality_bonus = (
             (16.0 if has_3d_craft else 0.0)
-            + (24.0 if is_curated_viral else 0.0)
+            + (38.0 if is_x_viral else (24.0 if is_curated_viral else 0.0))
             + (12.0 if c.get("category") == "game" else 0.0)
             + (8.0 if has_workflow_tools else 0.0)
             + (8.0 if c.get("popular") else 0.0)
@@ -2304,7 +2429,7 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
             added.add(k)
         candidates.append(c)
 
-    # 1. Dynamic Multi-Model Curated Skillry.dev Discovery (ONLY latest non-obsolete models + ONLY interactive/3D/game builds, ZERO AI video/film clips!)
+    # 1. Dynamic Multi-Model Curated Skillry.dev X-Viral Discovery (Claude Opus 5.6 144+ interactive X works, GPT-6.3 Astra, future Claude 6 / GPT-6.4!)
     skillry_all = fetch_skillry_all_catalogs(discover_all_routes=True)
     sk_pushed = 0
     for rec in skillry_all.values():
@@ -2314,7 +2439,9 @@ def discover_ai_candidates(seen_urls, seen_titles, live_model_ranks=None):
         cls_blob = f"{rec['title']} {rec.get('titleZh','')} {rec.get('postText','')[:160]} {' '.join(rec.get('techTags') or [])}"
         if VIDEO_GEN_BAN_RE.search(cls_blob):
             continue
-        if cat_raw == "3d" and not re.search(
+        if cat_raw == "game":
+            cat = "game"
+        elif cat_raw == "3d" and not re.search(
             r"\b(?:game|fps|shooter|rpg|racing|playable|simulator|arcade|puzzle|platformer|website|landing|app|dashboard|configurator|editor|synth)\b",
             cls_blob,
             re.I,
