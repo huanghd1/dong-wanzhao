@@ -5,8 +5,8 @@
   "aiQuota": 13,
   "designQuota": 2,
   "maxImagesPerWork": 6,
-  "lastUpdatedAt": "2027-01-01T05:57:54+08:00",
-  "lastRunSummary": "2027-01-01 自动新增 15 部（顶尖 AI 13 部：含游戏 6 部 / Claude 8 部 · Claude Opus 5.6 / GPT-6.3 Astra / MiniMax M4，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
+  "lastUpdatedAt": "2027-01-02T06:23:01+08:00",
+  "lastRunSummary": "2027-01-02 自动新增 15 部（顶尖 AI 13 部：含游戏 6 部 / Claude 8 部 · Claude Opus 5.6 / GPT-6.3 Astra / MiniMax M4，设计/3D 精品 2 部），每部 1 动图 + 5 作品图（共 90 张）",
   "categories": [
     "design",
     "game",
@@ -15,6 +15,1378 @@
     "app"
   ],
   "items": [
+    {
+      "id": "dy-20270102-541",
+      "key": "DY-541",
+      "type": "daily",
+      "category": "art",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "designboom radar: exhibitions to see around the world this january",
+      "domain": "每日精选 / 美术 · Designboom Art",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "美术",
+        "Designboom",
+        "单品精品"
+      ],
+      "essence": "explore our monthly round up of must-see art, design, and architecture exhibitions to check out around the world. The post designboom radar: exhibitions to see around the world this january appeared f",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Blender MCP / Claude Fable 5.2 × Blender 4.x (bpy/Cycles PBR) + Three.js 展板查看器（可选 HDRI 影棚与 70–100mm 长焦零畸变镜头）"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #FFFFFF / 深墨 #111B2E / 辅色 #585144 / 辅色 #4D6C6B / 辅色 #EBEEEE"
+        ],
+        [
+          "艺术构成与空间张力",
+          "建筑材质诚实表达、自然采光路径与体量比例秩序"
+        ],
+        [
+          "表面肌理与光影氛围",
+          "博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一"
+        ]
+      ],
+      "notes": [
+        "艺术与空间呈现必须保留充分的负空间（Negative Space）让材质肌理与造型剪影成为绝对主角",
+        "定向光与微距景深需突出表面工艺质感（纤维/雕塑/陶瓷/光影折射），避免过度锐化与过饱和失真",
+        "整组画面保持统一的色温基调与展陈秩序，不为追求热闹叠加破坏氛围的多余界面装饰"
+      ],
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Blender MCP / Claude Fable 5.2（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Blender 4.x (bpy/Cycles PBR) + Three.js 展板查看器（可选 HDRI 影棚与 70–100mm 长焦零畸变镜头）\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #FFFFFF / 深墨 #111B2E / 辅色 #585144 / 辅色 #4D6C6B / 辅色 #EBEEEE），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 严格按真实工业/建筑尺度建模，做出分缝线、倒角、内部结构与自然材质过渡，避免低模圆润失真；\n  3. [质感去塑料打磨] 使用长焦机位 + 定向柔光/窄条反光板勾勒金属与玻璃高光渐变，保留细腻地面接触阴影与负空间呼吸感；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【视觉与工艺标杆 · designboom radar: exhibitions to see around the world this january】\n- 核心参考：explore our monthly round up of must-see art, design, and architecture exhibitions to check out around the world. The post designboom radar: exhibitions to see around the world this january appeared f\n- 艺术构成与空间张力：建筑材质诚实表达、自然采光路径与体量比例秩序\n- 表面肌理与光影氛围：博物馆级定向柔光突出微观质感、半透明折射或材质温度，保持克制色温统一\n- 展陈视角编排：主视觉全景 → 材质微距特写 → 多角度尺度关系，完整传达情绪与工艺精度\n- 参考原站：https://www.designboom.com/art/january-2026-exhibition-radar/",
+      "sourceUrl": "https://www.designboom.com/art/january-2026-exhibition-radar/",
+      "updatedAt": 1798842008452,
+      "refs": [
+        {
+          "title": "designboom radar: exhibitions to see around the world this january · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20270102-541-1.webp",
+          "caption": "由同一作品 5 张 Designboom Art 高清作品图合成的平滑推镜动态展映。"
+        },
+        {
+          "title": "designboom radar: exhibitions to see around the world this january · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-541-2.jpg",
+          "caption": "Designboom Art 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "designboom radar: exhibitions to see around the world this january · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-541-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "designboom radar: exhibitions to see around the world this january · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-541-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "designboom radar: exhibitions to see around the world this january · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-541-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "designboom radar: exhibitions to see around the world this january · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-541-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ],
+      "archetype": "unique:art"
+    },
+    {
+      "id": "dy-20270102-542",
+      "key": "DY-542",
+      "type": "daily",
+      "category": "architecture",
+      "routedViews": [
+        "daily",
+        "awards"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
+      "domain": "每日精选 / 建筑 · Dezeen Architecture",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "建筑",
+        "Dezeen",
+        "单品精品"
+      ],
+      "essence": "Dutch architecture studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan, creating a wide deck with seating to encourage passersby to linger. The post UNS designs Baku pedestria",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Blender MCP / Claude Fable 5.2 × Blender 4.x (bpy/Cycles PBR) + Three.js 展板查看器（可选 HDRI 影棚与 70–100mm 长焦零畸变镜头）"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #A8B0DB / 深墨 #191517 / 核心强调 #47537D / 辅色 #4B3C3D / 辅色 #677193"
+        ],
+        [
+          "建筑体量与空间秩序",
+          "建筑材质诚实表达、自然采光路径与体量比例秩序（参考：UNS designs Baku pedestrian bridge to bolster ci）"
+        ],
+        [
+          "材质与自然采光",
+          "诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次"
+        ]
+      ],
+      "notes": [
+        "建筑表现严禁过度广角导致立面竖线严重倾斜，需保持建筑摄影级透视校正与真实尺度参考",
+        "自然光影与室内外材质过渡（木/混凝土/石材/玻璃）必须遵循真实物理反射与漫射逻辑，避免塑料感",
+        "空间叙事需按「环境关系 → 立面体量 → 细部节点 → 室内光影」层层推进，避免孤立贴图堆砌"
+      ],
+      "notesLabel": "设计精髓 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Blender MCP / Claude Fable 5.2（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Blender 4.x (bpy/Cycles PBR) + Three.js 展板查看器（可选 HDRI 影棚与 70–100mm 长焦零畸变镜头）\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #A8B0DB / 深墨 #191517 / 核心强调 #47537D / 辅色 #4B3C3D / 辅色 #677193），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 严格按真实工业/建筑尺度建模，做出分缝线、倒角、内部结构与自然材质过渡，避免低模圆润失真；\n  3. [质感去塑料打磨] 使用长焦机位 + 定向柔光/窄条反光板勾勒金属与玻璃高光渐变，保留细腻地面接触阴影与负空间呼吸感；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【视觉与工艺标杆 · UNS designs Baku pedestrian bridge to bolster city's \"social life\"】\n- 核心参考：Dutch architecture studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan, creating a wide deck with seating to encourage passersby to linger. The post UNS designs Baku pedestria\n- 建筑体量与空间秩序：建筑材质诚实表达、自然采光路径与体量比例秩序（参考：UNS designs Baku pedestrian bridge to bolster ci）\n- 材质与自然采光：诚实呈现建筑原材肌理（木材/混凝土/砖石/低反射玻璃），以斜射日光勾勒体量阴影层次\n- 摄影构图与机位：建筑人视平拍与竖线透视校正，按「远景环境 → 立面主视觉 → 细部节点 → 室内光影」叙事\n- 参考原站：https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
+      "sourceUrl": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
+      "updatedAt": 1798842007452,
+      "refs": [
+        {
+          "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\" · 动态全览展映",
+          "tag": "动态展映",
+          "src": "./assets/refs/daily-20270102-542-1.webp",
+          "caption": "由同一作品 5 张 Dezeen Architecture 高清作品图合成的平滑推镜动态展映。"
+        },
+        {
+          "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\" · 主视觉英雄视角",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-542-2.jpg",
+          "caption": "Dezeen Architecture 精选主视觉，呈现作品整体体量、比例与光影氛围。"
+        },
+        {
+          "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\" · 核心形态与立面视角",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-542-3.jpg",
+          "caption": "同一作品不同角度切换，展现关键造型曲线与空间构成。"
+        },
+        {
+          "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\" · 材质纹理与工艺细部",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-542-4.jpg",
+          "caption": "高清近景聚焦材质肌理、表面光影反射与结构接缝细节。"
+        },
+        {
+          "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\" · 空间纵深与环境关系",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-542-5.jpg",
+          "caption": "呈现主体与环境光影、空间尺度或内部结构的完整对话。"
+        },
+        {
+          "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\" · 多维视角与创作拆解",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-542-6.jpg",
+          "caption": "补充高光视角或制作拆解，构成完整 6 图研究闭环。"
+        }
+      ],
+      "archetype": "slide_deck"
+    },
+    {
+      "id": "dy-20270102-543",
+      "key": "DY-543",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "An oil rig in a hurricane",
+      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.6",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Opus 5.6",
+        "Skillry-Claude Opus 5.6"
+      ],
+      "essence": "飓风中的海上钻井台。opus 5.6 just built an entire playable north sea oil rig in a hurricane in 18 minutes only using 1% of my weekly usage…",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #303A3F / 高光/文字 #EBCCA6 / 核心强调 #C09276 / 辅色 #4B4949 / 辅色 #6F5D56"
+        ],
+        [
+          "核心构想与目标",
+          "An oil rig in a hurricane（由 Claude Opus 5.6 端到端代码生成）"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #303A3F / 高光/文字 #EBCCA6 / 核心强调 #C09276 / 辅色 #4B4949 / 辅色 #6F5D56），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · An oil rig in a hurricane】\n- 实测色板规范：中性光影层次 · 主底 #303A3F / 高光/文字 #EBCCA6 / 核心强调 #C09276 / 辅色 #4B4949 / 辅色 #6F5D56\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-6?video=2214",
+      "updatedAt": 1798842008452,
+      "refs": [
+        {
+          "title": "An oil rig in a hurricane · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-543-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Claude Opus 5.6），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "An oil rig in a hurricane · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-543-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "An oil rig in a hurricane · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-543-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "An oil rig in a hurricane · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-543-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "An oil rig in a hurricane · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-543-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "An oil rig in a hurricane · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-543-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:opus-5-6-2214-8640c452",
+      "archetype": "unique:game"
+    },
+    {
+      "id": "dy-20270102-544",
+      "key": "DY-544",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "The circuit board that spins",
+      "domain": "每日精选 / 设计 · Skillry-Claude Opus 5.6",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "Claude Opus 5.6",
+        "Skillry-Claude Opus 5.6"
+      ],
+      "essence": "一块能转动的电路板。A circuit board that doubles as a motor. Opus 5.6 designed it in simulation against our checks and feedback, then reworked it when the…",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "实测视觉色板",
+          "浅色编辑极简 · 主底 #FAF6F3 / 深墨 #42362E / 辅色 #DEDEDC / 辅色 #B4ADA8"
+        ],
+        [
+          "核心构想与目标",
+          "The circuit board that spins（由 Claude Opus 5.6 端到端代码生成）"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（浅色编辑极简 · 主底 #FAF6F3 / 深墨 #42362E / 辅色 #DEDEDC / 辅色 #B4ADA8），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · The circuit board that spins】\n- 实测色板规范：浅色编辑极简 · 主底 #FAF6F3 / 深墨 #42362E / 辅色 #DEDEDC / 辅色 #B4ADA8\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-6?video=334",
+      "updatedAt": 1798842007452,
+      "refs": [
+        {
+          "title": "The circuit board that spins · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-544-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Claude Opus 5.6），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "The circuit board that spins · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-544-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "The circuit board that spins · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-544-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "The circuit board that spins · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-544-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "The circuit board that spins · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-544-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "The circuit board that spins · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-544-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:opus-5-6-334-f84ab34e",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20270102-545",
+      "key": "DY-545",
+      "type": "daily",
+      "category": "app",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "products",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "wind comic: Self-hosted AI video studio for short dramas and",
+      "domain": "每日精选 / App · GitHub ★789",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "App",
+        "Claude Opus 5.6",
+        "GitHub ★789"
+      ],
+      "essence": "GitHub 高星开源实机项目（★789 · ChrisChen667788/wind-comic）：Self-hosted AI video studio for short dramas and motion comics. Block scenes in 3D, reuse characters and props, retake a shot and export a subtitled c",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "实测视觉色板",
+          "暗场高对比 · 主底 #081414 / 高光/文字 #7F95A3 / 核心强调 #344D60 / 辅色 #475D71 / 辅色 #5A6E7D"
+        ],
+        [
+          "核心架构与交互",
+          "面向「wind comic: Self-hosted AI video studio for short dramas and」构建高效、清晰、键盘友好的工程化交互界面"
+        ],
+        [
+          "字体与信息密度",
+          "等宽数据字体（tabular-nums）+ 1px 细线分层 + 明度阶梯替代重阴影卡片"
+        ]
+      ],
+      "notes": [
+        "高频交互（切换/输入/音画触发）响应延迟控制在 16–100ms 内，禁止无意义 loading 遮罩打断操作流",
+        "信息面板靠 1px 细线与明度阶梯分层，高纯度强调色全屏最多 1–2 个，严禁花哨渐变抢夺数据焦点",
+        "核心功能必须全键盘可达并给出清晰焦点态，数字指标与状态读数统一使用 tabular-nums 等宽对齐"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #081414 / 高光/文字 #7F95A3 / 核心强调 #344D60 / 辅色 #475D71 / 辅色 #5A6E7D），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【实现参考 · wind comic: Self-hosted AI video studio for short dramas and】\n- 核心定位：GitHub 高星开源实机项目（★789 · ChrisChen667788/wind-comic）：Self-hosted AI video studio for short dramas and motion comics. Block scenes in 3D, reuse characters and props, retake a shot and export a subtitled c\n- 核心架构与交互：面向「wind comic: Self-hosted AI video studio for short dramas and」构建高效、清晰、键盘友好的工程化交互界面\n- 字体与信息密度：等宽数据字体（tabular-nums）+ 1px 细线分层 + 明度阶梯替代重阴影卡片\n- 体验闭环与性能：零多余装饰、操作即时反馈 ≤ 100ms，兼顾桌面高密度与移动端可读性",
+      "sourceUrl": "https://github.com/ChrisChen667788/wind-comic",
+      "updatedAt": 1798842006452,
+      "refs": [
+        {
+          "title": "wind comic: Self-hosted AI video studio for short dramas and · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-545-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · GitHub ★789），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "wind comic: Self-hosted AI video studio for short dramas and · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-545-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "wind comic: Self-hosted AI video studio for short dramas and · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-545-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "wind comic: Self-hosted AI video studio for short dramas and · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-545-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "wind comic: Self-hosted AI video studio for short dramas and · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-545-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "wind comic: Self-hosted AI video studio for short dramas and · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-545-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "gh:chrischen667788/wind-comic",
+      "archetype": "unique:app"
+    },
+    {
+      "id": "dy-20270102-546",
+      "key": "DY-546",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "Santa in the snow",
+      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.6",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Opus 5.6",
+        "Skillry-Claude Opus 5.6"
+      ],
+      "essence": "雪夜里的圣诞老人。Santa gameplay built with opus 5.6 play in browser link below!",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        ],
+        [
+          "实测视觉色板",
+          "高饱和撞色 · 主底 #8A94C2 / 高光/文字 #A5AECB / 核心强调 #3970A4 / 辅色 #25558C / 辅色 #09223A"
+        ],
+        [
+          "核心构想与目标",
+          "Santa in the snow（由 Claude Opus 5.6 端到端代码生成）"
+        ],
+        [
+          "渲染与交互架构",
+          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（高饱和撞色 · 主底 #8A94C2 / 高光/文字 #A5AECB / 核心强调 #3970A4 / 辅色 #25558C / 辅色 #09223A），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · Santa in the snow】\n- 实测色板规范：高饱和撞色 · 主底 #8A94C2 / 高光/文字 #A5AECB / 核心强调 #3970A4 / 辅色 #25558C / 辅色 #09223A\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-6?video=2251",
+      "updatedAt": 1798842005452,
+      "refs": [
+        {
+          "title": "Santa in the snow · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-546-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Claude Opus 5.6），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Santa in the snow · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-546-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Santa in the snow · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-546-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Santa in the snow · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-546-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Santa in the snow · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-546-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Santa in the snow · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-546-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:opus-5-6-2251-8d071659",
+      "archetype": "unique:game"
+    },
+    {
+      "id": "dy-20270102-547",
+      "key": "DY-547",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "GPT-6.3 Astra",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "Porto’s Livraria Lello rebuilt in Blender",
+      "domain": "每日精选 / 设计 · Skillry-GPT-6.3 Astra",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "GPT-6.3 Astra",
+        "Skillry-GPT-6.3 Astra"
+      ],
+      "essence": "用 Blender 重建波尔图莱罗书店。 作者 @janstevens 实录：My first attempt at recreating Porto’s Livraria Lello in Blender with GPT-6.3 Astra High. They call it the world’s most beautiful bookstore. I call it",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "GPT-6.3 Astra × Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）"
+        ],
+        [
+          "实测视觉色板",
+          "暗场高对比 · 主底 #49261A / 高光/文字 #B2936F / 核心强调 #6D3822 / 辅色 #2B1611 / 辅色 #5F4937"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@janstevens：My first attempt at recreating Porto’s Livraria Lello in Blender with GPT-6.3 Astra High. They call it the world’s most beautiful bookstore. I call it the reaso"
+        ],
+        [
+          "渲染与交互架构",
+          "Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GPT-6.3 Astra（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Blender Python (bpy/bmesh) + Blender MCP / Geometry Nodes + Cycles PBR（导 GLB 至 Three.js WebGL）\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #49261A / 高光/文字 #B2936F / 核心强调 #6D3822 / 辅色 #2B1611 / 辅色 #5F4937），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 通过 Blender MCP / bpy 脚本程序化建出主体几何与 1–2mm 真实硬表面倒角，拆分独立材质槽并烘焙法线/AO 贴图；\n  3. [质感去塑料打磨] 架设三点影棚光 + HDRI 环境反射 + ACES Filmic 色调映射，赋予真实 Roughness 微表面磨损与接触阴影，彻底杜绝塑料感；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · 用 Blender 重建波尔图莱罗书店】\n- 原作者技术说明（@janstevens）：My first attempt at recreating Porto’s Livraria Lello in Blender with GPT-6.3 Astra High. They call it the world’s most beautiful bookstore. I call it the reason I spent an evening arguing with AI about stairs. Look underneath them at 0:15. Absolutely unreal. \n- 实测色板规范：暗场高对比 · 主底 #49261A / 高光/文字 #B2936F / 核心强调 #6D3822 / 辅色 #2B1611 / 辅色 #5F4937\n- 推荐技术架构：Blender 程序化节点（Geometry Nodes）/ Cycles PBR 物理渲染\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/gpt-astra-6-3/janstevens-971384",
+      "updatedAt": 1798842004452,
+      "refs": [
+        {
+          "title": "Porto’s Livraria Lello rebuilt in Blender · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-547-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Skillry-GPT-6.3 Astra），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Porto’s Livraria Lello rebuilt in Blender · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-547-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Porto’s Livraria Lello rebuilt in Blender · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-547-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Porto’s Livraria Lello rebuilt in Blender · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-547-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Porto’s Livraria Lello rebuilt in Blender · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-547-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Porto’s Livraria Lello rebuilt in Blender · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-547-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:janstevens-971384",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20270102-548",
+      "key": "DY-548",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "Dungeons and monsters",
+      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.6",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Opus 5.6",
+        "Skillry-Claude Opus 5.6"
+      ],
+      "essence": "地牢与怪物。Claude Opus 5.6 built this game out of text in an hour. 30 levels, 32 monsters, co-op. Free in the browser:…",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        ],
+        [
+          "实测视觉色板",
+          "暗场高对比 · 主底 #020001 / 高光/文字 #88887F / 核心强调 #7D5442 / 辅色 #4D5257 / 辅色 #2D313C"
+        ],
+        [
+          "核心构想与目标",
+          "Dungeons and monsters（由 Claude Opus 5.6 端到端代码生成）"
+        ],
+        [
+          "渲染与交互架构",
+          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（暗场高对比 · 主底 #020001 / 高光/文字 #88887F / 核心强调 #7D5442 / 辅色 #4D5257 / 辅色 #2D313C），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · Dungeons and monsters】\n- 实测色板规范：暗场高对比 · 主底 #020001 / 高光/文字 #88887F / 核心强调 #7D5442 / 辅色 #4D5257 / 辅色 #2D313C\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-6?video=2267",
+      "updatedAt": 1798842003452,
+      "refs": [
+        {
+          "title": "Dungeons and monsters · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-548-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Claude Opus 5.6），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Dungeons and monsters · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-548-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Dungeons and monsters · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-548-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Dungeons and monsters · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-548-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Dungeons and monsters · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-548-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Dungeons and monsters · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-548-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:opus-5-6-2267-bf324175",
+      "archetype": "unique:game"
+    },
+    {
+      "id": "dy-20270102-549",
+      "key": "DY-549",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "A squirrel in the canopy",
+      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.6",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Opus 5.6",
+        "Skillry-Claude Opus 5.6"
+      ],
+      "essence": "从树梢看世界的松鼠。I tried out and make a game with Opus 5.6 I have always wanted find out how it is like to be a squirrel…",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #A0B4D3 / 深墨 #312416 / 核心强调 #A78043 / 辅色 #D2D3D4 / 辅色 #A5A085"
+        ],
+        [
+          "核心构想与目标",
+          "A squirrel in the canopy（由 Claude Opus 5.6 端到端代码生成）"
+        ],
+        [
+          "渲染与交互架构",
+          "60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #A0B4D3 / 深墨 #312416 / 核心强调 #A78043 / 辅色 #D2D3D4 / 辅色 #A5A085），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · A squirrel in the canopy】\n- 实测色板规范：中性光影层次 · 主底 #A0B4D3 / 深墨 #312416 / 核心强调 #A78043 / 辅色 #D2D3D4 / 辅色 #A5A085\n- 推荐技术架构：60fps 实时游戏循环、紧凑碰撞物理与即时视听反馈\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-6?video=2324",
+      "updatedAt": 1798842002452,
+      "refs": [
+        {
+          "title": "A squirrel in the canopy · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-549-1.webp",
+          "caption": "同作品实机动态演示（原生 1146×720 · Skillry-Claude Opus 5.6），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A squirrel in the canopy · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-549-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A squirrel in the canopy · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-549-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A squirrel in the canopy · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-549-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A squirrel in the canopy · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-549-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A squirrel in the canopy · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-549-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:opus-5-6-2324-c7911621",
+      "archetype": "unique:game"
+    },
+    {
+      "id": "dy-20270102-550",
+      "key": "DY-550",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "GPT-6.3 Astra",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "Three models edit the same footage in Motion",
+      "domain": "每日精选 / 设计 · Skillry-GPT-6.3 Astra",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "GPT-6.3 Astra",
+        "Skillry-GPT-6.3 Astra"
+      ],
+      "essence": "三个模型用 Motion 剪同一段素材。 作者 @motion_so 实录：GPT 6.3 Astra vs GPT 6.2 vs Opus 5.5 on video editing. same video. same prompt. same Motion harness. -> GPT 6.3 Astra: native video understanding capa",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "GPT-6.3 Astra × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "实测视觉色板",
+          "浅色编辑极简 · 主底 #FDFDFD / 深墨 #090705 / 核心强调 #7D5941 / 辅色 #B4A694 / 辅色 #533F2D"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@motion_so：GPT 6.3 Astra vs GPT 6.2 vs Opus 5.5 on video editing. same video. same prompt. same Motion harness. -> GPT 6.3 Astra: native video understanding capabilities -"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GPT-6.3 Astra（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（浅色编辑极简 · 主底 #FDFDFD / 深墨 #090705 / 核心强调 #7D5941 / 辅色 #B4A694 / 辅色 #533F2D），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · 三个模型用 Motion 剪同一段素材】\n- 原作者技术说明（@motion_so）：GPT 6.3 Astra vs GPT 6.2 vs Opus 5.5 on video editing. same video. same prompt. same Motion harness. -> GPT 6.3 Astra: native video understanding capabilities -> GPT 6.2: least stylized of the three -> Opus 5.5: most experimental and explainer-heavy is GPT6.3 \n- 实测色板规范：浅色编辑极简 · 主底 #FDFDFD / 深墨 #090705 / 核心强调 #7D5941 / 辅色 #B4A694 / 辅色 #533F2D\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/gpt-astra-6-3/motion-so-025830",
+      "updatedAt": 1798842001452,
+      "refs": [
+        {
+          "title": "Three models edit the same footage in Motion · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-550-1.webp",
+          "caption": "同作品实机动态演示（原生 1920×1080 · Skillry-GPT-6.3 Astra），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Three models edit the same footage in Motion · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-550-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Three models edit the same footage in Motion · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-550-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Three models edit the same footage in Motion · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-550-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Three models edit the same footage in Motion · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-550-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Three models edit the same footage in Motion · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-550-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:motion-so-025830",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20270102-551",
+      "key": "DY-551",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "GPT-6.3 Astra",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "Three models take on the Emerald Wave surfing prompt",
+      "domain": "每日精选 / 设计 · Skillry-GPT-6.3 Astra",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "GPT-6.3 Astra",
+        "Skillry-GPT-6.3 Astra"
+      ],
+      "essence": "三个模型挑战同一个冲浪场景。 作者 @EnvolDev 实录：𝗚𝗣𝗧-𝟲.𝟯 𝗔𝘀𝘁𝗿𝗮 vs Fable 5.2 vs GPT-6.2 Astra 🌊 Oh my God, it was worth the wait 🤯 OpenAI is so f*cking back. I was already impressed with 6.2, but 6.3",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "GPT-6.3 Astra × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #85BCB8 / 深墨 #066A76 / 辅色 #D8D7D6 / 辅色 #B4BFBE / 辅色 #1D8187"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@EnvolDev：𝗚𝗣𝗧-𝟲.𝟯 𝗔𝘀𝘁𝗿𝗮 vs Fable 5.2 vs GPT-6.2 Astra 🌊 Oh my God, it was worth the wait 🤯 OpenAI is so f*cking back. I was already impressed with 6.2, but 6.3 is somethi"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GPT-6.3 Astra（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #85BCB8 / 深墨 #066A76 / 辅色 #D8D7D6 / 辅色 #B4BFBE / 辅色 #1D8187），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · 三个模型挑战同一个冲浪场景】\n- 原作者技术说明（@EnvolDev）：𝗚𝗣𝗧-𝟲.𝟯 𝗔𝘀𝘁𝗿𝗮 vs Fable 5.2 vs GPT-6.2 Astra 🌊 Oh my God, it was worth the wait 🤯 OpenAI is so f*cking back. I was already impressed with 6.2, but 6.3 is something else: look at the surfer, knees bent, spray off the board 😳 Same Emerald Wave prompt, One shot:\n- 实测色板规范：中性光影层次 · 主底 #85BCB8 / 深墨 #066A76 / 辅色 #D8D7D6 / 辅色 #B4BFBE / 辅色 #1D8187\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/gpt-astra-6-3/envoldev-032735",
+      "updatedAt": 1798842000452,
+      "refs": [
+        {
+          "title": "Three models take on the Emerald Wave surfing prompt · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-551-1.webp",
+          "caption": "同作品实机动态演示（原生 1080×1920 · Skillry-GPT-6.3 Astra），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Three models take on the Emerald Wave surfing prompt · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-551-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Three models take on the Emerald Wave surfing prompt · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-551-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Three models take on the Emerald Wave surfing prompt · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-551-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Three models take on the Emerald Wave surfing prompt · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-551-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Three models take on the Emerald Wave surfing prompt · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-551-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:envoldev-032735",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20270102-552",
+      "key": "DY-552",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "GPT-6.3 Astra",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "A 3D monkey modeled by Astra and Opus",
+      "domain": "每日精选 / 设计 · Skillry-GPT-6.3 Astra",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "GPT-6.3 Astra",
+        "Skillry-GPT-6.3 Astra"
+      ],
+      "essence": "Astra 与 Opus 的猴子建模对比。 作者 @IryhaCodex 实录：We finally waited for it: GPT-6.3 Astra is now officially available I asked both models to make a 3D monkey with the same prompt GPT-6.3 Astra (XHigh)",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "GPT-6.3 Astra × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "实测视觉色板",
+          "浅色编辑极简 · 主底 #EEEEE6 / 深墨 #3C373D / 辅色 #D5D2CC / 辅色 #B2A295"
+        ],
+        [
+          "原创作思路（作者实录）",
+          "@IryhaCodex：We finally waited for it: GPT-6.3 Astra is now officially available I asked both models to make a 3D monkey with the same prompt GPT-6.3 Astra (XHigh) - 13 minu"
+        ],
+        [
+          "渲染与交互架构",
+          "纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：GPT-6.3 Astra（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（浅色编辑极简 · 主底 #EEEEE6 / 深墨 #3C373D / 辅色 #D5D2CC / 辅色 #B2A295），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · Astra 与 Opus 的猴子建模对比】\n- 原作者技术说明（@IryhaCodex）：We finally waited for it: GPT-6.3 Astra is now officially available I asked both models to make a 3D monkey with the same prompt GPT-6.3 Astra (XHigh) - 13 minutes and $3.44 Claude Opus 5.6 (XHigh) - 26 minutes and $12.86 Is the difference noticeable to you?\n- 实测色板规范：浅色编辑极简 · 主底 #EEEEE6 / 深墨 #3C373D / 辅色 #D5D2CC / 辅色 #B2A295\n- 推荐技术架构：纯代码驱动生成（WebGL / Canvas / Shader / 实时物理），拒绝塑料低模与静态拼图\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/gpt-astra-6-3/iryhacodex-416305",
+      "updatedAt": 1798841999452,
+      "refs": [
+        {
+          "title": "A 3D monkey modeled by Astra and Opus · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-552-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×1440 · Skillry-GPT-6.3 Astra），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "A 3D monkey modeled by Astra and Opus · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-552-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "A 3D monkey modeled by Astra and Opus · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-552-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "A 3D monkey modeled by Astra and Opus · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-552-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "A 3D monkey modeled by Astra and Opus · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-552-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "A 3D monkey modeled by Astra and Opus · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-552-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:iryhacodex-416305",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20270102-553",
+      "key": "DY-553",
+      "type": "daily",
+      "category": "design",
+      "modelFamily": "other",
+      "modelName": "MiniMax M4",
+      "routedViews": [
+        "daily",
+        "aiweb",
+        "othermodel"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "London Christmas Regent Bus Cinema",
+      "domain": "每日精选 / 设计 · VibeFather",
+      "status": "backlog",
+      "priority": 2,
+      "starred": false,
+      "labels": [
+        "设计",
+        "MiniMax M4",
+        "VibeFather"
+      ],
+      "essence": "Cinematic Three.js 3D snowy London avenue: sweeping golden angel-wing light canopies, red double-decker Christmas bus, Upper-Deck POV.",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "MiniMax M4 × Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互"
+        ],
+        [
+          "核心色板",
+          "thames_twilight #070B14 / west_end_slate #131B2B / london_bus_crimson #D21F2B / angel_canopy_gold #F7D174 / vitrine_cream #FFF3D1 / wet_tarmac_frost #8CC8FF"
+        ],
+        [
+          "字体体系",
+          "Cormorant Garamond（600/700） · Inter（400/500/600） · JetBrains Mono（400/500）"
+        ],
+        [
+          "核心结构与交互",
+          "Build a jaw-dropping, cinema-grade **Three.js 3D London Christmas Boulevard & Double-Decker Bus Simulation Studio** ('[ROUTE_TITLE]') featuring glowing bus LED headboard '[BUS"
+        ]
+      ],
+      "notes": [
+        "画面必须确立唯一视觉主锚点（Hero Focal Point），用留白、景深与明暗对比建立层次而非元素堆砌",
+        "着色器/动画需做好性能兜底（合理分辨率上限与帧率节流），并确保暗场高光不过曝、暗部不死黑",
+        "禁止在未确定色板与镜头节奏前盲目堆叠粒子或滤镜，所有动态过渡保持统一缓动曲线"
+      ],
+      "notesLabel": "复刻红线 DON'T",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：MiniMax M4（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL 实时 3D 舞台 + 现代 HTML/CSS Design Tokens + 硬件加速微交互\n- 视觉去塑料红线：严格遵循色板（thames_twilight #070B14 / west_end_slate #131B2B / london_bus_crimson #D21F2B / angel_canopy_gold #F7D174 / vitrine_cream #FFF3D1 / wet_tarmac_frost #8CC8FF），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 以单一 3D/核心交互主体占领首屏视觉锚点，将操控与信息面板错位排布，确保所有参数切换 0 延迟实时联动；\n  3. [质感去塑料打磨] 严格执行 ACES 光影层次、微表面 PBR 材质与 1px 细线明度分层，严禁廉价紫粉渐变、重阴影卡片与塑料感低模；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【原版设计规范与提示词】\n# London Christmas Regent Bus Cinema\n\nBuild this website exactly as described below. Replace the [VARIABLES] with your own values; keep everything else.\n\n## Brief\nBuild a jaw-dropping, cinema-grade **Three.js 3D London Christmas Boulevard & Double-Decker Bus Simulation Studio** ('[ROUTE_TITLE]') featuring glowing bus LED headboard '[BUS_DESTINATION]' from [SENDER_NAME] with keepsake note '[TICKET_NOTE]'. Palette evokes glossy London West-End holiday cinema (`#070B14` Thames twilight navy, `#131B2B` heritage slate HUD, `#D21F2B` iconic London crimson double-decker & phone box, `#F7D174` luminous sweeping golden angel-wing light canopies, `#FFF3D1` warm shopfront & upper-deck window glow, `#8CC8FF` wet-tarmac rain-snow specular sheen), architect 24+ modular TypeScript files: (1) **Curved Georgian Limestone Avenue & 7 Monumental Golden Angel-Wing Light Canopies** — grand curving neoclassical facades with procedural illuminated department-store Christmas display windows, arched upper sashes, frosted rooftop cornices, iconic glowing red British telephone box, black iron lampposts, and 7 sweeping symmetrical **Glowing Golden Angel-Wing & Starlight Overhead Canopies** built from hundreds of instanced warm LED bulbs spanning the entire snowy avenue!; (2) **Hero Animated Red Double-Decker Christmas Bus & Glossy Black Cabs** — detailed tw\n\n（完整原版 Prompt 与 DESIGN.md 见来源页面）",
+      "sourceUrl": "https://vibefather.ai/templates/london-christmas-regent-bus-cinema",
+      "updatedAt": 1798841998452,
+      "refs": [
+        {
+          "title": "London Christmas Regent Bus Cinema · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-553-1.webp",
+          "caption": "同作品实机动态演示（原生 1440×900 · VibeFather），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "London Christmas Regent Bus Cinema · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-553-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "London Christmas Regent Bus Cinema · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-553-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "London Christmas Regent Bus Cinema · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-553-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "London Christmas Regent Bus Cinema · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-553-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "London Christmas Regent Bus Cinema · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-553-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "vf:london-christmas-regent-bus-cinema",
+      "archetype": "unique:design"
+    },
+    {
+      "id": "dy-20270102-554",
+      "key": "DY-554",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "Into the foggy forest",
+      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.6",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Opus 5.6",
+        "Skillry-Claude Opus 5.6"
+      ],
+      "essence": "穿越雾林的第一视角。I gave Claude Opus 5.6 one prompt and a reference clip. No subagents. 42 minutes later I was hunting bears with an AK in…",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #3A3A35 / 高光/文字 #E0D0B8 / 核心强调 #B0835B / 辅色 #BEA280 / 辅色 #5D574A"
+        ],
+        [
+          "核心构想与目标",
+          "Into the foggy forest（由 Claude Opus 5.6 端到端代码生成）"
+        ],
+        [
+          "渲染与交互架构",
+          "字符/像素栅格着色渲染，高对比等宽视觉秩序"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #3A3A35 / 高光/文字 #E0D0B8 / 核心强调 #B0835B / 辅色 #BEA280 / 辅色 #5D574A），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · Into the foggy forest】\n- 实测色板规范：中性光影层次 · 主底 #3A3A35 / 高光/文字 #E0D0B8 / 核心强调 #B0835B / 辅色 #BEA280 / 辅色 #5D574A\n- 推荐技术架构：字符/像素栅格着色渲染，高对比等宽视觉秩序\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-6?video=2497",
+      "updatedAt": 1798841997452,
+      "refs": [
+        {
+          "title": "Into the foggy forest · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-554-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Claude Opus 5.6），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "Into the foggy forest · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-554-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "Into the foggy forest · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-554-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "Into the foggy forest · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-554-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "Into the foggy forest · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-554-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "Into the foggy forest · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-554-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:opus-5-6-2497-937569c3",
+      "archetype": "unique:game"
+    },
+    {
+      "id": "dy-20270102-555",
+      "key": "DY-555",
+      "type": "daily",
+      "category": "game",
+      "modelFamily": "claude",
+      "modelName": "Claude Opus 5.6",
+      "routedViews": [
+        "daily",
+        "games",
+        "fable"
+      ],
+      "discoveredDate": "2027-01-02",
+      "title": "An earthquake in a tunnel",
+      "domain": "每日精选 / 游戏 · Skillry-Claude Opus 5.6",
+      "status": "backlog",
+      "priority": 1,
+      "starred": false,
+      "labels": [
+        "游戏",
+        "Claude Opus 5.6",
+        "Skillry-Claude Opus 5.6"
+      ],
+      "essence": "隧道里的地震模拟。Opus 5.6'ya Marmaray için deprem simülasyonu yaptırdım. Sonuç bu. 6,5: dayandı 7,5: dayandı ama sınıra geldi 8,5: dayanmadı 8,5 bu bölgede bekle…",
+      "dna": [
+        [
+          "工具与复刻工作流",
+          "Claude Opus 5.6 × Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成"
+        ],
+        [
+          "实测视觉色板",
+          "中性光影层次 · 主底 #385B5D / 高光/文字 #B29581 / 核心强调 #064651 / 辅色 #8B837D / 辅色 #0E0C0C"
+        ],
+        [
+          "核心构想与目标",
+          "An earthquake in a tunnel（由 Claude Opus 5.6 端到端代码生成）"
+        ],
+        [
+          "渲染与交互架构",
+          "手作/装置微观肌理、主体负空间留白与博物馆级定向布光"
+        ]
+      ],
+      "notes": [
+        "游戏 HUD 面积严格控制在视口 10% 以内，首屏直接进可玩/实机画面，禁止重型弹窗菜单遮挡主场景",
+        "操作反馈必须联动镜头微抖/FOV/粒子或音效，确保 60fps 稳定主循环并兼容键盘与移动端触控",
+        "禁止堆砌廉价全屏发光模糊掩盖弱玩法，优先打磨核心循环手感、碰撞边界与清晰的视觉引导"
+      ],
+      "notesLabel": "可迁移要点 & 避坑",
+      "originalPrompt": "【可直接执行的 AI 工具实战工作流】\n- 推荐驱动模型：Claude Opus 5.6（或最新 Claude 5.6 / GPT-6.3 / DeepSeek 1214+）\n- 借助工具与引擎链：Three.js / WebGL (或 HTML5 Canvas 2D/3D) + 固定步长物理引擎 (60fps) + WebAudio 程序化音效合成\n- 视觉去塑料红线：严格遵循色板（中性光影层次 · 主底 #385B5D / 高光/文字 #B29581 / 核心强调 #064651 / 辅色 #8B837D / 辅色 #0E0C0C），使用物理 PBR 粗糙度/金属度与 ACES Filmic 色调映射，禁用廉价霓虹纯色、默认平滑塑料球与死灰平光。\n- 执行步骤：\n  1. [立项与 Token] 先锁定画幅比例、主色板与极简 2 字体体系，建立单文件/模块化脚手架；\n  2. [核心构建] 先搭好固定时间步长主循环、输入响应（WASD/鼠标/触控）、碰撞判定与镜头阻尼追踪，首屏 0 遮挡直入可玩实机；\n  3. [质感去塑料打磨] 统一物理材质糙度、柔和方向阴影与大气远景雾效（FogExp2），用细腻受击反馈/镜头微抖/粒子取代廉价发光塑料块；\n  4. [实机验收] 启动本地预览检查 60fps 帧率、首屏直出交互、桌面/移动端自适应及控制台零报错。\n\n【复刻实现细则 · An earthquake in a tunnel】\n- 实测色板规范：中性光影层次 · 主底 #385B5D / 高光/文字 #B29581 / 核心强调 #064651 / 辅色 #8B837D / 辅色 #0E0C0C\n- 推荐技术架构：手作/装置微观肌理、主体负空间留白与博物馆级定向布光\n- 首屏直接呈现可交互实机画面，严禁塑料低模与廉价渐变。",
+      "sourceUrl": "https://skillry.dev/ai-videos/opus-5-6?video=2554",
+      "updatedAt": 1798841996452,
+      "refs": [
+        {
+          "title": "An earthquake in a tunnel · 动态实机录屏",
+          "tag": "动态录屏",
+          "src": "./assets/refs/daily-20270102-555-1.webp",
+          "caption": "同作品实机动态演示（原生 1280×720 · Skillry-Claude Opus 5.6），直观呈现真实交互玩法与视觉动效。"
+        },
+        {
+          "title": "An earthquake in a tunnel · 首屏与主视觉",
+          "tag": "作品图 1",
+          "src": "./assets/refs/daily-20270102-555-2.jpg",
+          "caption": "首屏完整构图、视觉焦点、色彩氛围与核心信息层级。"
+        },
+        {
+          "title": "An earthquake in a tunnel · 核心场景与版式",
+          "tag": "作品图 2",
+          "src": "./assets/refs/daily-20270102-555-3.jpg",
+          "caption": "主场景/内容区布局节奏、空间层次与 UI 信息架构。"
+        },
+        {
+          "title": "An earthquake in a tunnel · 实机交互与玩法",
+          "tag": "作品图 3",
+          "src": "./assets/refs/daily-20270102-555-4.jpg",
+          "caption": "核心交互状态切换、控件细节与实时反馈画面。"
+        },
+        {
+          "title": "An earthquake in a tunnel · 光影动效与高潮",
+          "tag": "作品图 4",
+          "src": "./assets/refs/daily-20270102-555-5.jpg",
+          "caption": "动态过渡帧、3D/光影质感或高潮实机表现。"
+        },
+        {
+          "title": "An earthquake in a tunnel · 完整闭环与细节",
+          "tag": "作品图 5",
+          "src": "./assets/refs/daily-20270102-555-6.jpg",
+          "caption": "完整功能/关卡闭环与细节打磨完成度参考。"
+        }
+      ],
+      "canonicalId": "skillry:opus-5-6-2554-63d1980b",
+      "archetype": "unique:game"
+    },
     {
       "id": "dy-20270101-526",
       "key": "DY-526",
